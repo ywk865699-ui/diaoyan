@@ -1,0 +1,19 @@
+# command: ['<python>', '<repo-root>\\skill-researcher-v0.1\\skill-researcher\\scripts\\score.py', '--run-dir', '<repo-root>\\skill-researcher-v0.1\\runs\\2026-12-05-audit-01\\04_negative', '--audit-dir', 'audit', '--no-db']
+# cwd: <repo-root>\skill-researcher-v0.1
+# start: 2026-12-05T21:59:36+08:00  end: 2026-12-05T21:59:37+08:00  exit: 1
+# note: 人为把 D2 第一条证据改为 scripts/ghost_not_exist.py:1-2，预期非零退出
+
+===== STDOUT =====
+[ok] NVIDIA/SkillEvaluator: raw=64.2 norm=64.2 verdict=D evidence_cov=100%
+[ok] SkillAudit/skillaudit: raw=43.3 norm=43.3 verdict=D evidence_cov=83%
+[ok] huggingface/upskill: raw=40.8 norm=40.8 verdict=D evidence_cov=67%
+[ok] lingzhi227/agent-research-skills: raw=52.0 norm=52.0 verdict=C evidence_cov=100%
+[ok] py-sit/github-search-skill: raw=42.2 norm=42.2 verdict=D evidence_cov=86%
+[ok] zjunlp/SkillNet: raw=59.7 norm=59.7 verdict=D evidence_cov=86%
+
+=== 校验失败，未生成报告 ===
+ - py-sit__github-search-skill/D2: 证据文件不存在 -> scripts/ghost_not_exist.py:1-2
+
+共 1 处。请修正证据或分数后重跑；不要修改脚本迁就结论。
+
+===== STDERR =====

@@ -1,0 +1,22 @@
+{
+  "e3_1_lingzhi_analyze_structure": {
+    "command": "python skills/github-research/scripts/analyze_repo_structure.py --repo-dir <py-sit clone> --output struct.json",
+    "total_files": 9,
+    "total_loc": 777,
+    "historical_record": "Files: 9, LOC: 777",
+    "match": true
+  },
+  "e3_2_pysit_collect_metadata": {
+    "command": "python scripts/collect_repo_metadata.py py-sit/github-search-skill",
+    "used_gh": false,
+    "source": {
+      "repo": "rest",
+      "contents": "rest",
+      "readme": "rest"
+    },
+    "stars": 10,
+    "desc_head": "GitHub-first repository research and code reuse skill for Co",
+    "historical_record": "exit 0, used_gh=false, stars=10",
+    "match": true
+  }
+}

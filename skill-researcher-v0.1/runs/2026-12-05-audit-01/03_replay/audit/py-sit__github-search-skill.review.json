@@ -1,0 +1,39 @@
+{
+  "repo": "py-sit/github-search-skill",
+  "commit": "775b834142ab8b819df6315bb90ddc364ce534ad",
+  "files_read": [
+    {"path": "SKILL.md", "lines": "1-99", "why": "入口、触发条件、工作流、评估门槛、输出契约"},
+    {"path": "references/evaluation-checklist.md", "lines": "1-64", "why": "评估口径与硬门槛"},
+    {"path": "scripts/collect_repo_metadata.py", "lines": "1-241", "why": "唯一的实现脚本：gh→REST 回退与元数据归一化"}
+  ],
+  "claims": [
+    {"id": "C1", "claim": "支持 2-4 组不同角度的 GitHub 仓库搜索", "verdict": "Partial",
+     "evidence": ["SKILL.md:46-49"], "note": "工作流第 1 步要求 2-4 个变体查询，但无检索脚本，实际依赖外部 GitHub MCP，未实现查询构造与日志记录"},
+    {"id": "C2", "claim": "标准化元数据采集（stars/license/最后活动/README 预览）", "verdict": "Confirmed",
+     "evidence": ["scripts/collect_repo_metadata.py:124-197"], "note": "github_api() 先 gh 后 REST 回退，collect_repo_metadata() 归一化 15 个字段，含 top_level_dirs 与 README 前 40 行"},
+    {"id": "C3", "claim": "按 stack/activity/license/文档/可复用面/耦合 六维比较并设硬门槛", "verdict": "Confirmed",
+     "evidence": ["references/evaluation-checklist.md:18-37"], "note": "硬门槛含'无 License 即 Reject'，并明确禁止用 recent/active 这类模糊词"},
+    {"id": "C4", "claim": "输出可直接复用的评分（100 分制/统一口径）", "verdict": "Absent",
+     "evidence": ["SKILL.md:87-98"],
+     "note": "输出契约只有 6 个自然语言小节；仅 checklist 有 1-5 分六维打分，无权重、无总分、无证据等级",
+     "searched": "grep -ri 'score|rubric|100' 全仓 → 仅 references/evaluation-checklist.md 的 1-5 分档"},
+    {"id": "C5", "claim": "可在任意平台直接使用", "verdict": "Contradicted",
+     "evidence": ["SKILL.md:59"], "note": "工作流第 6 步把克隆目录硬编码为 /Users/yrpy/Desktop/github-search（作者本机 macOS 路径），未参数化"},
+    {"id": "C6", "claim": "可执行入口存在且能跑", "verdict": "Confirmed",
+     "evidence": ["scripts/collect_repo_metadata.py:200-241"], "note": "argparse 入口；实测 exit=0，输出含 repos/errors/used_gh 三段"},
+    {"id": "C7", "claim": "许可证允许复用代码", "verdict": "Contradicted",
+     "evidence": ["facts.license=spdx_guess:none (目录内无 LICENSE/COPYING 文件)"],
+     "note": "facts.json 扫描全树未发现许可证文件；scripts/ 与 SKILL.md 均无许可声明"}
+  ],
+  "verification": [
+    {"what": "python scripts/collect_repo_metadata.py py-sit/github-search-skill", "exit": 0,
+     "output_excerpt": "{\"repos\":[{\"repo\":\"py-sit/github-search-skill\",\"source\":{\"repo\":\"rest\"},\"stars\":10,...}],\"errors\":[],\"used_gh\":false}"}
+  ],
+  "risk_disposition": [
+    {"pattern": "base64.b64decode", "file": "scripts/collect_repo_metadata.py:143", "judgement": "正常用途：解码 GitHub API 返回的 base64 README 内容，非混淆载荷"}
+  ],
+  "unverified": [
+    "scripts/clone_or_update_repos.sh 未逐行读，仅从 SKILL.md 得知其用途与硬编码路径",
+    "README.md / README.zh-CN.md 未读"
+  ]
+}

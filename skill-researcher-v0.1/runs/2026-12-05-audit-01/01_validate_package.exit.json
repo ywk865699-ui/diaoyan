@@ -1,0 +1,11 @@
+{
+  "cmd": [
+    "<python>",
+    "<repo-root>\\skill-researcher-v0.1\\skill-researcher\\scripts\\validate_package.py",
+    "<repo-root>\\skill-researcher-v0.1\\skill-researcher"
+  ],
+  "cwd": "<repo-root>",
+  "start": "2026-12-05T21:59:34+08:00",
+  "end": "2026-12-05T21:59:35+08:00",
+  "exit": 0
+}

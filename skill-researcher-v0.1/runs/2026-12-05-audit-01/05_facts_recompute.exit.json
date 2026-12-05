@@ -1,0 +1,16 @@
+{
+  "cmd": [
+    "<python>",
+    "<repo-root>\\skill-researcher-v0.1\\skill-researcher\\scripts\\audit_repo.py",
+    "--local",
+    "<clone-dir>\\py-sit__github-search-skill",
+    "--out-dir",
+    "<repo-root>\\skill-researcher-v0.1\\runs\\2026-12-05-audit-01\\05_facts_recompute",
+    "--repo",
+    "py-sit/github-search-skill"
+  ],
+  "cwd": "<repo-root>\\skill-researcher-v0.1",
+  "start": "2026-12-05T21:59:37+08:00",
+  "end": "2026-12-05T21:59:37+08:00",
+  "exit": 0
+}

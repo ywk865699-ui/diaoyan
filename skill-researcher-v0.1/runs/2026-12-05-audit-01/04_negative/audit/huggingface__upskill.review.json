@@ -1,0 +1,36 @@
+{
+  "repo": "huggingface/upskill",
+  "commit": "eec8ab46f970a880e4d21cfd41dff50ac08c6847",
+  "files_read": [
+    {"path": "README.md", "lines": "1-90", "why": "定位、生成/评估命令、依赖与开发检查"},
+    {"path": "src/upskill/evaluate.py", "lines": "195-240", "why": "with-skill / baseline 两阶段评估的实现"}
+  ],
+  "claims": [
+    {"id": "C1", "claim": "从需求或 agent trace 生成 skill 包", "verdict": "Confirmed",
+     "evidence": ["README.md:23-31"], "note": "upskill generate 支持 --from ./trace.md；默认落到 ./skills/{name}/"},
+    {"id": "C2", "claim": "用教师模型生成、学生模型评估的对照实验", "verdict": "Confirmed",
+     "evidence": ["README.md:32-43", "src/upskill/evaluate.py:233-239"],
+     "note": "_iter_evaluation_phases 生成 ('with-skill', skill) 与 ('baseline', None) 两组，属正确的 A/B 设计"},
+    {"id": "C3", "claim": "评估依赖托管模型与 HF Jobs（需要 HF_TOKEN）", "verdict": "Confirmed",
+     "evidence": ["README.md:8-12", "README.md:34-36"],
+     "note": "v2 默认在 Hugging Face Jobs 上跑评估，需 HF_TOKEN 与 --artifact-repo；模型调用需 provider 凭据"},
+    {"id": "C4", "claim": "提供 agent 可直接加载的 SKILL.md 入口", "verdict": "Absent",
+     "evidence": ["facts.entry_points=(README.md, pyproject.toml, Makefile, scripts/*.py, console_script) 无顶层 SKILL.md"],
+     "note": "仅 tests/fixtures 下有示例 SKILL.md，属测试数据"},
+    {"id": "C5", "claim": "覆盖 GitHub 仓库调研（检索/源码审查/选型）", "verdict": "Absent",
+     "evidence": ["README.md:3-5"],
+     "note": "定位是'生成并评估 skill'，输入是任务描述或 trace，不涉及仓库发现与横向比较",
+     "searched": "grep -ri 'github|repository' src/ → 仅与 repo 结构/发布相关，无检索实现"},
+    {"id": "C6", "claim": "许可证允许复用", "verdict": "Confirmed",
+     "evidence": ["facts.license=Apache-2.0"], "note": "仓库含 LICENSE，pyproject 声明 Apache-2.0"}
+  ],
+  "verification": [],
+  "risk_disposition": [
+    {"pattern": "shell=True", "file": "src/upskill/verifiers.py:141", "judgement": "执行验证命令的实现，输入来自本地配置；未运行，未评估注入面"},
+    {"pattern": "eval/exec", "file": "src/upskill/evaluate.py:212", "judgement": "字面量命中，上下文为构造请求对象，非动态执行"}
+  ],
+  "unverified": [
+    "未安装依赖（click/rich/pydantic/fast-agent-mcp），CLI 未运行",
+    "64 个文件中仅读 2 个；执行后端与 verifiers 未细读"
+  ]
+}

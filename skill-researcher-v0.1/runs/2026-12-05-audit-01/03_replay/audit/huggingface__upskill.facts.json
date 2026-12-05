@@ -1,0 +1,244 @@
+{
+  "repo": "huggingface/upskill",
+  "url": "https://github.com/huggingface/upskill",
+  "slug": "huggingface__upskill",
+  "acquired_at": "2026-12-05T21:25:15+08:00",
+  "method": "git clone --depth 1",
+  "local_path": "<clone-dir>\\huggingface__upskill",
+  "commit": "eec8ab46f970a880e4d21cfd41dff50ac08c6847",
+  "commit_date": "2026-10-14T13:24:49+02:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": 773,
+    "forks": 93,
+    "license": "Apache-2.0",
+    "pushed_at": "2026-10-27T15:15:22Z",
+    "archived": false,
+    "desc": "Generate and evaluate agent skills for code agents like Claude Code, Open Code, OpenAI Codex",
+    "type_guess": "skill"
+  },
+  "tree": {
+    "file_count": 64,
+    "dir_count": 16,
+    "total_kb": 668.6,
+    "top_level": [
+      ".github",
+      ".gitignore",
+      "AGENTS.md",
+      "LICENSE",
+      "Makefile",
+      "README.md",
+      "fastagent.config.yaml",
+      "propose-skills.sh",
+      "pyproject.toml",
+      "scripts",
+      "smoke_test.sh",
+      "src",
+      "tests",
+      "upskill.config.yaml",
+      "uv.lock"
+    ],
+    "loc_total": 12449,
+    "loc_by_ext": {
+      ".py": 10040,
+      ".sh": 1107,
+      ".md": 986,
+      ".yml": 194,
+      ".yaml": 62,
+      ".toml": 60
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "Makefile",
+      "kind": "manifest"
+    },
+    {
+      "path": "propose-skills.sh",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/check.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/cpd.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/format.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/lint.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml"
+    ],
+    "python": [
+      "click",
+      "fast-agent-mcp",
+      "pydantic",
+      "python-dotenv",
+      "pyyaml",
+      "rich"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "tests/conftest.py",
+      "tests/test_agent_card_guardrails.py",
+      "tests/test_check_script.py",
+      "tests/test_ci.py",
+      "tests/test_cli_eval_jobs.py",
+      "tests/test_cli_generate_benchmark.py",
+      "tests/test_config.py",
+      "tests/test_cpd.py",
+      "tests/test_execution_backends.py",
+      "tests/test_hf_jobs.py",
+      "tests/test_model_resolution.py",
+      "tests/test_smoke.py",
+      "tests/test_verifiers.py",
+      "tests/fixtures/ci_action_repo/.upskill/evals.yaml",
+      "tests/fixtures/ci_action_repo/evals/example.yaml",
+      "tests/fixtures/ci_action_repo/skills/example-skill/SKILL.md"
+    ],
+    "count": 16,
+    "ci": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/publish.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": "                                 Apache License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "src/upskill/evaluate.py",
+        "line": 212,
+        "snippet": "instance_name = f\"eval ({phase_label} test {index})\""
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "src/upskill/evaluate.py",
+        "line": 394,
+        "snippet": "instance_name = f\"eval ({label} test {index})\""
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "src/upskill/verifiers.py",
+        "line": 141,
+        "snippet": "shell=True,"
+      }
+    ],
+    "scanned_files": 61,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-10-14|Pin GitHub Actions to commit SHAs (#42)"
+  ],
+  "key_files": [
+    "README.md",
+    "propose-skills.sh",
+    "scripts/__init__.py",
+    "scripts/check.py",
+    "scripts/cpd.py",
+    "scripts/format.py",
+    "scripts/lint.py",
+    "pyproject.toml",
+    "LICENSE",
+    "src/upskill/cli.py",
+    "tests/test_execution_backends.py",
+    "tests/test_cli_generate_benchmark.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "propose-skills.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/check.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/cpd.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/format.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/lint.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "src/upskill/cli.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "tests/test_execution_backends.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "tests/test_cli_generate_benchmark.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "tests/conftest.py",
+      "why": "测试样例"
+    }
+  ]
+}

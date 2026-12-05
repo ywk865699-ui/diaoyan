@@ -1,0 +1,41 @@
+{
+  "repo": "NVIDIA/SkillEvaluator",
+  "commit": "b05a3290d068ebaef59461ccf50c9f66952aa699",
+  "files_read": [
+    {"path": "README.md", "lines": "1-240", "why": "定位、三层设计、keyless 路径、环境与扫描器要求"},
+    {"path": "src/skillevaluator/validators/quality_score.py", "lines": "1-30", "why": "四维加权质量评分与 0-100/A-F 分级定义"},
+    {"path": "skills/skillevaluator/SKILL.md", "lines": "1-30", "why": "自带的 agent 入口与兼容性声明"}
+  ],
+  "claims": [
+    {"id": "C1", "claim": "三层评估：Tier1 静态校验 / Tier2 去重 / Tier3 实机 agent 评估", "verdict": "Confirmed",
+     "evidence": ["README.md:224-239", "skills/skillevaluator/SKILL.md:15-17"],
+     "note": "三层可独立运行；Tier3 用 with-skill vs 无 skill 对照衡量 lift"},
+    {"id": "C2", "claim": "Tier1 静态质量检查无需 API Key / GPU / Docker", "verdict": "Confirmed",
+     "evidence": ["README.md:150-153"], "note": "quality-check 输出 0-100 分与 A-F 等级，默认及格线 70；同时明确 publication evidence 仍为 INCOMPLETE"},
+    {"id": "C3", "claim": "质量分由四维加权合成 0-100", "verdict": "Confirmed",
+     "evidence": ["src/skillevaluator/validators/quality_score.py:7-13"],
+     "note": "Correctness 0.35 / Discoverability 0.25 / Reliability 0.25 / Efficiency 0.15，产出 composite 0-100 与 A-F"},
+    {"id": "C4", "claim": "安全与代码完整性检查依赖外部扫描器（SkillSpector/Gitleaks/Bandit/Semgrep）", "verdict": "Confirmed",
+     "evidence": ["README.md:133-137", "README.md:191-197", "README.md:237-239"],
+     "note": "扫描器缺失时该检查记为 INCOMPLETE 并以非零码退出——即'没查到'不会被当成'通过'"},
+    {"id": "C5", "claim": "Tier3 实机评估需要沙箱（默认 Docker）与模型 provider", "verdict": "Confirmed",
+     "evidence": ["README.md:158-180", "README.md:235"], "note": "可用 --tiers 1,2 跳过；Tier3 依赖 Docker 与 NVIDIA Build 等 provider"},
+    {"id": "C6", "claim": "评估对象是 agent skill 包，而非任意 GitHub 仓库", "verdict": "Contradicted",
+     "evidence": ["README.md:21-31"],
+     "note": "输入是符合 Agent Skills 规范的 skill 目录（SKILL.md + 支持文件）；不含仓库检索、跨仓比较、选型决策能力"},
+    {"id": "C7", "claim": "许可证允许复用", "verdict": "Confirmed",
+     "evidence": ["facts.license=Apache-2.0 (LICENSE + NOTICE)", "src/skillevaluator/validators/quality_score.py:1-2"],
+     "note": "源码头带 SPDX-License-Identifier: Apache-2.0"}
+  ],
+  "verification": [],
+  "risk_disposition": [
+    {"pattern": "eval/exec", "file": "scripts/script_invocation_differential.py:367", "judgement": "评估用差分脚本自身实现，需读后再决定是否运行；本次未运行"},
+    {"pattern": "os.system", "file": "scripts/script_invocation_differential.py:979", "judgement": "同上，属测试工具"},
+    {"pattern": "curl_pipe", "file": "CHANGELOG.md:4298", "judgement": "变更日志中的历史记录文本，非执行路径"}
+  ],
+  "unverified": [
+    "未 pip install skillevaluator，未跑 quality-check，'能装能跑'未验证",
+    "1506 个文件中仅读 3 个；tier3/eval_core 未读",
+    "730 个测试文件的存在不等于测试通过"
+  ]
+}

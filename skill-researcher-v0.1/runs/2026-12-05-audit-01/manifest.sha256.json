@@ -1,0 +1,475 @@
+{
+  "generated_at": "2026-12-05T22:02:04+08:00",
+  "redaction_applied": true,
+  "redaction_rules": [
+    "<用户目录>\\AppData\\Local\\...\\python.exe -> <python>",
+    "<用户目录> -> <home>",
+    "D:\\Temp\\sr\\clones -> <clone-dir>",
+    "D:\\Temp\\sr_publish\\diaoyan -> <repo-root>",
+    "D:\\Temp -> <tmp>"
+  ],
+  "redacted_file_count": 0,
+  "note": "脱敏仅替换本机绝对路径，未改动任何命令参数语义、退出码、输出内容与时间戳",
+  "files": [
+    {
+      "path": "00_env.json",
+      "bytes": 937,
+      "sha256": "c78223a7d86f3d26dd22845ec0718ca7c682c0e5786d086b7498a1742d507867"
+    },
+    {
+      "path": "01_validate_package.exit.json",
+      "bytes": 298,
+      "sha256": "81f7df55332bcefac9d343fcdb7d7aad3cbea9dfa0671344ff14678411f306a4"
+    },
+    {
+      "path": "01_validate_package.log",
+      "bytes": 972,
+      "sha256": "90fd20a9ba62d260183f2474eb2083c235602b47aa507e069b0c0356d19fa5e9"
+    },
+    {
+      "path": "02_unittest.exit.json",
+      "bytes": 264,
+      "sha256": "fb0f63c068b117991213b903569c8f529488b5dc68644060efb23d06e1f5f4ed"
+    },
+    {
+      "path": "02_unittest.log",
+      "bytes": 670,
+      "sha256": "05c60ed549da438fcdb2a5b154d684665108cf8d58be733d30ec07c314c7d4f4"
+    },
+    {
+      "path": "03_diff_03_evaluation.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "03_diff_03_ranking.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "03_diff_summary.json",
+      "bytes": 290,
+      "sha256": "d36c8c47dd43016b2b563b437329b2922ab78719c9bddce823a185baf7be6868"
+    },
+    {
+      "path": "03_replay/00-需求分析.md",
+      "bytes": 3987,
+      "sha256": "d975c37a6bb93f50693a7f83cb86f42e76513605b7a13f1beae603bd3be18777"
+    },
+    {
+      "path": "03_replay/01-候选发现.md",
+      "bytes": 6300,
+      "sha256": "575adeb8457c2d5500760c1be23e0f169c9b6ee2d190da5fe7af0408a9f75fca"
+    },
+    {
+      "path": "03_replay/01-候选数据.jsonl",
+      "bytes": 44219,
+      "sha256": "eb4abadc2e81f415d0808873ea5fd6afc40aa9206281b7f76bfd3765659ed2b8"
+    },
+    {
+      "path": "03_replay/01-搜索日志.json",
+      "bytes": 1420,
+      "sha256": "aede1c365d12e05217ab7b435b3832c67896c1949e9825fb819910f60bddaecd"
+    },
+    {
+      "path": "03_replay/02-源码审查.md",
+      "bytes": 14084,
+      "sha256": "28bdb5cc5fd39303dd194c81bd67d48989d53641d345f41895c1bcdcd9347b03"
+    },
+    {
+      "path": "03_replay/03-排名分档.md",
+      "bytes": 1839,
+      "sha256": "b2a448b0142f8da34ef3532ca334c58df2e7d334ef1abef6862bb9210ddc23f7"
+    },
+    {
+      "path": "03_replay/03-统一评分.md",
+      "bytes": 17826,
+      "sha256": "562afe21dd5c4036488c8bf3093673892a43fc8f2fadcabe61e872f002c03687"
+    },
+    {
+      "path": "03_replay/03_evaluation.md",
+      "bytes": 17947,
+      "sha256": "e5cec6307b9cf95f8fbcafedda22c1131985e2035c229539fd7fe934bd469b93"
+    },
+    {
+      "path": "03_replay/03_ranking.md",
+      "bytes": 1866,
+      "sha256": "20d3263e0a9487e2470a8d081d3d14720d6298d7156468fcc5a5c6f1577eef22"
+    },
+    {
+      "path": "03_replay/04-推荐结论.md",
+      "bytes": 7465,
+      "sha256": "1790edd627ef35168a9174c37115a6f612bc02bec0e5be697b038025d6b88b6b"
+    },
+    {
+      "path": "03_replay/05-反馈记录.md",
+      "bytes": 5499,
+      "sha256": "edba6d1a12c1b29f91e184efdf35bcb86f8011e69a5b4e61edabb8891097e16b"
+    },
+    {
+      "path": "03_replay/ADAPTATION.json",
+      "bytes": 1898,
+      "sha256": "763c2142b26f6c7049e4c8ef572afcca483b20265f3a3eac02e98fabbfd69f28"
+    },
+    {
+      "path": "03_replay/audit/NVIDIA__SkillEvaluator.facts.json",
+      "bytes": 19847,
+      "sha256": "a2caa37374581b3052afaf157f8612b6dc5beeae4de5ade91b20743796530b5a"
+    },
+    {
+      "path": "03_replay/audit/NVIDIA__SkillEvaluator.review.json",
+      "bytes": 3305,
+      "sha256": "5f6f50fb3e8799b0ee75416262fdf50d1087954a9d9ca08cabc27499707cd522"
+    },
+    {
+      "path": "03_replay/audit/SkillAudit__skillaudit.facts.json",
+      "bytes": 10607,
+      "sha256": "4a9f6d9059aebc8b2d98f9ae3ba1f23a97f3f7b8f47385271602c16b66f01509"
+    },
+    {
+      "path": "03_replay/audit/SkillAudit__skillaudit.review.json",
+      "bytes": 3083,
+      "sha256": "43840a8e7bb0224c95c37fe509ea310e57ad990bc8938148807a89c388d2fc28"
+    },
+    {
+      "path": "03_replay/audit/huggingface__upskill.facts.json",
+      "bytes": 5724,
+      "sha256": "8018261e9a20863481336ab4fc14405471ccfe98db0b6e07dc2e234cc97a91ff"
+    },
+    {
+      "path": "03_replay/audit/huggingface__upskill.review.json",
+      "bytes": 2592,
+      "sha256": "491371a7825819398fc6ccf7df2264eadf3727fe75b3b4aef2b14df3d019fc9c"
+    },
+    {
+      "path": "03_replay/audit/lingzhi227__agent-research-skills.facts.json",
+      "bytes": 4512,
+      "sha256": "e7eb37e9e2e3edbc790d6397ea5ffedcdda5d27df39a076c5673b7b1950bb249"
+    },
+    {
+      "path": "03_replay/audit/lingzhi227__agent-research-skills.review.json",
+      "bytes": 3642,
+      "sha256": "8ee7c7636c67b14ed633bee5ffc11212f62e9071da9caaab8bf59955857832cf"
+    },
+    {
+      "path": "03_replay/audit/py-sit__github-search-skill.facts.json",
+      "bytes": 2754,
+      "sha256": "a8b33094afe14dc5f3b8be0ef5b5f15de77aeb4e1419020778b013d4c4e5f3dd"
+    },
+    {
+      "path": "03_replay/audit/py-sit__github-search-skill.review.json",
+      "bytes": 3247,
+      "sha256": "91c52a9fc96f9d01e2e545bc4d9f9412628c1edc075524fea4ba0e098b2ca7d8"
+    },
+    {
+      "path": "03_replay/audit/zjunlp__SkillNet.facts.json",
+      "bytes": 4637,
+      "sha256": "0fab83f36c1175715c86c9732c2e6d6f283de53d483cddb0d90fd8c2f7884add"
+    },
+    {
+      "path": "03_replay/audit/zjunlp__SkillNet.review.json",
+      "bytes": 4009,
+      "sha256": "916614a054c5854223fca7b4089f7cd83d349099266da28b49fccf882ba28b75"
+    },
+    {
+      "path": "03_replay/db/candidates.jsonl",
+      "bytes": 44219,
+      "sha256": "eb4abadc2e81f415d0808873ea5fd6afc40aa9206281b7f76bfd3765659ed2b8"
+    },
+    {
+      "path": "03_replay/db/decisions.jsonl",
+      "bytes": 3324,
+      "sha256": "cbe424561c6e172cb5f374a5631aa41bc1833df6eeadeeb8d7e0a43ad55e3b58"
+    },
+    {
+      "path": "03_replay/db/feedback.jsonl",
+      "bytes": 2771,
+      "sha256": "e46b51da592eb693f9ed48971f6e6ecc26bbf71083068db7255e8fd279f8564a"
+    },
+    {
+      "path": "03_replay/scores/NVIDIA__SkillEvaluator.json",
+      "bytes": 5080,
+      "sha256": "d9080414c33148c6d757fb5ee1342297f57712be006a96f0b0081eb201bdb6b4"
+    },
+    {
+      "path": "03_replay/scores/SkillAudit__skillaudit.json",
+      "bytes": 5141,
+      "sha256": "47108200698cdba631d318a0369502bf4b3d67cd54d15bfea239c2a744d431dd"
+    },
+    {
+      "path": "03_replay/scores/huggingface__upskill.json",
+      "bytes": 4637,
+      "sha256": "01ef0a7a074f6e1905142dde0365b4f2dd8189967b6dfcf156dcdabdc23c0abb"
+    },
+    {
+      "path": "03_replay/scores/lingzhi227__agent-research-skills.json",
+      "bytes": 5940,
+      "sha256": "733274250d91c616800770bf86a0817c6abd97da09f8ac6044a269d744d82374"
+    },
+    {
+      "path": "03_replay/scores/py-sit__github-search-skill.json",
+      "bytes": 5254,
+      "sha256": "3a831a2c67108bfab6315bc57d6fc1aa03ed6f5794ad481133b51b8e7b0b90b4"
+    },
+    {
+      "path": "03_replay/scores/zjunlp__SkillNet.json",
+      "bytes": 5537,
+      "sha256": "286742c0a38d9a3079aa939e79b30d4628bb83741d846b3b2044f490493cea1d"
+    },
+    {
+      "path": "03_score_replay.exit.json",
+      "bytes": 394,
+      "sha256": "187146acda67eeca5ffa4bd8d17b4152eaad2ec6a735596dad683f8b3888c843"
+    },
+    {
+      "path": "03_score_replay.log",
+      "bytes": 1098,
+      "sha256": "1ba20985f7ab148a184a67136aea28de85911044b330411f4c238bec56f61266"
+    },
+    {
+      "path": "04_negative/00-需求分析.md",
+      "bytes": 3987,
+      "sha256": "d975c37a6bb93f50693a7f83cb86f42e76513605b7a13f1beae603bd3be18777"
+    },
+    {
+      "path": "04_negative/01-候选发现.md",
+      "bytes": 6300,
+      "sha256": "575adeb8457c2d5500760c1be23e0f169c9b6ee2d190da5fe7af0408a9f75fca"
+    },
+    {
+      "path": "04_negative/01-候选数据.jsonl",
+      "bytes": 44219,
+      "sha256": "eb4abadc2e81f415d0808873ea5fd6afc40aa9206281b7f76bfd3765659ed2b8"
+    },
+    {
+      "path": "04_negative/01-搜索日志.json",
+      "bytes": 1420,
+      "sha256": "aede1c365d12e05217ab7b435b3832c67896c1949e9825fb819910f60bddaecd"
+    },
+    {
+      "path": "04_negative/02-源码审查.md",
+      "bytes": 14084,
+      "sha256": "28bdb5cc5fd39303dd194c81bd67d48989d53641d345f41895c1bcdcd9347b03"
+    },
+    {
+      "path": "04_negative/03-排名分档.md",
+      "bytes": 1839,
+      "sha256": "b2a448b0142f8da34ef3532ca334c58df2e7d334ef1abef6862bb9210ddc23f7"
+    },
+    {
+      "path": "04_negative/03-统一评分.md",
+      "bytes": 17826,
+      "sha256": "562afe21dd5c4036488c8bf3093673892a43fc8f2fadcabe61e872f002c03687"
+    },
+    {
+      "path": "04_negative/03_evaluation.md",
+      "bytes": 17947,
+      "sha256": "e5cec6307b9cf95f8fbcafedda22c1131985e2035c229539fd7fe934bd469b93"
+    },
+    {
+      "path": "04_negative/03_ranking.md",
+      "bytes": 1866,
+      "sha256": "20d3263e0a9487e2470a8d081d3d14720d6298d7156468fcc5a5c6f1577eef22"
+    },
+    {
+      "path": "04_negative/04-推荐结论.md",
+      "bytes": 7465,
+      "sha256": "1790edd627ef35168a9174c37115a6f612bc02bec0e5be697b038025d6b88b6b"
+    },
+    {
+      "path": "04_negative/05-反馈记录.md",
+      "bytes": 5499,
+      "sha256": "edba6d1a12c1b29f91e184efdf35bcb86f8011e69a5b4e61edabb8891097e16b"
+    },
+    {
+      "path": "04_negative/ADAPTATION.json",
+      "bytes": 1898,
+      "sha256": "763c2142b26f6c7049e4c8ef572afcca483b20265f3a3eac02e98fabbfd69f28"
+    },
+    {
+      "path": "04_negative/audit/NVIDIA__SkillEvaluator.facts.json",
+      "bytes": 19847,
+      "sha256": "a2caa37374581b3052afaf157f8612b6dc5beeae4de5ade91b20743796530b5a"
+    },
+    {
+      "path": "04_negative/audit/NVIDIA__SkillEvaluator.review.json",
+      "bytes": 3305,
+      "sha256": "5f6f50fb3e8799b0ee75416262fdf50d1087954a9d9ca08cabc27499707cd522"
+    },
+    {
+      "path": "04_negative/audit/SkillAudit__skillaudit.facts.json",
+      "bytes": 10607,
+      "sha256": "4a9f6d9059aebc8b2d98f9ae3ba1f23a97f3f7b8f47385271602c16b66f01509"
+    },
+    {
+      "path": "04_negative/audit/SkillAudit__skillaudit.review.json",
+      "bytes": 3083,
+      "sha256": "43840a8e7bb0224c95c37fe509ea310e57ad990bc8938148807a89c388d2fc28"
+    },
+    {
+      "path": "04_negative/audit/huggingface__upskill.facts.json",
+      "bytes": 5724,
+      "sha256": "8018261e9a20863481336ab4fc14405471ccfe98db0b6e07dc2e234cc97a91ff"
+    },
+    {
+      "path": "04_negative/audit/huggingface__upskill.review.json",
+      "bytes": 2592,
+      "sha256": "491371a7825819398fc6ccf7df2264eadf3727fe75b3b4aef2b14df3d019fc9c"
+    },
+    {
+      "path": "04_negative/audit/lingzhi227__agent-research-skills.facts.json",
+      "bytes": 4512,
+      "sha256": "e7eb37e9e2e3edbc790d6397ea5ffedcdda5d27df39a076c5673b7b1950bb249"
+    },
+    {
+      "path": "04_negative/audit/lingzhi227__agent-research-skills.review.json",
+      "bytes": 3642,
+      "sha256": "8ee7c7636c67b14ed633bee5ffc11212f62e9071da9caaab8bf59955857832cf"
+    },
+    {
+      "path": "04_negative/audit/py-sit__github-search-skill.facts.json",
+      "bytes": 2754,
+      "sha256": "a8b33094afe14dc5f3b8be0ef5b5f15de77aeb4e1419020778b013d4c4e5f3dd"
+    },
+    {
+      "path": "04_negative/audit/py-sit__github-search-skill.review.json",
+      "bytes": 3247,
+      "sha256": "91c52a9fc96f9d01e2e545bc4d9f9412628c1edc075524fea4ba0e098b2ca7d8"
+    },
+    {
+      "path": "04_negative/audit/zjunlp__SkillNet.facts.json",
+      "bytes": 4637,
+      "sha256": "0fab83f36c1175715c86c9732c2e6d6f283de53d483cddb0d90fd8c2f7884add"
+    },
+    {
+      "path": "04_negative/audit/zjunlp__SkillNet.review.json",
+      "bytes": 4009,
+      "sha256": "916614a054c5854223fca7b4089f7cd83d349099266da28b49fccf882ba28b75"
+    },
+    {
+      "path": "04_negative/db/candidates.jsonl",
+      "bytes": 44219,
+      "sha256": "eb4abadc2e81f415d0808873ea5fd6afc40aa9206281b7f76bfd3765659ed2b8"
+    },
+    {
+      "path": "04_negative/db/decisions.jsonl",
+      "bytes": 3324,
+      "sha256": "cbe424561c6e172cb5f374a5631aa41bc1833df6eeadeeb8d7e0a43ad55e3b58"
+    },
+    {
+      "path": "04_negative/db/feedback.jsonl",
+      "bytes": 2771,
+      "sha256": "e46b51da592eb693f9ed48971f6e6ecc26bbf71083068db7255e8fd279f8564a"
+    },
+    {
+      "path": "04_negative/scores/NVIDIA__SkillEvaluator.json",
+      "bytes": 5080,
+      "sha256": "d9080414c33148c6d757fb5ee1342297f57712be006a96f0b0081eb201bdb6b4"
+    },
+    {
+      "path": "04_negative/scores/SkillAudit__skillaudit.json",
+      "bytes": 5141,
+      "sha256": "47108200698cdba631d318a0369502bf4b3d67cd54d15bfea239c2a744d431dd"
+    },
+    {
+      "path": "04_negative/scores/huggingface__upskill.json",
+      "bytes": 4637,
+      "sha256": "01ef0a7a074f6e1905142dde0365b4f2dd8189967b6dfcf156dcdabdc23c0abb"
+    },
+    {
+      "path": "04_negative/scores/lingzhi227__agent-research-skills.json",
+      "bytes": 5940,
+      "sha256": "733274250d91c616800770bf86a0817c6abd97da09f8ac6044a269d744d82374"
+    },
+    {
+      "path": "04_negative/scores/py-sit__github-search-skill.json",
+      "bytes": 6818,
+      "sha256": "008838151085497f5ad93e094faf7c7035beac16e4485cf5d279ba441d730edb"
+    },
+    {
+      "path": "04_negative/scores/zjunlp__SkillNet.json",
+      "bytes": 5537,
+      "sha256": "286742c0a38d9a3079aa939e79b30d4628bb83741d846b3b2044f490493cea1d"
+    },
+    {
+      "path": "04_score_negative.exit.json",
+      "bytes": 396,
+      "sha256": "ab8d7ec19f3d5b54f961254eab4ae768376ac8e27d29a8c6ad283bcb657ffff0"
+    },
+    {
+      "path": "04_score_negative.log",
+      "bytes": 1145,
+      "sha256": "6849b142e39b059e958f6ac26ec88856f0a6c7cdf62bab7e4a412dafac3b14d8"
+    },
+    {
+      "path": "05_facts_compare.json",
+      "bytes": 180,
+      "sha256": "8dc474f342566aa51cf2d0d008d18242ece6951416e5e9993b490a54915b2f60"
+    },
+    {
+      "path": "05_facts_recompute.exit.json",
+      "bytes": 472,
+      "sha256": "648b28f3612f05c2a294c3b63e129aaba2dac638ac3f7763cbb0b6bd95eeeba3"
+    },
+    {
+      "path": "05_facts_recompute.log",
+      "bytes": 710,
+      "sha256": "98dc5fb6a762fcff2ba381c5679207dd8b141628292f23fe800adb9d94750bfc"
+    },
+    {
+      "path": "05_facts_recompute/py-sit__github-search-skill.facts.json",
+      "bytes": 2745,
+      "sha256": "64d2fb1720201084252867a38666e88e2d247523267640696d44961a11250a73"
+    },
+    {
+      "path": "06_evidence_chain.json",
+      "bytes": 17600,
+      "sha256": "5bcc2736dc7a5b1dc19aecd66e01654dda291160a52699ef143baba6b6a9e899"
+    },
+    {
+      "path": "07_e3/metadata_py-sit.err.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "07_e3/metadata_py-sit.json",
+      "bytes": 3234,
+      "sha256": "c8fb07928c2f09c3d8421775021629250e2c1e3da42b04b4f0eef4cdfa001aea"
+    },
+    {
+      "path": "07_e3/struct_py-sit.json",
+      "bytes": 1680,
+      "sha256": "e4afa72239ad498e3e232a3bf6b61a700969761a2f42241fda5cd2c6a5c749b4"
+    },
+    {
+      "path": "07_e3_compare.json",
+      "bytes": 721,
+      "sha256": "bb589ccb16cfdd436a4a544d6ae1a68f8423150d5a9e814d3b4283530b1c068e"
+    },
+    {
+      "path": "07_e3_lingzhi_struct.exit.json",
+      "bytes": 476,
+      "sha256": "9872643abd49475d42057ccf903f63061e098639a47fa4331016f1ef5bab593b"
+    },
+    {
+      "path": "07_e3_lingzhi_struct.log",
+      "bytes": 709,
+      "sha256": "25eba589a77b5659f0027a833bbc81526b54276e574a6be005de0665ad70e6b4"
+    },
+    {
+      "path": "07_e3_pysit_metadata.exit.json",
+      "bytes": 279,
+      "sha256": "3c7806139a5f0ecddec0c5beb2c4a58357e55fab047e78b08f5196477cca5f38"
+    },
+    {
+      "path": "07_e3_pysit_metadata_attempt1.exit.json",
+      "bytes": 405,
+      "sha256": "e56096c908b9682a152f7fcf9ffe0de25c065e2cb47d4c48cd8de34455032955"
+    },
+    {
+      "path": "07_e3_pysit_metadata_attempt1.log",
+      "bytes": 670,
+      "sha256": "c1dd437471167c59182ecbbf89ee9891ceeb71cdc0d555f6d2cf75fe578c2a07"
+    }
+  ]
+}

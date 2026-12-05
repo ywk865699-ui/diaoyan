@@ -1,0 +1,233 @@
+{
+  "repo": "py-sit/github-search-skill",
+  "commit": "775b834142ab8b819df6315bb90ddc364ce534ad",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "text": "多角度检索 GitHub 并记录查询来源",
+      "weight": 3,
+      "met": false,
+      "evidence": "SKILL.md:46-49 只要求 2-4 个变体查询，无查询日志/来源字段"
+    },
+    {
+      "id": "M2",
+      "text": "结论能定位到具体文件",
+      "weight": 3,
+      "met": true,
+      "evidence": "SKILL.md:60 reuse plan 要求 repo 与 file 归属"
+    },
+    {
+      "id": "M3",
+      "text": "统一评分 + 证据分级",
+      "weight": 3,
+      "met": false,
+      "evidence": "references/evaluation-checklist.md:28-37 仅 1-5 分六维，无权重/总分/等级"
+    },
+    {
+      "id": "M4",
+      "text": "本机（Windows、无 Docker、无 gh）可跑核心流程",
+      "weight": 3,
+      "met": true,
+      "evidence": "scripts/collect_repo_metadata.py:124-130 纯标准库 + REST；实测 exit=0"
+    },
+    {
+      "id": "M5",
+      "text": "输出结构化报告（候选/审查/评分/推荐）",
+      "weight": 3,
+      "met": true,
+      "evidence": "SKILL.md:87-98 六段式输出契约"
+    },
+    {
+      "id": "S1",
+      "text": "沉淀历史结论与反馈",
+      "weight": 1,
+      "met": false,
+      "evidence": "全仓无 db/记忆机制"
+    },
+    {
+      "id": "S2",
+      "text": "有 SKILL.md 入口",
+      "weight": 1,
+      "met": true,
+      "evidence": "SKILL.md:1-4"
+    },
+    {
+      "id": "S3",
+      "text": "复用成熟组件",
+      "weight": 1,
+      "met": true,
+      "evidence": "scripts/collect_repo_metadata.py:124-130 复用 GitHub 官方 API，不重复实现"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "raw": 5,
+      "level": "E2",
+      "evidence": [
+        "scripts/ghost_not_exist.py:1-2"
+      ],
+      "reason": "定义了搜索→筛选→比较→克隆→复用计划的完整流程，但流程是给 agent 的文字指令，无编排、重试、空结果处理代码",
+      "deductions": [
+        {
+          "points": 6,
+          "reason": "无执行编排，全靠调用方 agent 逐步执行",
+          "evidence": "SKILL.md:46-62"
+        },
+        {
+          "points": 4,
+          "reason": "无空结果/失败分支处理",
+          "evidence": "SKILL.md:62"
+        }
+      ],
+      "confidence": "medium",
+      "na": false
+    },
+    {
+      "id": "D3",
+      "raw": 4,
+      "level": "E2",
+      "evidence": [
+        "scripts/collect_repo_metadata.py:124-197",
+        "SKILL.md:57-60"
+      ],
+      "reason": "唯一实现是元数据采集与 README 预览，不做代码阅读或能力判定",
+      "deductions": [
+        {
+          "points": 8,
+          "reason": "无源码阅读能力，只有元数据与 README 前 40 行",
+          "evidence": "scripts/collect_repo_metadata.py:140-153"
+        },
+        {
+          "points": 3,
+          "reason": "无 claim 级裁决机制",
+          "evidence": "SKILL.md:87-98"
+        }
+      ],
+      "confidence": "medium",
+      "na": false
+    },
+    {
+      "id": "D4",
+      "raw": 7,
+      "level": "E2",
+      "evidence": [
+        "references/evaluation-checklist.md:14-37",
+        "SKILL.md:84-85"
+      ],
+      "reason": "要求绝对日期、禁止 recent/active 这类模糊词、要求文件归属；但无证据分级、无行号引用、无覆盖率",
+      "deductions": [
+        {
+          "points": 4,
+          "reason": "不区分文档声称与源码确认",
+          "evidence": "references/evaluation-checklist.md:28-37"
+        },
+        {
+          "points": 4,
+          "reason": "无 file:line 引用规范",
+          "evidence": "SKILL.md:84-85"
+        }
+      ],
+      "confidence": "medium",
+      "na": false
+    },
+    {
+      "id": "D5",
+      "raw": 6,
+      "level": "E3",
+      "evidence": [
+        "scripts/collect_repo_metadata.py:200-241",
+        "verification: exit=0"
+      ],
+      "reason": "有可执行脚本并实测通过（exit=0，输出 repos/errors/used_gh）；无测试、无 CI",
+      "deductions": [
+        {
+          "points": 5,
+          "reason": "无任何测试文件",
+          "evidence": "facts.tests.present=false"
+        },
+        {
+          "points": 4,
+          "reason": "脚本只覆盖元数据，未覆盖检索与比较",
+          "evidence": "scripts/collect_repo_metadata.py:200-241"
+        }
+      ],
+      "confidence": "high",
+      "na": false
+    },
+    {
+      "id": "D6",
+      "raw": 2,
+      "level": "E2",
+      "evidence": [
+        "facts.commit_date=2026-03-20",
+        "facts.repo_meta.stars=10"
+      ],
+      "reason": "2026-03-17 建仓，2026-03-20 后无提交，审查日已 260 天；无 release",
+      "deductions": [
+        {
+          "points": 5,
+          "reason": "260 天无提交、无 tag/release",
+          "evidence": "facts.commit_date"
+        },
+        {
+          "points": 3,
+          "reason": "10 star / 0 fork，无外部采用信号",
+          "evidence": "facts.repo_meta.stars"
+        }
+      ],
+      "confidence": "medium",
+      "na": false
+    },
+    {
+      "id": "D7",
+      "raw": 5,
+      "level": "E2",
+      "evidence": [
+        "SKILL.md:59",
+        "facts.license=none",
+        "SKILL.md:1-4"
+      ],
+      "reason": "有 SKILL.md、脚本纯标准库可在 Windows 跑；但无 License、硬编码作者本机路径、检索依赖外部 MCP",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "无 License，代码默认不可复用",
+          "evidence": "facts.license"
+        },
+        {
+          "points": 2,
+          "reason": "硬编码 /Users/yrpy/Desktop 路径",
+          "evidence": "SKILL.md:59"
+        },
+        {
+          "points": 1,
+          "reason": "检索依赖外部 GitHub MCP，未自带",
+          "evidence": "SKILL.md:46-49"
+        }
+      ],
+      "confidence": "medium",
+      "na": false
+    },
+    {
+      "id": "D8",
+      "raw": 4,
+      "level": "E2",
+      "evidence": [
+        "facts.risk.hits=1",
+        "SKILL.md:59"
+      ],
+      "reason": "无危险执行路径，唯一命中是解码 README 的 base64；但无 License、克隆脚本未审",
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "clone_or_update_repos.sh 未逐行审，含本机路径写入",
+          "evidence": "SKILL.md:59"
+        }
+      ],
+      "confidence": "medium",
+      "na": false
+    }
+  ],
+  "notes": "唯一实测跑通的是元数据脚本；检索/比较/克隆流程均为文档指令"
+}

@@ -1,0 +1,10 @@
+{
+  "new_file": "py-sit__github-search-skill.facts.json",
+  "same_keys": true,
+  "changed_keys": [],
+  "ignored": [
+    "acquired_at",
+    "local_path",
+    "method"
+  ]
+}

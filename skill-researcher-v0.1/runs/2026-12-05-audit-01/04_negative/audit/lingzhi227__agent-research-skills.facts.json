@@ -1,0 +1,165 @@
+{
+  "repo": "lingzhi227/agent-research-skills",
+  "url": "https://github.com/lingzhi227/agent-research-skills",
+  "slug": "lingzhi227__agent-research-skills",
+  "acquired_at": "2026-12-05T21:25:15+08:00",
+  "method": "git clone --depth 1",
+  "local_path": "<clone-dir>\\lingzhi227__agent-research-skills",
+  "commit": "9e6c085d65e313e475e921fdfe795ac11eb7589e",
+  "commit_date": "2026-02-26T23:11:10-05:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 120,
+    "dir_count": 77,
+    "total_kb": 793.6,
+    "top_level": [
+      ".gitignore",
+      "CHANGELOG.md",
+      "README.md",
+      "SKILLS_DESIGN.md",
+      "SKILLS_IMPLEMENTED.md",
+      "commands",
+      "install.sh",
+      "skills"
+    ],
+    "loc_total": 22253,
+    "loc_by_ext": {
+      ".py": 11034,
+      ".md": 10651,
+      ".cjs": 393,
+      ".sh": 175
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "install.sh",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [],
+    "python": [],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": false,
+    "files": [],
+    "count": 0,
+    "ci": []
+  },
+  "license": {
+    "file": null,
+    "spdx_guess": "none",
+    "first_line": ""
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "SKILLS_DESIGN.md",
+        "line": 574,
+        "snippet": "- `\\num{formula, \"explanation\"}` evaluated at compile time via `eval()`"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "SKILLS_DESIGN.md",
+        "line": 581,
+        "snippet": "3. Compile time: `eval()` verifies formula, generates hyperlink"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "skills/backward-traceability/references/traceability-patterns.md",
+        "line": 81,
+        "snippet": "# Available math functions for eval():"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "skills/backward-traceability/references/traceability-patterns.md",
+        "line": 90,
+        "snippet": "result = eval(formula_without_hyperlinks, namespace)"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "skills/github-research/scripts/repo_readme_fetch.py",
+        "line": 46,
+        "snippet": "raw = base64.b64decode(content_b64).decode(\"utf-8\", errors=\"replace\")"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "skills/paper-compilation/SKILL.md",
+        "line": 78,
+        "snippet": "sudo apt install texlive-full"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "skills/paper-compilation/scripts/compile_paper.py",
+        "line": 134,
+        "snippet": "print(f\"    Ubuntu: sudo apt install texlive-full\")"
+      }
+    ],
+    "scanned_files": 119,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-02-26|Add strict phase gate protocol to deep-research skill"
+  ],
+  "key_files": [
+    "README.md",
+    "install.sh",
+    "skills/github-research/scripts/compile_github_report.py",
+    "skills/github-research/scripts/extract_dependencies.py",
+    "skills/github-research/scripts/compare_repos.py",
+    "skills/github-research/scripts/repo_db.py",
+    "skills/github-research/scripts/search_paperswithcode.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "install.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "skills/github-research/scripts/compile_github_report.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "skills/github-research/scripts/extract_dependencies.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "skills/github-research/scripts/compare_repos.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    }
+  ]
+}

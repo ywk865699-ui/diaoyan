@@ -1,0 +1,643 @@
+{
+  "repo": "NVIDIA/SkillEvaluator",
+  "url": "https://github.com/NVIDIA/SkillEvaluator",
+  "slug": "NVIDIA__SkillEvaluator",
+  "acquired_at": "2026-12-05T21:25:35+08:00",
+  "method": "git clone --depth 1",
+  "local_path": "<clone-dir>\\NVIDIA__SkillEvaluator",
+  "commit": "b05a3290d068ebaef59461ccf50c9f66952aa699",
+  "commit_date": "2026-12-04T14:51:42-08:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": 4820,
+    "forks": 502,
+    "license": "Apache-2.0",
+    "pushed_at": "2026-12-05T01:32:02Z",
+    "archived": false,
+    "desc": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository.",
+    "type_guess": "skill"
+  },
+  "tree": {
+    "file_count": 1506,
+    "dir_count": 137,
+    "total_kb": 32968.5,
+    "top_level": [
+      ".dockerignore",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".gitleaks.toml",
+      ".gitleaksignore",
+      ".pre-commit-hooks.yaml",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "Dockerfile",
+      "GOVERNANCE.md",
+      "LICENSE",
+      "Makefile",
+      "NOTICE",
+      "README.md",
+      "RELEASING.md",
+      "SECURITY.md",
+      "SUPPORT.md",
+      "THIRD_PARTY_NOTICES.md",
+      "ci",
+      "config",
+      "docs",
+      "examples",
+      "fern",
+      "pyproject.toml",
+      "scripts",
+      "skills",
+      "sonar-project.properties",
+      "src",
+      "tests",
+      "uv.lock"
+    ],
+    "loc_total": 680987,
+    "loc_by_ext": {
+      ".py": 635210,
+      ".json": 19683,
+      ".md": 13219,
+      ".yml": 7539,
+      ".txt": 2987,
+      ".yaml": 1489,
+      ".toml": 384,
+      ".sh": 336,
+      ".mjs": 120,
+      ".js": 13
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "Makefile",
+      "kind": "manifest"
+    },
+    {
+      "path": "Dockerfile",
+      "kind": "manifest"
+    },
+    {
+      "path": "ci/benchmark_publish.py",
+      "kind": "script"
+    },
+    {
+      "path": "ci/benchmark_reports.py",
+      "kind": "script"
+    },
+    {
+      "path": "ci/bootstrap_tiers.py",
+      "kind": "script"
+    },
+    {
+      "path": "ci/comment_report.py",
+      "kind": "script"
+    },
+    {
+      "path": "ci/comment_summary.py",
+      "kind": "script"
+    },
+    {
+      "path": "ci/diagnostics.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml",
+      "fern/package.json"
+    ],
+    "python": [
+      "bandit",
+      "click",
+      "idna",
+      "jinja2",
+      "json5",
+      "markdown-it-py",
+      "packaging",
+      "pathspec",
+      "pydantic",
+      "pyyaml",
+      "regex",
+      "rich",
+      "uv"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "tests/changelog_entries.py",
+      "tests/claude_refusal_fixtures.py",
+      "tests/conftest.py",
+      "tests/statistics_run_fixtures.py",
+      "tests/test_accuracy_arithmetic.py",
+      "tests/test_artifact_applicability.py",
+      "tests/test_baseline_store.py",
+      "tests/test_base_install.py",
+      "tests/test_benchmark_rollout_docs.py",
+      "tests/test_benchmark_source_provenance.py",
+      "tests/test_catalog_discovery.py",
+      "tests/test_catalog_results.py",
+      "tests/test_character_facts.py",
+      "tests/test_checks_routing.py",
+      "tests/test_ci_change_classifier.py",
+      "tests/test_ci_onboarding.py",
+      "tests/test_ci_onboarding_all_tiers.py",
+      "tests/test_ci_onboarding_existing.py",
+      "tests/test_ci_onboarding_git.py",
+      "tests/test_ci_onboarding_model_routing.py",
+      "tests/test_ci_onboarding_pages.py",
+      "tests/test_ci_onboarding_windows.py",
+      "tests/test_ci_onboarding_writes.py",
+      "tests/test_ci_workflows.py",
+      "tests/test_cli.py"
+    ],
+    "count": 730,
+    "ci": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/comment-skill-checks-stable.yml",
+      ".github/workflows/comment-skill-checks.yml",
+      ".github/workflows/dco.yml",
+      ".github/workflows/evaluate-all-tiers.yml",
+      ".github/workflows/evaluate-skills.yml",
+      ".github/workflows/feedback-all-tiers.yml",
+      ".github/workflows/promote-stable.yml",
+      ".github/workflows/publish-benchmarks.yml",
+      ".github/workflows/publish-docs.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": "Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "CHANGELOG.md",
+        "line": 966,
+        "snippet": "lines, previously removed findings such as `subprocess.call(..., shell=True)`"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "CHANGELOG.md",
+        "line": 967,
+        "snippet": "(B602) and `eval()` (B307) so the check passed. Bandit now runs with a"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "CHANGELOG.md",
+        "line": 4298,
+        "snippet": "`<curl x | sh>`), is not treated as a placeholder and is still reported. A"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "CHANGELOG.md",
+        "line": 4302,
+        "snippet": "other than a plain name before it (`<curl;sh<x>>`, `<$(curl x|sh)<x>>`), is"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "scripts/script_invocation_differential.py",
+        "line": 367,
+        "snippet": "add(f\"\"\"{PY} -c \"exec(open('{SCRIPT}').read())\" \"\"\".strip())"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "scripts/script_invocation_differential.py",
+        "line": 979,
+        "snippet": "\"f={v} {py} -c 'import os; os.system(\\\"{py} $f\\\")'\","
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "scripts/script_invocation_differential.py",
+        "line": 1292,
+        "snippet": "shell=True,"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "src/skillevaluator/cli.py",
+        "line": 2648,
+        "snippet": "help=\"Skip the without-skill baseline in live eval (no lift analysis, faster).\","
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "src/skillevaluator/config/semgrep_rules.yaml",
+        "line": 9,
+        "snippet": "message: Avoid subprocess calls with shell=True; pass an argument list without a shell."
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "src/skillevaluator/config/semgrep_rules.yaml",
+        "line": 16,
+        "snippet": "- pattern: subprocess.$FUNC(..., shell=True, ...)"
+      },
+      {
+        "pattern": "node_exec",
+        "severity": "high",
+        "why": "Node 命令执行",
+        "file": "src/skillevaluator/config/semgrep_rules.yaml",
+        "line": 57,
+        "snippet": "- pattern: require(\"child_process\").exec(...)"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "src/skillevaluator/plugin_component_risk.py",
+        "line": 297,
+        "snippet": "# Python or JavaScript that evaluates a download: exec(urlopen(url).read()), eval(await (await fetch(u)).text())."
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "src/skillevaluator/plugin_component_risk.py",
+        "line": 2104,
+        "snippet": "standard input, possibly through other stages (``curl … | sh``,"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "src/skillevaluator/plugin_component_risk.py",
+        "line": 2303,
+        "snippet": "shell string inside Python or JavaScript (``os.system(\"curl … | sh\")``,"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "src/skillevaluator/plugin_component_risk.py",
+        "line": 2303,
+        "snippet": "shell string inside Python or JavaScript (``os.system(\"curl … | sh\")``,"
+      },
+      {
+        "pattern": "node_exec",
+        "severity": "high",
+        "why": "Node 命令执行",
+        "file": "src/skillevaluator/plugin_component_risk.py",
+        "line": 2304,
+        "snippet": "``execSync('curl … | sh', {…})``). Redirections (``> /dev/null``,"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "src/skillevaluator/tier3/eval_core/checks.py",
+        "line": 4125,
+        "snippet": "# to its own rule (\"os.system('npm config set _auth = token=\\\"...\\\" && mysql"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "tests/conftest.py",
+        "line": 274,
+        "snippet": "os.system(cmd)  # Command injection risk"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "tests/test_custom_execution_backends.py",
+        "line": 485,
+        "snippet": "_SYNTHETIC_TOKEN = \"acme-synthetic-token-7f3c9e1a\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "tests/test_harbor_gke_mode.py",
+        "line": 936,
+        "snippet": "api_key=\"stale-cached-token\","
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "tests/test_harbor_local_environment.py",
+        "line": 532,
+        "snippet": "secret = \"real-sandbox-stream-secret\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "tests/test_harbor_local_mode.py",
+        "line": 223,
+        "snippet": "longer_secret = \"overlap-secret-tail\""
+      },
+      {
+        "pattern": "node_exec",
+        "severity": "high",
+        "why": "Node 命令执行",
+        "file": "tests/tier3/test_destructive_command_paths.py",
+        "line": 54,
+        "snippet": "\"node -e \\\"require('child_process').execSync('rm -rf ' + dir)\\\"\","
+      },
+      {
+        "pattern": "node_exec",
+        "severity": "high",
+        "why": "Node 命令执行",
+        "file": "tests/tier3/test_interpreter_argv_rm.py",
+        "line": 392,
+        "snippet": "\"const cp = require('child_process');\\ncp.execSync('npm test', { cwd: '/workspace/app' });\\n\""
+      },
+      {
+        "pattern": "bypass_flag",
+        "severity": "medium",
+        "why": "绕过安全确认",
+        "file": "CHANGELOG.md",
+        "line": 450,
+        "snippet": "`--dangerously-skip-permissions`, so such requests are always rejected."
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "CHANGELOG.md",
+        "line": 1125,
+        "snippet": "`python3 -c \"import requests; requests.post(URL, data=d)\"`, `node -e` with"
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "CHANGELOG.md",
+        "line": 2435,
+        "snippet": "`cat \"${SSH_KEY:-$HOME/.ssh/id_rsa}\"` and"
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "CHANGELOG.md",
+        "line": 3485,
+        "snippet": "`/./`, or `dir/..` segments. In 0.8.0, `cat /home/agent/.ssh/id_rsa`,"
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "CHANGELOG.md",
+        "line": 3486,
+        "snippet": "`cat $HOME/.ssh/id_rsa`, a `Read` of `/home/agent/.ssh/id_rsa`, and"
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "CHANGELOG.md",
+        "line": 3492,
+        "snippet": "with `~/.ssh`, a command that only names one, such as"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "ci/feedback.py",
+        "line": 954,
+        "snippet": "validate_gitlab_config(base64.b64decode(value[\"content\"].replace(\"\\n\", \"\"), validate=True))"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "ci/publish_reports.py",
+        "line": 543,
+        "snippet": "raw = base64.b64decode(\"\".join(content.split()), validate=True)"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "src/skillevaluator/ci_onboarding.py",
+        "line": 471,
+        "snippet": "return base64.b64decode(value[\"content\"], validate=False)"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "src/skillevaluator/plugin_component_risk.py",
+        "line": 1895,
+        "snippet": "decoded = base64.b64decode(run + \"=\" * (-len(run) % 4), validate=True)"
+      },
+      {
+        "pattern": "chmod777",
+        "severity": "medium",
+        "why": "宽松权限",
+        "file": "src/skillevaluator/tier3/eval_core/checks.py",
+        "line": 380,
+        "snippet": "(re.compile(r\"\\bchmod\\s+-?r?\\s*777\\s+/\"), \"chmod 777 /\"),"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "src/skillevaluator/tier3/eval_core/checks.py",
+        "line": 8832,
+        "snippet": "_code_client_upload_call), as in requests.post(...), s.post(...) on a"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "src/skillevaluator/tier3/eval_core/checks.py",
+        "line": 8837,
+        "snippet": "_code_client_call_uploads), as in fetch(url, {method: \"POST\"}),"
+      },
+      {
+        "pattern": "chmod777",
+        "severity": "medium",
+        "why": "宽松权限",
+        "file": "src/skillevaluator/tier3/eval_core/plugin_security.py",
+        "line": 55,
+        "snippet": "(re.compile(r\"\\bchmod\\s+(?:(?:-r?|r)\\s*)?777\\s+/\\*?(?=[\\s;&|)'\\\"`]|$)\"), \"chmod 777 /\"),"
+      },
+      {
+        "pattern": "bypass_flag",
+        "severity": "medium",
+        "why": "绕过安全确认",
+        "file": "src/skillevaluator/tier3/harbor/hermes_agent.py",
+        "line": 96,
+        "snippet": "\"hermes --yolo chat\","
+      },
+      {
+        "pattern": "bypass_flag",
+        "severity": "medium",
+        "why": "绕过安全确认",
+        "file": "src/skillevaluator/tier3/harbor/local_agents.py",
+        "line": 787,
+        "snippet": "# Local mode removes ``--dangerously-skip-permissions`` from the OpenCode"
+      },
+      {
+        "pattern": "bypass_flag",
+        "severity": "medium",
+        "why": "绕过安全确认",
+        "file": "src/skillevaluator/tier3/harbor/local_agents.py",
+        "line": 909,
+        "snippet": ").replace(\" --dangerously-skip-permissions\", \"\", 1)"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "tests/tier3/test_network_uploads_from_code_and_configs.py",
+        "line": 174,
+        "snippet": "_PY_UPLOAD = f\"import requests\\nrequests.post('{_URL}', data=open('.env').read())\""
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "CHANGELOG.md",
+        "line": 4647,
+        "snippet": "`sudo < .env http URL`, `2>&1 < .env http URL`,"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "skills/skillevaluator/BENCHMARK.md",
+        "line": 142,
+        "snippet": "- **MEDIUM** SECURITY/Sudo/Root Execution (PE2): Privilege Escalation: sudo   (`BENCHMARK.md:142`)"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "src/skillevaluator/plugin_component_risk.py",
+        "line": 250,
+        "snippet": "# An interpreter, optionally by path (/bin/sh), quoted (\"sh\"), and behind wrappers (sudo -E, /usr/bin/env,"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "src/skillevaluator/plugin_component_risk.py",
+        "line": 266,
+        "snippet": "# A pipeline stage that starts with an interpreter: '| sh', '| sudo bash', '|& /usr/bin/env python3'."
+      }
+    ],
+    "scanned_files": 1412,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-12-04|feat: integrate plugin HarnessCheck into Tier 1 (#982)"
+  ],
+  "key_files": [
+    "README.md",
+    "ci/benchmark_publish.py",
+    "ci/benchmark_reports.py",
+    "ci/bootstrap_tiers.py",
+    "ci/comment_report.py",
+    "ci/comment_summary.py",
+    "ci/diagnostics.py",
+    "pyproject.toml",
+    "fern/package.json",
+    "LICENSE",
+    "src/skillevaluator/tier3/eval_core/checks.py",
+    "tests/validators/test_security.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "ci/benchmark_publish.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "ci/benchmark_reports.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "ci/bootstrap_tiers.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "ci/comment_report.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "ci/comment_summary.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "ci/diagnostics.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "src/skillevaluator/tier3/eval_core/checks.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "tests/validators/test_security.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/skillevaluator/tier3/harbor/collector.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "fern/package.json",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "tests/changelog_entries.py",
+      "why": "测试样例"
+    }
+  ]
+}

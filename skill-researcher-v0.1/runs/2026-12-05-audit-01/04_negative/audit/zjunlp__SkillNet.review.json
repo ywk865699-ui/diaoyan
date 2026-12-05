@@ -1,0 +1,45 @@
+{
+  "repo": "zjunlp/SkillNet",
+  "commit": "edfbda23ac2108b59579300d050218558d20f6a6",
+  "files_read": [
+    {"path": "skills/skillnet/SKILL.md", "lines": "1-129", "why": "agent 入口：工作流、运行要求、结果契约"},
+    {"path": "skillnet-ai/src/skillnet_ai/evaluator.py", "lines": "780-900", "why": "PromptBuilder：不可信内容围栏与脚本执行结果的注入"},
+    {"path": "skillnet-ai/src/skillnet_ai/evaluator.py", "lines": "175-367", "why": "ScriptRunner：发现脚本、解析 usage 行、超时与失败分类"},
+    {"path": "skillnet-ai/src/skillnet_ai/searcher.py", "lines": "1-110", "why": "检索实现：托管 API 端点与参数"},
+    {"path": "skillnet-ai/src/skillnet_ai/core/prompts.py", "lines": "387-400", "why": "风险命中行上下文核查"}
+  ],
+  "claims": [
+    {"id": "C1", "claim": "搜索与公开下载无需模型 API Key", "verdict": "Confirmed",
+     "evidence": ["skills/skillnet/SKILL.md:40-41"], "note": "文档明确；但检索走托管端点，见 C2"},
+    {"id": "C2", "claim": "检索为本地实现，无外部服务依赖", "verdict": "Contradicted",
+     "evidence": ["skillnet-ai/src/skillnet_ai/searcher.py:62", "skillnet-ai/src/skillnet_ai/searcher.py:91"],
+     "note": "GET {skillnet_api_url}/v1/search，端点由配置解析，默认指向官方托管服务；本地无索引，断网即不可用"},
+    {"id": "C3", "claim": "评估会实际运行 skill 内的 Python 脚本", "verdict": "Confirmed",
+     "evidence": ["skillnet-ai/src/skillnet_ai/evaluator.py:237-247", "skillnet-ai/src/skillnet_ai/evaluator.py:333-367"],
+     "note": "ScriptRunner 自动发现 .py、从 usage 行构造命令、检测占位符与缺失输入、带超时执行并分类结果（success/failed/timeout/compiled_only）"},
+    {"id": "C4", "claim": "对被评估内容做提示词注入隔离", "verdict": "Confirmed",
+     "evidence": ["skillnet-ai/src/skillnet_ai/evaluator.py:794-804", "skillnet-ai/src/skillnet_ai/evaluator.py:852-868"],
+     "note": "每次构建提示词生成随机 nonce，用 <<<BEGIN UNTRUSTED nonce>>> 围栏包裹 SKILL.md/脚本/references/执行输出，并转义伪造的结束标记"},
+    {"id": "C5", "claim": "区分'下载成功/结构合法/模型评估完成/行为已验证'四种状态", "verdict": "Confirmed",
+     "evidence": ["skills/skillnet/SKILL.md:120-123"],
+     "note": "原文：Distinguish downloaded files, valid structure, completed model evaluation, and verified task behavior；与本次证据分级思路一致"},
+    {"id": "C6", "claim": "评估结果可逐条追溯到文件行", "verdict": "Absent",
+     "evidence": ["skills/skillnet/SKILL.md:104-112"],
+     "note": "输出为五维评语与可执行改进项，无强制 file:line 引用机制；证据来自模型判断而非定位",
+     "searched": "grep -n 'line|path:line|citation|source' evaluator.py → 仅引用路径，无行号要求"},
+    {"id": "C7", "claim": "许可证允许复用", "verdict": "Confirmed",
+     "evidence": ["facts.license=MIT (LICENSE 文件存在)", "skills/skillnet/SKILL.md:1-12"],
+     "note": "仓库根 LICENSE 为 MIT；skillnet-ai/ 另有独立 LICENSE"}
+  ],
+  "verification": [],
+  "risk_disposition": [
+    {"pattern": "os.system", "file": "skillnet-ai/src/skillnet_ai/core/prompts.py:394", "judgement": "非执行路径：位于生成提示词文本内（'no os.system(conda activate)'），约束生成物而非被调用"},
+    {"pattern": "ssh_access", "file": "skillnet-ai/src/skillnet_ai/core/injection.py:286", "judgement": "注入预筛规则表：把 .ssh 访问列为可疑模式，属防御代码"},
+    {"pattern": "eval/exec", "file": "skillnet-ai/tests/test_injection.py:125", "judgement": "测试用例中的攻击样例"}
+  ],
+  "unverified": [
+    "未 pip install skillnet-ai，未运行 CLI，'能装能跑'未验证",
+    "creator.py / router/ 未读",
+    "五维评估的具体评分口径在 core/prompts.py 的 SKILL_EVALUATION_PROMPT 中，未逐条读"
+  ]
+}

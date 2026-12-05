@@ -1,0 +1,44 @@
+{
+  "huggingface__upskill": {
+    "old_local_path": "<clone-dir>/huggingface__upskill",
+    "new_local_path": "<clone-dir>\\huggingface__upskill",
+    "historical_commit": "eec8ab46f970a880e4d21cfd41dff50ac08c6847",
+    "clone_head": "eec8ab46f970a880e4d21cfd41dff50ac08c6847",
+    "commit_match": true
+  },
+  "lingzhi227__agent-research-skills": {
+    "old_local_path": "<clone-dir>/lingzhi227__agent-research-skills",
+    "new_local_path": "<clone-dir>\\lingzhi227__agent-research-skills",
+    "historical_commit": "9e6c085d65e313e475e921fdfe795ac11eb7589e",
+    "clone_head": "9e6c085d65e313e475e921fdfe795ac11eb7589e",
+    "commit_match": true
+  },
+  "NVIDIA__SkillEvaluator": {
+    "old_local_path": "<clone-dir>/NVIDIA__SkillEvaluator",
+    "new_local_path": "<clone-dir>\\NVIDIA__SkillEvaluator",
+    "historical_commit": "b05a3290d068ebaef59461ccf50c9f66952aa699",
+    "clone_head": "b05a3290d068ebaef59461ccf50c9f66952aa699",
+    "commit_match": true
+  },
+  "py-sit__github-search-skill": {
+    "old_local_path": "<clone-dir>/py-sit__github-search-skill",
+    "new_local_path": "<clone-dir>\\py-sit__github-search-skill",
+    "historical_commit": "775b834142ab8b819df6315bb90ddc364ce534ad",
+    "clone_head": "775b834142ab8b819df6315bb90ddc364ce534ad",
+    "commit_match": true
+  },
+  "SkillAudit__skillaudit": {
+    "old_local_path": "<clone-dir>/SkillAudit__skillaudit",
+    "new_local_path": "<clone-dir>\\SkillAudit__skillaudit",
+    "historical_commit": "349eff1e12cf6f210aa9b865a9e865b948b5a89b",
+    "clone_head": "349eff1e12cf6f210aa9b865a9e865b948b5a89b",
+    "commit_match": true
+  },
+  "zjunlp__SkillNet": {
+    "old_local_path": "<clone-dir>/zjunlp__SkillNet",
+    "new_local_path": "<clone-dir>\\zjunlp__SkillNet",
+    "historical_commit": "edfbda23ac2108b59579300d050218558d20f6a6",
+    "clone_head": "edfbda23ac2108b59579300d050218558d20f6a6",
+    "commit_match": true
+  }
+}

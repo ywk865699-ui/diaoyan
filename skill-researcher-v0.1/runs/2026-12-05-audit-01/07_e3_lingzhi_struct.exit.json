@@ -1,0 +1,14 @@
+{
+  "cmd": [
+    "<python>",
+    "<clone-dir>\\lingzhi227__agent-research-skills\\skills\\github-research\\scripts\\analyze_repo_structure.py",
+    "--repo-dir",
+    "<clone-dir>\\py-sit__github-search-skill",
+    "--output",
+    "<repo-root>\\skill-researcher-v0.1\\runs\\2026-12-05-audit-01\\07_e3\\struct_py-sit.json"
+  ],
+  "cwd": "<clone-dir>\\lingzhi227__agent-research-skills",
+  "start": "2026-12-05T22:00:52+08:00",
+  "end": "2026-12-05T22:00:52+08:00",
+  "exit": 0
+}

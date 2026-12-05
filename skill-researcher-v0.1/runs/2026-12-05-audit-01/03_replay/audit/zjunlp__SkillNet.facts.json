@@ -1,0 +1,178 @@
+{
+  "repo": "zjunlp/SkillNet",
+  "url": "https://github.com/zjunlp/SkillNet",
+  "slug": "zjunlp__SkillNet",
+  "acquired_at": "2026-12-05T21:27:42+08:00",
+  "method": "local path",
+  "local_path": "<clone-dir>\\zjunlp__SkillNet",
+  "commit": "edfbda23ac2108b59579300d050218558d20f6a6",
+  "commit_date": "2026-11-02T07:42:08Z",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 71,
+    "dir_count": 15,
+    "total_kb": 942.1,
+    "top_level": [
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "skillnet-ai",
+      "skills"
+    ],
+    "loc_total": 17839,
+    "loc_by_ext": {
+      ".py": 10168,
+      ".json": 1914,
+      ".md": 1827,
+      ".css": 1686,
+      ".tsx": 1279,
+      ".ts": 782,
+      ".toml": 93,
+      ".mjs": 76,
+      ".html": 14
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "skillnet-ai/setup.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "skillnet-ai/pyproject.toml",
+      "skillnet-ai/setup.py"
+    ],
+    "python": [],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "skillnet-ai/tests/test_analyze.py",
+      "skillnet-ai/tests/test_evaluator_injection_boundary.py",
+      "skillnet-ai/tests/test_injection.py",
+      "skillnet-ai/tests/test_route.py",
+      "skillnet-ai/tests/test_sdk_search_sources.py"
+    ],
+    "count": 5,
+    "ci": []
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "skillnet-ai/src/skillnet_ai/core/prompts.py",
+        "line": 394,
+        "snippet": "- Scripts must be self-contained and runnable (no os.system('conda activate'))"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "skillnet-ai/tests/test_injection.py",
+        "line": 125,
+        "snippet": "text = \"exec(base64.b64decode(PAYLOAD))\\n\""
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "skillnet-ai/src/skillnet_ai/core/injection.py",
+        "line": 286,
+        "snippet": "r\"|(\\.aws/credentials|\\.ssh/id_[a-z0-9_]+|\\.netrc|/etc/shadow)\","
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "skillnet-ai/src/skillnet_ai/core/injection.py",
+        "line": 550,
+        "snippet": "decoded = base64.b64decode(blob, validate=True).decode(\"utf-8\", \"ignore\")"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "skillnet-ai/tests/test_injection.py",
+        "line": 125,
+        "snippet": "text = \"exec(base64.b64decode(PAYLOAD))\\n\""
+      }
+    ],
+    "scanned_files": 63,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-11-02|release: prepare skillnet-ai 0.1.5 with DSH routing"
+  ],
+  "key_files": [
+    "README.md",
+    "skillnet-ai/setup.py",
+    "skillnet-ai/pyproject.toml",
+    "LICENSE",
+    "skillnet-ai/src/skillnet_ai/evaluator.py",
+    "skillnet-ai/src/skillnet_ai/creator.py",
+    "skillnet-ai/src/skillnet_ai/core/prompts.py",
+    "skillnet-ai/src/skillnet_ai/web/ui/src/App.tsx",
+    "skillnet-ai/tests/test_route.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "skillnet-ai/setup.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "skillnet-ai/src/skillnet_ai/evaluator.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "skillnet-ai/src/skillnet_ai/creator.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "skillnet-ai/src/skillnet_ai/core/prompts.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "skillnet-ai/pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "skillnet-ai/setup.py",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "skillnet-ai/tests/test_analyze.py",
+      "why": "测试样例"
+    }
+  ]
+}

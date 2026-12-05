@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-12-05T21:24:04+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "skill evaluation agent in:name,description stars:>=2 archived:false",
+      "at": "2026-12-05T21:24:04+08:00",
+      "status": 200,
+      "total_count": 378,
+      "returned": 15,
+      "taken": 15
+    },
+    {
+      "query": "\"github repository research\" in:name,description stars:>=2 archived:false",
+      "at": "2026-12-05T21:24:04+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    },
+    {
+      "query": "topic:agent-skill stars:>=2 archived:false",
+      "at": "2026-12-05T21:24:04+08:00",
+      "status": 200,
+      "total_count": 2475,
+      "returned": 15,
+      "taken": 15
+    },
+    {
+      "query": "awesome claude skills in:name stars:>=2 archived:false",
+      "at": "2026-12-05T21:24:04+08:00",
+      "status": 200,
+      "total_count": 71,
+      "returned": 15,
+      "taken": 15
+    }
+  ],
+  "total_candidates": 50,
+  "added_this_run": 50,
+  "seeds": {
+    "note": "用户指定/上一阶段已确认的参考项目，不依赖关键词召回；元数据于本轮重新经 REST 核实",
+    "repos": [
+      "py-sit/github-search-skill",
+      "lingzhi227/agent-research-skills",
+      "zjunlp/SkillNet",
+      "SkillAudit/skillaudit"
+    ],
+    "api": "GET https://api.github.com/repos/{owner}/{repo}",
+    "at": "2026-12-05T21:36:16+0800"
+  }
+}

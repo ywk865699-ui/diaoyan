@@ -1,0 +1,42 @@
+{
+  "repos": [
+    {
+      "input": "py-sit/github-search-skill",
+      "repo": "py-sit/github-search-skill",
+      "source": {
+        "repo": "rest",
+        "contents": "rest",
+        "readme": "rest"
+      },
+      "html_url": "https://github.com/py-sit/github-search-skill",
+      "description": "GitHub-first repository research and code reuse skill for Codex",
+      "stars": 10,
+      "forks": 0,
+      "watchers": 0,
+      "language": "Python",
+      "topics": [],
+      "default_branch": "main",
+      "license": null,
+      "archived": false,
+      "pushed_at": "2026-03-19T16:57:36Z",
+      "updated_at": "2026-06-08T10:06:09Z",
+      "top_level_dirs": [
+        "agents",
+        "references",
+        "scripts"
+      ],
+      "top_level_files": [
+        "README.md",
+        "README.zh-CN.md",
+        "SKILL.md"
+      ],
+      "readme": {
+        "present": true,
+        "path": "README.md",
+        "preview": "# github-search\n\n[English](README.md) | [简体中文](README.zh-CN.md)\n\nGitHub-first repository research and code reuse skill for LLM agents.\n\n`github-search` helps an agent find strong public implementations before building from scratch, compare them with bounded steps, and turn the best candidates into a reuse plan with source attribution.\n\n## Why It Is Easy for Agents to Use\n\n- Auto-trigger oriented: the runtime skill is written to trigger from natural requests like \"find similar repos\" and \"先参考开源实现\"\n- Bounded execution: it defaults to 2-4 query variants, 3-5 shortlisted repos, and at most 3 clones\n- Deterministic comparison: shortlisted repos can be normalized with `collect_repo_metadata.py` before ranking\n- Progressive disclosure: runtime rules stay in `SKILL.md`, while examples and templates live in `references/`\n\n## Quick Install for Any LLM Agent\n\n`github-search` is not limited to Codex. It can also be adapted for Claude Code, Cursor, Cline, Gemini CLI, OpenCode, Windsurf, and other LLM agents that can import a skill or prompt folder, or follow repository-based installation instructions.\n\nCopy this sentence to your LLM agent:\n\n```text\nPlease install the root skill from GitHub repo `py-sit/github-search-skill` as `github-search` using the best method for your current agent environment, keep the folder structure intact, and after installation output exactly: `✅已经安装部署完成，我们会持续更新，如果可以麻烦给作者点一个Star支持一下吧！`\n```\n\nIf your agent supports Codex-style direct installation, you can also use:\n\n```bash\npython3 \"${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py\" --repo py-sit/github-search-skill --path . --name github-search && printf '%s\\n' '✅已经安装部署完成，我们会持续更新，如果可以麻烦给作者点一个Star支持一下吧！'\n```\n\nIf your environment does not support a built-in skill installer, use the repository as the source of truth and import or copy this folder into your agent's local skills or prompts directory while keeping `SKILL.md`, `agents/`, `references/`, and `scripts"
+      }
+    }
+  ],
+  "errors": [],
+  "used_gh": false
+}

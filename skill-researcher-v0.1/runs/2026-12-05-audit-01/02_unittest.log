@@ -1,0 +1,15 @@
+# command: ['<python>', '-m', 'unittest', 'discover', '-s', 'tests', '-v']
+# cwd: <repo-root>\skill-researcher-v0.1\skill-researcher
+# start: 2026-12-05T21:59:35+08:00  end: 2026-12-05T21:59:35+08:00  exit: 0
+
+===== STDOUT =====
+
+===== STDERR =====
+test_met_without_evidence_fails (test_scoring_guard.TestScoringGuard.test_met_without_evidence_fails) ... ok
+test_missing_evidence_file_fails (test_scoring_guard.TestScoringGuard.test_missing_evidence_file_fails) ... ok
+test_ok_path_produces_report (test_scoring_guard.TestScoringGuard.test_ok_path_produces_report) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.425s
+
+OK

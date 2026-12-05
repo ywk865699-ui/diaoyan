@@ -1,0 +1,75 @@
+{
+  "repo_id": "unknown/unknown",
+  "total_files": 9,
+  "total_loc": 777,
+  "languages": {
+    "Markdown": 450,
+    "Python": 204,
+    "Shell": 112,
+    "YAML": 11
+  },
+  "key_files": [
+    "README.md",
+    "README.zh-CN.md",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/evaluation-checklist.md",
+    "references/output-template.md",
+    "references/query-patterns.md",
+    "scripts/clone_or_update_repos.sh",
+    "scripts/collect_repo_metadata.py"
+  ],
+  "entry_points": [
+    "scripts/clone_or_update_repos.sh",
+    "scripts/collect_repo_metadata.py"
+  ],
+  "config_files": [],
+  "test_files": [],
+  "doc_files": [
+    "README.md",
+    "README.zh-CN.md",
+    "SKILL.md",
+    "references/evaluation-checklist.md",
+    "references/output-template.md",
+    "references/query-patterns.md"
+  ],
+  "tree": "py-sit__github-search-skill/\n  README.md\n  README.zh-CN.md\n  SKILL.md\n  agents/\n    openai.yaml\n  references/\n    evaluation-checklist.md\n    output-template.md\n    query-patterns.md\n  scripts/\n    clone_or_update_repos.sh\n    collect_repo_metadata.py",
+  "file_size_top10": [
+    [
+      "scripts/collect_repo_metadata.py",
+      204
+    ],
+    [
+      "README.md",
+      138
+    ],
+    [
+      "README.zh-CN.md",
+      138
+    ],
+    [
+      "scripts/clone_or_update_repos.sh",
+      112
+    ],
+    [
+      "SKILL.md",
+      70
+    ],
+    [
+      "references/evaluation-checklist.md",
+      46
+    ],
+    [
+      "references/output-template.md",
+      30
+    ],
+    [
+      "references/query-patterns.md",
+      28
+    ],
+    [
+      "agents/openai.yaml",
+      11
+    ]
+  ]
+}

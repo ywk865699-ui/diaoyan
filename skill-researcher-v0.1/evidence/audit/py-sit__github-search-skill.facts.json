@@ -1,0 +1,124 @@
+{
+  "repo": "py-sit/github-search-skill",
+  "url": "https://github.com/py-sit/github-search-skill",
+  "slug": "py-sit__github-search-skill",
+  "acquired_at": "2026-12-05T21:25:15+08:00",
+  "method": "git clone --depth 1",
+  "local_path": "<clone-dir>/py-sit__github-search-skill",
+  "commit": "775b834142ab8b819df6315bb90ddc364ce534ad",
+  "commit_date": "2026-03-20T00:57:24+08:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 9,
+    "dir_count": 3,
+    "total_kb": 35.4,
+    "top_level": [
+      "README.md",
+      "README.zh-CN.md",
+      "SKILL.md",
+      "agents",
+      "references",
+      "scripts"
+    ],
+    "loc_total": 1013,
+    "loc_by_ext": {
+      ".md": 628,
+      ".py": 240,
+      ".sh": 134,
+      ".yaml": 11
+    }
+  },
+  "entry_points": [
+    {
+      "path": "SKILL.md",
+      "kind": "skill"
+    },
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "scripts/clone_or_update_repos.sh",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/collect_repo_metadata.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [],
+    "python": [],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": false,
+    "files": [],
+    "count": 0,
+    "ci": []
+  },
+  "license": {
+    "file": null,
+    "spdx_guess": "none",
+    "first_line": ""
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "scripts/collect_repo_metadata.py",
+        "line": 143,
+        "snippet": "decoded = base64.b64decode(raw).decode(\"utf-8\", errors=\"replace\")"
+      }
+    ],
+    "scanned_files": 9,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-03-20|Refine github-search skill routing and docs"
+  ],
+  "key_files": [
+    "SKILL.md",
+    "README.md",
+    "scripts/clone_or_update_repos.sh",
+    "scripts/collect_repo_metadata.py"
+  ],
+  "read_priority": [
+    {
+      "path": "SKILL.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "scripts/clone_or_update_repos.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/collect_repo_metadata.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/collect_repo_metadata.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "scripts/clone_or_update_repos.sh",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    }
+  ]
+}

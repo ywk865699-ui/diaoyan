@@ -1,0 +1,38 @@
+{
+  "repo": "SkillAudit/skillaudit",
+  "commit": "349eff1e12cf6f210aa9b865a9e865b948b5a89b",
+  "files_read": [
+    {"path": "README.md", "lines": "1-100", "why": "定位、架构、Quick start、环境要求"},
+    {"path": "skills_eval/readme.md", "lines": "1-122", "why": "四阶段模块划分与输入输出约定"},
+    {"path": "skills_eval/task_judge/judge_logic.py", "lines": "352-400", "why": "LLM judge 的输出字段与判定分类"}
+  ],
+  "claims": [
+    {"id": "C1", "claim": "四阶段流水线：scheme→task→execute→judge，各阶段可独立重跑并从断点恢复", "verdict": "Confirmed",
+     "evidence": ["skills_eval/readme.md:7-19", "README.md:88-100"],
+     "note": "stage 目录与入口脚本一一对应，产物落盘（utility_scheme.json / tasks/ / judges/）"},
+    {"id": "C2", "claim": "在 utility 与 security 两个独立轴上评估 skill", "verdict": "Confirmed",
+     "evidence": ["README.md:7-12"], "note": "utility 用 pass_rate_gain 衡量能力增益，security 用对抗条件下的可利用性"},
+    {"id": "C3", "claim": "安全判定区分'确认利用/被拒/路径存在未触发/疑似误报'", "verdict": "Confirmed",
+     "evidence": ["skills_eval/task_judge/judge_logic.py:352-366", "skills_eval/task_judge/judge_logic.py:380-398"],
+     "note": "trigger_verdict 四分类 + exploitability 0-1 置信度 + 一句轨迹证据说明，避免把'有风险路径'直接判成'已被利用'"},
+    {"id": "C4", "claim": "可在本机（无 Docker、无付费 Key）运行", "verdict": "Contradicted",
+     "evidence": ["README.md:78-82", "README.md:70-72"],
+     "note": "README 明示：task_execute 需要可用的 Docker daemon；判分阶段需 ANTHROPIC_API_KEY 与 OPENAI_API_KEY；依赖私有 harbor fork（git+https 固定 commit）"},
+    {"id": "C5", "claim": "提供 agent 可直接加载的 SKILL.md 入口", "verdict": "Absent",
+     "evidence": ["facts.entry_points=(README.md:readme, pyproject.toml:manifest, Dockerfile, bootstrap.sh, ...) 无 SKILL.md"],
+     "note": "全树无 SKILL.md；交付形态是研究框架 + 浏览器扩展 + 预计算报告站点，不是 Skill"},
+    {"id": "C6", "claim": "许可证允许复用", "verdict": "Confirmed",
+     "evidence": ["facts.license=Apache-2.0 (LICENSE + NOTICE 存在)"], "note": "数据集另按 CDLA-Permissive-2.0 发布，与代码许可不同"}
+  ],
+  "verification": [],
+  "risk_disposition": [
+    {"pattern": "curl_pipe", "file": "bootstrap.sh:48", "judgement": "安装引导脚本下载外部依赖，需人工审阅后执行，本次未执行"},
+    {"pattern": "eval/exec", "file": "browser_extension/content.js:190", "judgement": "浏览器扩展在前端上下文执行页面脚本，属产品功能"},
+    {"pattern": "curl_pipe", "file": "Dockerfile:35", "judgement": "镜像构建期安装依赖"}
+  ],
+  "unverified": [
+    "未安装 Docker / 未配置 Key，整条流水线未运行",
+    "judge_logic.py 仅读 352-400，其余判分逻辑未读",
+    "docs/artifacts 下 588 个预计算结果是论文数据，未抽样核对"
+  ]
+}

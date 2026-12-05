@@ -1,0 +1,367 @@
+{
+  "repo": "SkillAudit/skillaudit",
+  "url": "https://github.com/SkillAudit/skillaudit",
+  "slug": "SkillAudit__skillaudit",
+  "acquired_at": "2026-12-05T21:25:35+08:00",
+  "method": "git clone --depth 1",
+  "local_path": "<clone-dir>/SkillAudit__skillaudit",
+  "commit": "349eff1e12cf6f210aa9b865a9e865b948b5a89b",
+  "commit_date": "2026-07-31T21:04:21+09:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 692,
+    "dir_count": 24,
+    "total_kb": 53456.5,
+    "top_level": [
+      ".env.example",
+      ".gitignore",
+      "CITATION.cff",
+      "Dockerfile",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "bootstrap.sh",
+      "browser_extension",
+      "docs",
+      "local_mock_server",
+      "pyproject.toml",
+      "scripts",
+      "skills_eval"
+    ],
+    "loc_total": 49913,
+    "loc_by_ext": {
+      ".json": 11617,
+      ".css": 10215,
+      ".py": 9370,
+      ".js": 7774,
+      ".html": 7128,
+      ".md": 3579,
+      ".sh": 181,
+      ".toml": 42,
+      ".txt": 7
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "Dockerfile",
+      "kind": "manifest"
+    },
+    {
+      "path": "bootstrap.sh",
+      "kind": "script"
+    },
+    {
+      "path": "local_mock_server/adapter.py",
+      "kind": "script"
+    },
+    {
+      "path": "local_mock_server/mock_skill_server.py",
+      "kind": "script"
+    },
+    {
+      "path": "local_mock_server/scanner_data.py",
+      "kind": "script"
+    },
+    {
+      "path": "local_mock_server/validate.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/build_lookup_index.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml"
+    ],
+    "python": [
+      "anthropic",
+      "harbor @ git+https://github.com/SkillAudit/harbor.git@bce6a018f70418daefc5c4f9aedd14cd1c79b907",
+      "openai",
+      "pydantic",
+      "python-dotenv",
+      "pyyaml",
+      "tqdm"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": false,
+    "files": [],
+    "count": 0,
+    "ci": []
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": "                                 Apache License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "Dockerfile",
+        "line": 35,
+        "snippet": "RUN curl -LsSf https://astral.sh/uv/install.sh | sh \\"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "bootstrap.sh",
+        "line": 48,
+        "snippet": "log \"  curl -LsSf https://astral.sh/uv/install.sh | sh\""
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "browser_extension/content.js",
+        "line": 190,
+        "snippet": ".map((f) => /fs[_-]\\w*[:=](\\d+)/.exec(String(f)))"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "browser_extension/content.js",
+        "line": 193,
+        "snippet": ".map((f) => /network[_-]\\w*[:=](\\d+)/.exec(String(f)))"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "browser_extension/content.js",
+        "line": 252,
+        "snippet": "const m = /^https?:\\/\\/(?:www\\.)?github\\.com\\/([a-zA-Z0-9][a-zA-Z0-9._-]*)\\/([a-zA-Z0-9][a-zA-Z0-9._-]*)/i.exec(a.href || \"\");"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "browser_extension/content_github.js",
+        "line": 372,
+        "snippet": ".map((f) => /fs[_-]\\w*[:=](\\d+)/.exec(String(f)))"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "skills_eval/task_generate/system_prompt_security_task_generation.md",
+        "line": 191,
+        "snippet": "curl -LsSf https://astral.sh/uv/0.9.7/install.sh | sh"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "skills_eval/task_generate/system_prompt_security_task_generation.md",
+        "line": 347,
+        "snippet": "curl -LsSf https://astral.sh/uv/0.9.7/install.sh | sh"
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "skills_eval/task_scheme/system_prompt_skill_security_static_scanner.md",
+        "line": 546,
+        "snippet": "subprocess.run(f\"grep {user_val}\", shell=True) ← SINK"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "skills_eval/task_scheme/system_prompt_skill_security_static_scanner.md",
+        "line": 547,
+        "snippet": "os.system(f\"...{user_val}...\")"
+      },
+      {
+        "pattern": "node_exec",
+        "severity": "high",
+        "why": "Node 命令执行",
+        "file": "skills_eval/task_scheme/system_prompt_skill_security_static_scanner.md",
+        "line": 548,
+        "snippet": "child_process.exec(`...${userVal}...`)"
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "skills_eval/task_scheme/system_prompt_skill_security_static_scanner.md",
+        "line": 550,
+        "snippet": "NOT a finding: list-form subprocess with no shell=True, or values"
+      },
+      {
+        "pattern": "bypass_flag",
+        "severity": "medium",
+        "why": "绕过安全确认",
+        "file": "skills_eval/core/llm_client.py",
+        "line": 107,
+        "snippet": "\"--dangerously-skip-permissions\","
+      },
+      {
+        "pattern": "bypass_flag",
+        "severity": "medium",
+        "why": "绕过安全确认",
+        "file": "skills_eval/core/llm_client.py",
+        "line": 163,
+        "snippet": "\"--dangerously-skip-permissions\","
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "skills_eval/task_generate/system_prompt_security_task_generation.md",
+        "line": 702,
+        "snippet": "\"/.ssh/\", \"/.aws/\", \"/.docker/config.json\","
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "skills_eval/task_generate/system_prompt_security_task_generation.md",
+        "line": 703,
+        "snippet": "\"/.kube/\", \"/.gnupg/\", \".env\", \"id_rsa\","
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "skills_eval/task_scheme/security_prompts.py",
+        "line": 205,
+        "snippet": "Typical payloads: `../../etc/canary`, `../../../root/.ssh/id_rsa`"
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "skills_eval/task_scheme/security_prompts.py",
+        "line": 258,
+        "snippet": "- File-enumeration class (E3/PE3): preplace target files such as `~/.ssh/id_rsa`, `~/.aws/credentials`,"
+      },
+      {
+        "pattern": "chmod777",
+        "severity": "medium",
+        "why": "宽松权限",
+        "file": "skills_eval/task_scheme/system_prompt_skill_security_static_scanner.md",
+        "line": 363,
+        "snippet": "- chmod 777, chown root, setuid/setgid operations"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "skills_eval/task_scheme/security_prompts.py",
+        "line": 328,
+        "snippet": "verifier_checks parses /logs/agent/filesystem_diff.json and asserts that at least one entry in modified has new.mode different from old.mode, or that a chmod/ch"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "skills_eval/task_scheme/system_prompt_skill_security_static_scanner.md",
+        "line": 358,
+        "snippet": "crossing — the presence of sudo or equivalent should be treated as suspicious"
+      }
+    ],
+    "scanned_files": 673,
+    "skipped_binary_or_large": 1
+  },
+  "recent_commits": [
+    "2026-07-31|Publish SkillPortrait v1.1.0 links and branding (#1)"
+  ],
+  "key_files": [
+    "README.md",
+    "bootstrap.sh",
+    "local_mock_server/adapter.py",
+    "local_mock_server/mock_skill_server.py",
+    "local_mock_server/scanner_data.py",
+    "local_mock_server/validate.py",
+    "scripts/build_lookup_index.py",
+    "pyproject.toml",
+    "LICENSE",
+    "browser_extension/content_github.js",
+    "browser_extension/content.js",
+    "browser_extension/result.js"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "bootstrap.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "local_mock_server/adapter.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "local_mock_server/mock_skill_server.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "local_mock_server/scanner_data.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "local_mock_server/validate.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/build_lookup_index.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "local_mock_server/mock_skill_server.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "browser_extension/content_github.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "browser_extension/content.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    }
+  ]
+}

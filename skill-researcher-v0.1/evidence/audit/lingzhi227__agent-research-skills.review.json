@@ -1,0 +1,44 @@
+{
+  "repo": "lingzhi227/agent-research-skills",
+  "commit": "9e6c085d65e313e475e921fdfe795ac11eb7589e",
+  "files_read": [
+    {"path": "skills/github-research/SKILL.md", "lines": "1-415", "why": "6 阶段流水线、脚本清单、质量约定、错误处理"},
+    {"path": "skills/github-research/scripts/analyze_repo_structure.py", "lines": "1-60", "why": "结构分析实现：SKIP_DIRS、语言映射、LOC 统计"}
+  ],
+  "claims": [
+    {"id": "C1", "claim": "六阶段流水线：intake→discovery→filtering→deep dive→analysis→blueprint", "verdict": "Confirmed",
+     "evidence": ["skills/github-research/SKILL.md:26-35", "skills/github-research/SKILL.md:88-388"],
+     "note": "每阶段有目标、命令、检查点；输出目录结构与 JSONL 主库 repo_db.jsonl 均已定义"},
+    {"id": "C2", "claim": "多源发现并去重（50-200 仓），记录 discovery log", "verdict": "Confirmed",
+     "evidence": ["skills/github-research/SKILL.md:118-185"], "note": "GitHub 关键词/代码搜索、Papers With Code、直接 URL 四路；按 repo_id 去重"},
+    {"id": "C3", "claim": "深层代码阅读并映射 paper→file+function", "verdict": "Confirmed",
+     "evidence": ["skills/github-research/SKILL.md:305-317", "skills/github-research/SKILL.md:337-345"],
+     "note": "明确写 'Do NOT just summarize READMEs'，technique_map 要求定位到 repo+file+function"},
+    {"id": "C4", "claim": "统一评分可直接用于选型", "verdict": "Contradicted",
+     "evidence": ["skills/github-research/SKILL.md:244-249"],
+     "note": "composite=relevance*0.4+quality*0.35+activity*0.25，quality 由 log(stars) 与是否 archived 算出——热度即质量，与'证据优先'冲突；无证据等级"},
+    {"id": "C5", "claim": "可在本机（无 gh CLI）运行", "verdict": "Contradicted",
+     "evidence": ["skills/github-research/SKILL.md:398", "skills/github-research/SKILL.md:55-56"],
+     "note": "文档自述 '`gh` CLI is required for GitHub API access (must be authenticated)'；本机 gh 未安装，搜索路径直接不可用"},
+    {"id": "C6", "claim": "脚本为纯标准库、可独立执行", "verdict": "Confirmed",
+     "evidence": ["skills/github-research/SKILL.md:397", "skills/github-research/scripts/analyze_repo_structure.py:1-14"],
+     "note": "仅 import argparse/json/os/re/sys；实测 exit=0 并产出结构 JSON"},
+    {"id": "C7", "claim": "许可证允许复用代码", "verdict": "Contradicted",
+     "evidence": ["facts.license=spdx_guess:none (目录内无 LICENSE/COPYING 文件)"],
+     "note": "facts.json 由 audit_repo.py 扫描全树生成，未发现任何许可证文件；GitHub API license 字段同为 null"}
+  ],
+  "verification": [
+    {"what": "python skills/github-research/scripts/analyze_repo_structure.py --repo-dir <py-sit clone> --output struct.json", "exit": 0,
+     "output_excerpt": "[analyze] Files: 9, LOC: 777, Languages: 4 -> struct.json {total_files:9,total_loc:777,languages:{Markdown:450,Python:204,...}}"}
+  ],
+  "risk_disposition": [
+    {"pattern": "eval/exec", "file": "SKILLS_DESIGN.md:574", "judgement": "文档示例文本，非执行路径"},
+    {"pattern": "sudo", "file": "skills/paper-compilation/SKILL.md:78", "judgement": "LaTeX 安装说明中的系统包安装步骤，属文档"},
+    {"pattern": "base64", "file": "skills/github-research/scripts/repo_readme_fetch.py:46", "judgement": "解码 API 返回的 README，正常用途"}
+  ],
+  "unverified": [
+    "search_github.py / repo_metadata.py 依赖 gh，未运行",
+    "20 个 skill 中仅审了 github-research 一个，其余未评估",
+    "install.sh 未读"
+  ]
+}

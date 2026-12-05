@@ -41,6 +41,8 @@ runs/
 在 `runs/2026-12-05-audit-01/` 下执行 `sha256sum -c manifest.sha256`（Windows 可用 `Get-FileHash` 逐条比对）。
 仓库根 `.gitattributes` 已对 `runs/` 与 `evidence/` 关闭换行转换（`-text`），保证检出后字节与清单一致；若你的 Git 配置强制转换过换行，请重新以 `-text` 方式检出后再校验。
 
+> 清单在 2026-12-05 22:12 重算过一次：11 个 JSON/MD 文件仅把 CRLF 统一为 LF，文本内容未改（`git diff --ignore-cr-at-eol` 可验证），随后按新字节计算哈希。此前那版清单在 `-text` 检出方式下会出现 11 项不一致。
+
 ## 脱敏声明
 
 日志中的本机绝对路径已替换为占位符（`<python>`、`<home>`、`<repo-root>`、`<clone-dir>`、`<tmp>`），**只替换路径字符串，不改命令参数、不改输出、不改退出码、不改时间戳**。`manifest.sha256` 的哈希对应脱敏后的字节，用于校验文件未被再次改动。

@@ -48,8 +48,8 @@
     },
     {
       "path": "03_diff_summary.json",
-      "bytes": 290,
-      "sha256": "d36c8c47dd43016b2b563b437329b2922ab78719c9bddce823a185baf7be6868"
+      "bytes": 277,
+      "sha256": "c22b6f0a4ff591a0139273d7e1f2656048a405c5dba9999065fe033657c17e46"
     },
     {
       "path": "03_replay/00-需求分析.md",
@@ -88,13 +88,13 @@
     },
     {
       "path": "03_replay/03_evaluation.md",
-      "bytes": 17947,
-      "sha256": "e5cec6307b9cf95f8fbcafedda22c1131985e2035c229539fd7fe934bd469b93"
+      "bytes": 17826,
+      "sha256": "a8ad540ba872d494f8444fefd57a057af8ef916dfea9b0400b2365395428ddb7"
     },
     {
       "path": "03_replay/03_ranking.md",
-      "bytes": 1866,
-      "sha256": "20d3263e0a9487e2470a8d081d3d14720d6298d7156468fcc5a5c6f1577eef22"
+      "bytes": 1839,
+      "sha256": "b2a448b0142f8da34ef3532ca334c58df2e7d334ef1abef6862bb9210ddc23f7"
     },
     {
       "path": "03_replay/04-推荐结论.md",
@@ -263,13 +263,13 @@
     },
     {
       "path": "04_negative/03_evaluation.md",
-      "bytes": 17947,
-      "sha256": "e5cec6307b9cf95f8fbcafedda22c1131985e2035c229539fd7fe934bd469b93"
+      "bytes": 17826,
+      "sha256": "a8ad540ba872d494f8444fefd57a057af8ef916dfea9b0400b2365395428ddb7"
     },
     {
       "path": "04_negative/03_ranking.md",
-      "bytes": 1866,
-      "sha256": "20d3263e0a9487e2470a8d081d3d14720d6298d7156468fcc5a5c6f1577eef22"
+      "bytes": 1839,
+      "sha256": "b2a448b0142f8da34ef3532ca334c58df2e7d334ef1abef6862bb9210ddc23f7"
     },
     {
       "path": "04_negative/04-推荐结论.md",
@@ -383,8 +383,8 @@
     },
     {
       "path": "04_negative/scores/py-sit__github-search-skill.json",
-      "bytes": 6818,
-      "sha256": "008838151085497f5ad93e094faf7c7035beac16e4485cf5d279ba441d730edb"
+      "bytes": 6586,
+      "sha256": "aedbf732c4b16b208dc848505a7c131f1edfe101797dd87ae5d9c83090c84bb4"
     },
     {
       "path": "04_negative/scores/zjunlp__SkillNet.json",
@@ -403,8 +403,8 @@
     },
     {
       "path": "05_facts_compare.json",
-      "bytes": 180,
-      "sha256": "8dc474f342566aa51cf2d0d008d18242ece6951416e5e9993b490a54915b2f60"
+      "bytes": 171,
+      "sha256": "3db41e82b5ca44b80bf2e621bcb494cdd40814f776a695133c1fe4a2dd6f6a20"
     },
     {
       "path": "05_facts_recompute.exit.json",
@@ -423,8 +423,8 @@
     },
     {
       "path": "06_evidence_chain.json",
-      "bytes": 17600,
-      "sha256": "5bcc2736dc7a5b1dc19aecd66e01654dda291160a52699ef143baba6b6a9e899"
+      "bytes": 16794,
+      "sha256": "76d15b04cc9cd3adcfd7ae8f84b4449574d6ce45bdbbf64c1c441dee141b6893"
     },
     {
       "path": "07_e3/metadata_py-sit.err.txt",
@@ -433,18 +433,18 @@
     },
     {
       "path": "07_e3/metadata_py-sit.json",
-      "bytes": 3234,
-      "sha256": "c8fb07928c2f09c3d8421775021629250e2c1e3da42b04b4f0eef4cdfa001aea"
+      "bytes": 3192,
+      "sha256": "91c91d85ffdd405d728cb4cf14ec9593d3219dfa50539683631b0d8d3ed9ba1e"
     },
     {
       "path": "07_e3/struct_py-sit.json",
-      "bytes": 1680,
-      "sha256": "e4afa72239ad498e3e232a3bf6b61a700969761a2f42241fda5cd2c6a5c749b4"
+      "bytes": 1606,
+      "sha256": "201b67c2aad46ccd8157ec85ce8d40d101a4ec33f364ab6d9f7494d95a4bbd51"
     },
     {
       "path": "07_e3_compare.json",
-      "bytes": 721,
-      "sha256": "bb589ccb16cfdd436a4a544d6ae1a68f8423150d5a9e814d3b4283530b1c068e"
+      "bytes": 700,
+      "sha256": "d20702554120269e4a83f3a5233d9c7b7c1934dd42f7f6c1410db07543abe607"
     },
     {
       "path": "07_e3_lingzhi_struct.exit.json",
@@ -471,5 +471,19 @@
       "bytes": 670,
       "sha256": "c1dd437471167c59182ecbbf89ee9891ceeb71cdc0d555f6d2cf75fe578c2a07"
     }
+  ],
+  "normalization_note": "2026-12-05 22:12 统一将 CRLF 规范为 LF 后重算清单；11 个 JSON/MD 文件仅换行变化，文本内容未改，Git 索引中这些文件无内容差异。",
+  "normalized_files": [
+    "03_diff_summary.json",
+    "03_replay/03_evaluation.md",
+    "03_replay/03_ranking.md",
+    "04_negative/03_evaluation.md",
+    "04_negative/03_ranking.md",
+    "04_negative/scores/py-sit__github-search-skill.json",
+    "05_facts_compare.json",
+    "06_evidence_chain.json",
+    "07_e3/metadata_py-sit.json",
+    "07_e3/struct_py-sit.json",
+    "07_e3_compare.json"
   ]
 }

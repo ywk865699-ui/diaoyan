@@ -63,7 +63,7 @@ python -m autoflake --in-place --recursive path\to\project
 ## D · 淘汰
 
 - 本轮 3 个深审对象没有 D；D 级淘汰发生在筛选阶段：
-  - 17 个候选因编辑器插件、模板、清单、文档站、notebook 专用、无许可证被淘汰（见 `01_candidates.md`）。
+  - 15 个候选因编辑器插件、模板、清单、文档站、notebook 专用、无许可证被淘汰（见 `01_candidates.md`）。
 - `astral-sh/ruff` 不是 D：能力足够，但 9,742 个文件 / 约 153 万行，按轻量模式不进入本轮深审；如用户要求全面调研，再单独投入预算。
 
 ## 最终建议

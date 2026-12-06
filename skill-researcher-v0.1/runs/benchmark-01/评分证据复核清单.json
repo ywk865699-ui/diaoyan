@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-12-06",
  "baseline": "2026-12-06",
- "scope": "7 projects × 14 D1 criteria + 7 projects × 7 dimensions (D2–D8)",
+ "scope": "7 projects × 14 D1 criteria + 7 projects × 7 dimensions (D2–D8); M10 Windows local-path final recheck",
  "sources": {
   "candidate_raw": "raw/candidate_raw.json",
   "facts": "raw/facts/<slug>.facts.json",
@@ -10,13 +10,13 @@
  "summary": {
   "projects": 7,
   "criteria": 98,
-  "criteria_met_true": 28,
+  "criteria_met_true": 26,
   "dimensions": 49,
-  "refs_checked": 233,
+  "refs_checked": 228,
   "refs_missing": 0,
   "refs_bad_range": 0,
   "m10_subitems": 21,
-  "m10_all_three_true": 6,
+  "m10_all_three_true": 4,
   "m10_actually_run": 0,
   "s3_active": 6,
   "d5_test_files_present": 6,
@@ -24,10 +24,10 @@
   "arithmetic_issues": 0,
   "partial_or_execution_unverified_refs": 12,
   "metadata_only_refs": 7,
-  "source_refs": 205,
+  "source_refs": 200,
   "raw_fact_refs": 28,
-  "source_unique_refs": 117,
-  "total_unique_refs": 145
+  "source_unique_refs": 111,
+  "total_unique_refs": 134
  },
  "projects": [
   {
@@ -154,7 +154,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "cmd/opencodereview/main.go:16-27; cmd/opencodereview/root.go:56-66; LICENSE:1-2; install.ps1:1-8; go.mod:1; cmd/opencodereview/main.go:16-27",
+     "evidence": "cmd/opencodereview/main.go:16-27; cmd/opencodereview/root.go:56-66; LICENSE:1-2; install.ps1:1-8; README.md:109",
      "ref_checks": [
       {
        "ref": "cmd/opencodereview/main.go:16-27",
@@ -197,24 +197,14 @@
        "file_lines": 158
       },
       {
-       "ref": "go.mod:1",
+       "ref": "README.md:109",
        "type": "source",
        "exists": true,
        "line_valid": true,
-       "path": "go.mod",
-       "start": 1,
-       "end": 1,
-       "file_lines": 103
-      },
-      {
-       "ref": "cmd/opencodereview/main.go:16-27",
-       "type": "source",
-       "exists": true,
-       "line_valid": true,
-       "path": "cmd/opencodereview/main.go",
-       "start": 16,
-       "end": 27,
-       "file_lines": 32
+       "path": "README.md",
+       "start": 109,
+       "end": 109,
+       "file_lines": 245
       }
      ],
      "content_support": "source_ref"
@@ -627,13 +617,13 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "Apache-2.0",
+     "symbol": "SPDX: Apache-2.0",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: Apache-2.0"
+     "spdx": "Apache-2.0"
     },
     "windows_path": {
      "met": true,
@@ -641,20 +631,24 @@
       "install.ps1:1-8",
       "README.md:109"
      ],
-     "path": "Windows PowerShell 安装器 + Go 单二进制",
+     "symbol": "install.ps1 + ocr binary",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "README.md:109 明确列出 Windows；未在 Windows 实机执行 install.ps1"
+      "README.md:109 明确列出 Windows；未在 Windows 实机执行 install.ps1 或 ocr"
      ],
-     "symbol": "install.ps1 + ocr binary"
+     "path": "Windows PowerShell 安装器 + Go 单二进制",
+     "evidence_type": "Windows PowerShell 安装脚本 + Windows 支持声明",
+     "reason": "README.md:109 明确列 Windows，install.ps1:1-8 是 Windows PowerShell 安装器；足以支持静态 Windows 原生路径，但未实机执行。"
     },
     "all_three_met": true,
     "actually_run": false,
     "unverified": [
-     "未在 Windows 实机执行 install.ps1 或 ocr review"
+     "入口静态存在；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "README.md:109 明确列出 Windows；未在 Windows 实机执行 install.ps1 或 ocr"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3": {
     "repo_id": "1241960226",
@@ -696,7 +690,6 @@
    },
    "m10_ref_checks": [
     {
-     "subitem": "entry",
      "ref": "cmd/opencodereview/main.go:16-27",
      "type": "source",
      "exists": true,
@@ -704,10 +697,10 @@
      "path": "cmd/opencodereview/main.go",
      "start": 16,
      "end": 27,
-     "file_lines": 32
+     "file_lines": 32,
+     "subitem": "entry"
     },
     {
-     "subitem": "entry",
      "ref": "cmd/opencodereview/root.go:56-66",
      "type": "source",
      "exists": true,
@@ -715,10 +708,10 @@
      "path": "cmd/opencodereview/root.go",
      "start": 56,
      "end": 66,
-     "file_lines": 93
+     "file_lines": 93,
+     "subitem": "entry"
     },
     {
-     "subitem": "license",
      "ref": "LICENSE:1-2",
      "type": "source",
      "exists": true,
@@ -726,10 +719,10 @@
      "path": "LICENSE",
      "start": 1,
      "end": 2,
-     "file_lines": 201
+     "file_lines": 201,
+     "subitem": "license"
     },
     {
-     "subitem": "windows_path",
      "ref": "install.ps1:1-8",
      "type": "source",
      "exists": true,
@@ -737,10 +730,10 @@
      "path": "install.ps1",
      "start": 1,
      "end": 8,
-     "file_lines": 158
+     "file_lines": 158,
+     "subitem": "windows_path"
     },
     {
-     "subitem": "windows_path",
      "ref": "README.md:109",
      "type": "source",
      "exists": true,
@@ -748,7 +741,8 @@
      "path": "README.md",
      "start": 109,
      "end": 109,
-     "file_lines": 245
+     "file_lines": 245,
+     "subitem": "windows_path"
     }
    ]
   },
@@ -843,8 +837,8 @@
     {
      "id": "M10",
      "weight": 3,
-     "met": true,
-     "evidence": "libs/cli/pyproject.toml:35-36; libs/cli/langgraph_cli/cli.py:821-842; LICENSE:1-2; libs/cli/pyproject.toml:10; libs/cli/README.md:14",
+     "met": false,
+     "evidence": "libs/cli/pyproject.toml:35-36; libs/cli/langgraph_cli/cli.py:821-842; LICENSE:1-2; libs/cli/README.md:11-19; libs/cli/README.md:41-47",
      "ref_checks": [
       {
        "ref": "libs/cli/pyproject.toml:35-36",
@@ -877,23 +871,23 @@
        "file_lines": 21
       },
       {
-       "ref": "libs/cli/pyproject.toml:10",
-       "type": "source",
-       "exists": true,
-       "line_valid": true,
-       "path": "libs/cli/pyproject.toml",
-       "start": 10,
-       "end": 10,
-       "file_lines": 97
-      },
-      {
-       "ref": "libs/cli/README.md:14",
+       "ref": "libs/cli/README.md:11-19",
        "type": "source",
        "exists": true,
        "line_valid": true,
        "path": "libs/cli/README.md",
-       "start": 14,
-       "end": 14,
+       "start": 11,
+       "end": 19,
+       "file_lines": 244
+      },
+      {
+       "ref": "libs/cli/README.md:41-47",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/cli/README.md",
+       "start": 41,
+       "end": 47,
        "file_lines": 244
       }
      ],
@@ -1296,35 +1290,38 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "MIT",
+     "symbol": "SPDX: MIT",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: MIT"
+     "spdx": "MIT"
     },
     "windows_path": {
-     "met": true,
+     "met": false,
      "evidence": [
       "libs/cli/README.md:11-19",
-      "libs/cli/README.md:41-47",
-      "libs/cli/pyproject.toml:10"
+      "libs/cli/README.md:41-47"
      ],
-     "path": "uv add langgraph-cli；langgraph dev 本地开发模式（Docker 仅用于 up）",
+     "symbol": "uv add / langgraph dev",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "README 只证明平台无关的 uv/pip 本地路径；Windows 实机未验证"
+      "官方 CLI README 未提 Windows；未找到 Windows 原生安装/启动说明；未实机执行"
      ],
-     "symbol": "uv add / langgraph dev"
+     "path": "通用 Python/uv 本地命令；未给出 Windows 专项说明",
+     "evidence_type": "通用 Python/uv；无 Windows 专项证据",
+     "reason": "仅有通用 uv/Python CLI；repo 文档未给出 Windows 原生安装/启动说明，不足以支持 windows_path=true。"
     },
-    "all_three_met": true,
+    "all_three_met": false,
     "actually_run": false,
     "unverified": [
-     "未在 Windows 实机安装 langgraph-cli 或运行 langgraph dev"
+     "入口静态存在；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "官方 CLI README 未提 Windows；未找到 Windows 原生安装/启动说明；未实机执行"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3": {
     "repo_id": "676672661",
@@ -1359,13 +1356,12 @@
    },
    "arithmetic": {
     "issues": [],
-    "raw_total": 65.97,
-    "normalized": 66.0,
+    "raw_total": 64.65,
+    "normalized": 64.7,
     "applicable_max": 100
    },
    "m10_ref_checks": [
     {
-     "subitem": "entry",
      "ref": "libs/cli/pyproject.toml:35-36",
      "type": "source",
      "exists": true,
@@ -1373,10 +1369,10 @@
      "path": "libs/cli/pyproject.toml",
      "start": 35,
      "end": 36,
-     "file_lines": 97
+     "file_lines": 97,
+     "subitem": "entry"
     },
     {
-     "subitem": "entry",
      "ref": "libs/cli/langgraph_cli/cli.py:821-842",
      "type": "source",
      "exists": true,
@@ -1384,10 +1380,10 @@
      "path": "libs/cli/langgraph_cli/cli.py",
      "start": 821,
      "end": 842,
-     "file_lines": 1089
+     "file_lines": 1089,
+     "subitem": "entry"
     },
     {
-     "subitem": "license",
      "ref": "LICENSE:1-2",
      "type": "source",
      "exists": true,
@@ -1395,10 +1391,10 @@
      "path": "LICENSE",
      "start": 1,
      "end": 2,
-     "file_lines": 21
+     "file_lines": 21,
+     "subitem": "license"
     },
     {
-     "subitem": "windows_path",
      "ref": "libs/cli/README.md:11-19",
      "type": "source",
      "exists": true,
@@ -1406,10 +1402,10 @@
      "path": "libs/cli/README.md",
      "start": 11,
      "end": 19,
-     "file_lines": 244
+     "file_lines": 244,
+     "subitem": "windows_path"
     },
     {
-     "subitem": "windows_path",
      "ref": "libs/cli/README.md:41-47",
      "type": "source",
      "exists": true,
@@ -1417,18 +1413,8 @@
      "path": "libs/cli/README.md",
      "start": 41,
      "end": 47,
-     "file_lines": 244
-    },
-    {
-     "subitem": "windows_path",
-     "ref": "libs/cli/pyproject.toml:10",
-     "type": "source",
-     "exists": true,
-     "line_valid": true,
-     "path": "libs/cli/pyproject.toml",
-     "start": 10,
-     "end": 10,
-     "file_lines": 97
+     "file_lines": 244,
+     "subitem": "windows_path"
     }
    ]
   },
@@ -1523,8 +1509,8 @@
     {
      "id": "M10",
      "weight": 3,
-     "met": true,
-     "evidence": "pyproject.toml:142-143; LICENSE:1-2; pyproject.toml:20; pyproject.toml:142-143",
+     "met": false,
+     "evidence": "pyproject.toml:142-143; LICENSE:1-2; README.md:115-123",
      "ref_checks": [
       {
        "ref": "pyproject.toml:142-143",
@@ -1547,24 +1533,14 @@
        "file_lines": 21
       },
       {
-       "ref": "pyproject.toml:20",
+       "ref": "README.md:115-123",
        "type": "source",
        "exists": true,
        "line_valid": true,
-       "path": "pyproject.toml",
-       "start": 20,
-       "end": 20,
-       "file_lines": 209
-      },
-      {
-       "ref": "pyproject.toml:142-143",
-       "type": "source",
-       "exists": true,
-       "line_valid": true,
-       "path": "pyproject.toml",
-       "start": 142,
-       "end": 143,
-       "file_lines": 209
+       "path": "README.md",
+       "start": 115,
+       "end": 123,
+       "file_lines": 254
       }
      ],
      "content_support": "source_ref"
@@ -2000,34 +1976,37 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "MIT",
+     "symbol": "SPDX: MIT",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: MIT"
+     "spdx": "MIT"
     },
     "windows_path": {
-     "met": true,
+     "met": false,
      "evidence": [
-      "README.md:115-123",
-      "pyproject.toml:142-143"
+      "README.md:115-123"
      ],
-     "path": "pip install pr-agent[github]；pr-agent 本地 CLI",
+     "symbol": "pip install + pr-agent CLI",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "README 未单独写 Windows；Windows 实机未验证"
+      "README/docs 未找到 Windows 原生安装/启动说明；未实机执行"
      ],
-     "symbol": "pip install + pr-agent CLI"
+     "path": "通用 pip 安装 + 本地 CLI；未给出 Windows 专项说明",
+     "evidence_type": "通用 pip/CLI；无 Windows 专项证据",
+     "reason": "仅有通用 pip/CLI；README/docs 未给出 Windows 原生安装/启动说明，不足以支持 windows_path=true。"
     },
-    "all_three_met": true,
+    "all_three_met": false,
     "actually_run": false,
     "unverified": [
-     "未在 Windows 实机安装或运行 pr-agent"
+     "入口静态存在；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "README/docs 未找到 Windows 原生安装/启动说明；未实机执行"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3": {
     "repo_id": "662766482",
@@ -2062,13 +2041,12 @@
    },
    "arithmetic": {
     "issues": [],
-    "raw_total": 65.21,
-    "normalized": 65.2,
+    "raw_total": 63.88,
+    "normalized": 63.9,
     "applicable_max": 100
    },
    "m10_ref_checks": [
     {
-     "subitem": "entry",
      "ref": "pyproject.toml:142-143",
      "type": "source",
      "exists": true,
@@ -2076,10 +2054,10 @@
      "path": "pyproject.toml",
      "start": 142,
      "end": 143,
-     "file_lines": 209
+     "file_lines": 209,
+     "subitem": "entry"
     },
     {
-     "subitem": "license",
      "ref": "LICENSE:1-2",
      "type": "source",
      "exists": true,
@@ -2087,10 +2065,10 @@
      "path": "LICENSE",
      "start": 1,
      "end": 2,
-     "file_lines": 21
+     "file_lines": 21,
+     "subitem": "license"
     },
     {
-     "subitem": "windows_path",
      "ref": "README.md:115-123",
      "type": "source",
      "exists": true,
@@ -2098,18 +2076,8 @@
      "path": "README.md",
      "start": 115,
      "end": 123,
-     "file_lines": 254
-    },
-    {
-     "subitem": "windows_path",
-     "ref": "pyproject.toml:142-143",
-     "type": "source",
-     "exists": true,
-     "line_valid": true,
-     "path": "pyproject.toml",
-     "start": 142,
-     "end": 143,
-     "file_lines": 209
+     "file_lines": 254,
+     "subitem": "windows_path"
     }
    ]
   },
@@ -2205,7 +2173,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "cli.py:31-44; cli.py:365-368; LICENSE:1-2; pyproject.toml:22; cli.py:7",
+     "evidence": "cli.py:31-44; cli.py:365-368; LICENSE:1-2; docs/docs/gpt-researcher/getting-started/getting-started.md:55-71; README.md:102-137",
      "ref_checks": [
       {
        "ref": "cli.py:31-44",
@@ -2238,24 +2206,24 @@
        "file_lines": 201
       },
       {
-       "ref": "pyproject.toml:22",
+       "ref": "docs/docs/gpt-researcher/getting-started/getting-started.md:55-71",
        "type": "source",
        "exists": true,
        "line_valid": true,
-       "path": "pyproject.toml",
-       "start": 22,
-       "end": 22,
-       "file_lines": 210
+       "path": "docs/docs/gpt-researcher/getting-started/getting-started.md",
+       "start": 55,
+       "end": 71,
+       "file_lines": 110
       },
       {
-       "ref": "cli.py:7",
+       "ref": "README.md:102-137",
        "type": "source",
        "exists": true,
        "line_valid": true,
-       "path": "cli.py",
-       "start": 7,
-       "end": 7,
-       "file_lines": 368
+       "path": "README.md",
+       "start": 102,
+       "end": 137,
+       "file_lines": 381
       }
      ],
      "content_support": "source_ref"
@@ -2707,34 +2675,38 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "Apache-2.0",
+     "symbol": "SPDX: Apache-2.0",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: Apache-2.0"
+     "spdx": "Apache-2.0"
     },
     "windows_path": {
      "met": true,
      "evidence": [
-      "README.md:102-137",
-      "README.md:143-146"
+      "docs/docs/gpt-researcher/getting-started/getting-started.md:55-71",
+      "README.md:102-137"
      ],
-     "path": "Python 3.12 + pip install；uvicorn/cli 本地启动",
+     "symbol": "PowerShell/CMD venv + .\\env\\Scripts\\activate + uvicorn",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "README 未单独写 Windows；Windows 实机未验证"
+      "官方文档给出 Windows PowerShell/CMD venv 与激活脚本；未在 Windows 实机执行 pip/uvicorn"
      ],
-     "symbol": "pip install + uvicorn"
+     "path": "Windows 原生 Python venv 文档；pip/uvicorn 本地启动",
+     "evidence_type": "Windows 原生本地安装/启动文档（PowerShell/CMD）",
+     "reason": "官方 getting-started 明确给出 PowerShell/CMD venv 与 .\\env\\Scripts\\activate；足以支持静态 Windows 原生路径，但未实机运行。"
     },
     "all_three_met": true,
     "actually_run": false,
     "unverified": [
-     "未在 Windows 实机安装或运行 cli.py"
+     "入口静态存在；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "官方文档给出 Windows PowerShell/CMD venv 与激活脚本；未在 Windows 实机执行 pip/uvicorn"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3": {
     "repo_id": "639835356",
@@ -2775,7 +2747,6 @@
    },
    "m10_ref_checks": [
     {
-     "subitem": "entry",
      "ref": "cli.py:31-44",
      "type": "source",
      "exists": true,
@@ -2783,10 +2754,10 @@
      "path": "cli.py",
      "start": 31,
      "end": 44,
-     "file_lines": 368
+     "file_lines": 368,
+     "subitem": "entry"
     },
     {
-     "subitem": "entry",
      "ref": "cli.py:365-368",
      "type": "source",
      "exists": true,
@@ -2794,10 +2765,10 @@
      "path": "cli.py",
      "start": 365,
      "end": 368,
-     "file_lines": 368
+     "file_lines": 368,
+     "subitem": "entry"
     },
     {
-     "subitem": "license",
      "ref": "LICENSE:1-2",
      "type": "source",
      "exists": true,
@@ -2805,10 +2776,21 @@
      "path": "LICENSE",
      "start": 1,
      "end": 2,
-     "file_lines": 201
+     "file_lines": 201,
+     "subitem": "license"
     },
     {
-     "subitem": "windows_path",
+     "ref": "docs/docs/gpt-researcher/getting-started/getting-started.md:55-71",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "docs/docs/gpt-researcher/getting-started/getting-started.md",
+     "start": 55,
+     "end": 71,
+     "file_lines": 110,
+     "subitem": "windows_path"
+    },
+    {
      "ref": "README.md:102-137",
      "type": "source",
      "exists": true,
@@ -2816,18 +2798,8 @@
      "path": "README.md",
      "start": 102,
      "end": 137,
-     "file_lines": 381
-    },
-    {
-     "subitem": "windows_path",
-     "ref": "README.md:143-146",
-     "type": "source",
-     "exists": true,
-     "line_valid": true,
-     "path": "README.md",
-     "start": 143,
-     "end": 146,
-     "file_lines": 381
+     "file_lines": 381,
+     "subitem": "windows_path"
     }
    ]
   },
@@ -2923,7 +2895,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "cmd/github-mcp-server/main.go:32-44; cmd/github-mcp-server/main.go:308-318; LICENSE:1-2; .github/workflows/go.yml:12; .github/workflows/go.yml:44; go.mod:1",
+     "evidence": "cmd/github-mcp-server/main.go:32-44; cmd/github-mcp-server/main.go:308-318; LICENSE:1-2; .goreleaser.yaml:13-32; docs/installation-guides/README.md:59-63; docs/installation-guides/install-claude.md:88-94",
      "ref_checks": [
       {
        "ref": "cmd/github-mcp-server/main.go:32-44",
@@ -2956,34 +2928,34 @@
        "file_lines": 21
       },
       {
-       "ref": ".github/workflows/go.yml:12",
+       "ref": ".goreleaser.yaml:13-32",
        "type": "source",
        "exists": true,
        "line_valid": true,
-       "path": ".github/workflows/go.yml",
-       "start": 12,
-       "end": 12,
+       "path": ".goreleaser.yaml",
+       "start": 13,
+       "end": 32,
        "file_lines": 44
       },
       {
-       "ref": ".github/workflows/go.yml:44",
+       "ref": "docs/installation-guides/README.md:59-63",
        "type": "source",
        "exists": true,
        "line_valid": true,
-       "path": ".github/workflows/go.yml",
-       "start": 44,
-       "end": 44,
-       "file_lines": 44
+       "path": "docs/installation-guides/README.md",
+       "start": 59,
+       "end": 63,
+       "file_lines": 112
       },
       {
-       "ref": "go.mod:1",
+       "ref": "docs/installation-guides/install-claude.md:88-94",
        "type": "source",
        "exists": true,
        "line_valid": true,
-       "path": "go.mod",
-       "start": 1,
-       "end": 1,
-       "file_lines": 46
+       "path": "docs/installation-guides/install-claude.md",
+       "start": 88,
+       "end": 94,
+       "file_lines": 342
       }
      ],
      "content_support": "source_ref"
@@ -3415,35 +3387,39 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "MIT",
+     "symbol": "SPDX: MIT",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: MIT"
+     "spdx": "MIT"
     },
     "windows_path": {
      "met": true,
      "evidence": [
-      ".github/workflows/go.yml:12",
-      ".github/workflows/go.yml:44",
-      "go.mod:1"
+      ".goreleaser.yaml:13-32",
+      "docs/installation-guides/README.md:59-63",
+      "docs/installation-guides/install-claude.md:88-94"
      ],
-     "path": "windows-latest CI 执行 go build ./cmd/github-mcp-server",
+     "symbol": "Windows zip release + github-mcp-server stdio",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "CI 构建不等同 Windows 本地安装/启动；Windows 实机未验证"
+      "Goreleaser 生成 Windows zip；未下载 Windows release 实机执行；二进制安装说明未逐字写 Windows"
      ],
-     "symbol": "windows-latest CI + go build"
+     "path": "Goreleaser Windows zip；下载预编译二进制、加入 PATH、运行 stdio",
+     "evidence_type": "Windows 发布二进制 + 本地二进制运行（非 CI、非 Docker）",
+     "reason": "Goreleaser 明确产出 Windows zip，官方文档提供 release binary + PATH + stdio（no Docker）；不是 CI/Docker，足以支持静态 Windows 发布二进制路径，但未下载实机。"
     },
     "all_three_met": true,
     "actually_run": false,
     "unverified": [
-     "未在 Windows 实机构建/启动 stdio MCP server"
+     "入口静态存在；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "Goreleaser 生成 Windows zip；未下载 Windows release 实机执行；二进制安装说明未逐字写 Windows"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3": {
     "repo_id": "942771284",
@@ -3486,7 +3462,6 @@
    },
    "m10_ref_checks": [
     {
-     "subitem": "entry",
      "ref": "cmd/github-mcp-server/main.go:32-44",
      "type": "source",
      "exists": true,
@@ -3494,10 +3469,10 @@
      "path": "cmd/github-mcp-server/main.go",
      "start": 32,
      "end": 44,
-     "file_lines": 375
+     "file_lines": 375,
+     "subitem": "entry"
     },
     {
-     "subitem": "entry",
      "ref": "cmd/github-mcp-server/main.go:308-318",
      "type": "source",
      "exists": true,
@@ -3505,10 +3480,10 @@
      "path": "cmd/github-mcp-server/main.go",
      "start": 308,
      "end": 318,
-     "file_lines": 375
+     "file_lines": 375,
+     "subitem": "entry"
     },
     {
-     "subitem": "license",
      "ref": "LICENSE:1-2",
      "type": "source",
      "exists": true,
@@ -3516,40 +3491,41 @@
      "path": "LICENSE",
      "start": 1,
      "end": 2,
-     "file_lines": 21
+     "file_lines": 21,
+     "subitem": "license"
     },
     {
-     "subitem": "windows_path",
-     "ref": ".github/workflows/go.yml:12",
+     "ref": ".goreleaser.yaml:13-32",
      "type": "source",
      "exists": true,
      "line_valid": true,
-     "path": ".github/workflows/go.yml",
-     "start": 12,
-     "end": 12,
-     "file_lines": 44
+     "path": ".goreleaser.yaml",
+     "start": 13,
+     "end": 32,
+     "file_lines": 44,
+     "subitem": "windows_path"
     },
     {
-     "subitem": "windows_path",
-     "ref": ".github/workflows/go.yml:44",
+     "ref": "docs/installation-guides/README.md:59-63",
      "type": "source",
      "exists": true,
      "line_valid": true,
-     "path": ".github/workflows/go.yml",
-     "start": 44,
-     "end": 44,
-     "file_lines": 44
+     "path": "docs/installation-guides/README.md",
+     "start": 59,
+     "end": 63,
+     "file_lines": 112,
+     "subitem": "windows_path"
     },
     {
-     "subitem": "windows_path",
-     "ref": "go.mod:1",
+     "ref": "docs/installation-guides/install-claude.md:88-94",
      "type": "source",
      "exists": true,
      "line_valid": true,
-     "path": "go.mod",
-     "start": 1,
-     "end": 1,
-     "file_lines": 46
+     "path": "docs/installation-guides/install-claude.md",
+     "start": 88,
+     "end": 94,
+     "file_lines": 342,
+     "subitem": "windows_path"
     }
    ]
   },
@@ -3656,7 +3632,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "pyproject.toml:313-315; LICENSE:1-2; pyproject.toml:10; pyproject.toml:313-315",
+     "evidence": "pyproject.toml:313-315; LICENSE:1-2; docs/getting-started/01-installation.md:216-225; docs/FAQ.md:166; README.md:41-42",
      "ref_checks": [
       {
        "ref": "pyproject.toml:313-315",
@@ -3679,24 +3655,34 @@
        "file_lines": 21
       },
       {
-       "ref": "pyproject.toml:10",
+       "ref": "docs/getting-started/01-installation.md:216-225",
        "type": "source",
        "exists": true,
        "line_valid": true,
-       "path": "pyproject.toml",
-       "start": 10,
-       "end": 10,
-       "file_lines": 473
+       "path": "docs/getting-started/01-installation.md",
+       "start": 216,
+       "end": 225,
+       "file_lines": 339
       },
       {
-       "ref": "pyproject.toml:313-315",
+       "ref": "docs/FAQ.md:166",
        "type": "source",
        "exists": true,
        "line_valid": true,
-       "path": "pyproject.toml",
-       "start": 313,
-       "end": 315,
-       "file_lines": 473
+       "path": "docs/FAQ.md",
+       "start": 166,
+       "end": 166,
+       "file_lines": 864
+      },
+      {
+       "ref": "README.md:41-42",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "README.md",
+       "start": 41,
+       "end": 42,
+       "file_lines": 438
       }
      ],
      "content_support": "source_ref"
@@ -4133,35 +4119,39 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "MIT",
+     "symbol": "SPDX: MIT",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: MIT"
+     "spdx": "MIT"
     },
     "windows_path": {
      "met": true,
      "evidence": [
-      "README.md:41-42",
+      "docs/getting-started/01-installation.md:216-225",
       "docs/FAQ.md:166",
-      "pyproject.toml:313-315"
+      "README.md:41-42"
      ],
-     "path": "pip install skill-seekers；Windows 支持（WSL 推荐）",
+     "symbol": "PowerShell python -m pip install + PATH",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "FAQ 明确 Windows 支持但推荐 WSL；Windows 原生实机未验证"
+      "文档同时推荐 WSL2；未在 Windows 实机执行 PowerShell 直装；未把 WSL 当作原生证据"
      ],
-     "symbol": "pip install + WSL"
+     "path": "Windows 原生 PowerShell 直装；WSL2 仅推荐备选",
+     "evidence_type": "Windows 原生 PowerShell 安装；WSL 仅推荐备选",
+     "reason": "官方文档有 'Or use Windows directly (PowerShell)' 直装段；WSL 只是推荐；足以支持静态 Windows 原生路径，但未实机执行。"
     },
     "all_three_met": true,
     "actually_run": false,
     "unverified": [
-     "未在 Windows 实机安装或运行 skill-seekers"
+     "入口静态存在；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "文档同时推荐 WSL2；未在 Windows 实机执行 PowerShell 直装；未把 WSL 当作原生证据"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3": {
     "repo_id": "1078319457",
@@ -4202,7 +4192,6 @@
    },
    "m10_ref_checks": [
     {
-     "subitem": "entry",
      "ref": "pyproject.toml:313-315",
      "type": "source",
      "exists": true,
@@ -4210,10 +4199,10 @@
      "path": "pyproject.toml",
      "start": 313,
      "end": 315,
-     "file_lines": 473
+     "file_lines": 473,
+     "subitem": "entry"
     },
     {
-     "subitem": "license",
      "ref": "LICENSE:1-2",
      "type": "source",
      "exists": true,
@@ -4221,21 +4210,21 @@
      "path": "LICENSE",
      "start": 1,
      "end": 2,
-     "file_lines": 21
+     "file_lines": 21,
+     "subitem": "license"
     },
     {
-     "subitem": "windows_path",
-     "ref": "README.md:41-42",
+     "ref": "docs/getting-started/01-installation.md:216-225",
      "type": "source",
      "exists": true,
      "line_valid": true,
-     "path": "README.md",
-     "start": 41,
-     "end": 42,
-     "file_lines": 438
+     "path": "docs/getting-started/01-installation.md",
+     "start": 216,
+     "end": 225,
+     "file_lines": 339,
+     "subitem": "windows_path"
     },
     {
-     "subitem": "windows_path",
      "ref": "docs/FAQ.md:166",
      "type": "source",
      "exists": true,
@@ -4243,18 +4232,19 @@
      "path": "docs/FAQ.md",
      "start": 166,
      "end": 166,
-     "file_lines": 864
+     "file_lines": 864,
+     "subitem": "windows_path"
     },
     {
-     "subitem": "windows_path",
-     "ref": "pyproject.toml:313-315",
+     "ref": "README.md:41-42",
      "type": "source",
      "exists": true,
      "line_valid": true,
-     "path": "pyproject.toml",
-     "start": 313,
-     "end": 315,
-     "file_lines": 473
+     "path": "README.md",
+     "start": 41,
+     "end": 42,
+     "file_lines": 438,
+     "subitem": "windows_path"
     }
    ]
   },
@@ -4392,29 +4382,9 @@
        "start": 1,
        "end": 2,
        "file_lines": 21
-      },
-      {
-       "ref": "setup.py:17-37",
-       "type": "source",
-       "exists": true,
-       "line_valid": true,
-       "path": "setup.py",
-       "start": 17,
-       "end": 37,
-       "file_lines": 38
-      },
-      {
-       "ref": "examples/storm_examples/run_storm_wiki_gpt.py:24-44",
-       "type": "source",
-       "exists": true,
-       "line_valid": true,
-       "path": "examples/storm_examples/run_storm_wiki_gpt.py",
-       "start": 24,
-       "end": 44,
-       "file_lines": 242
       }
      ],
-     "content_support": "absence_statement"
+     "content_support": "source_ref"
     },
     {
      "id": "S1",
@@ -4823,7 +4793,7 @@
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "入口静态存在；未在 Windows 实机执行"
+      "无 CLI/MCP 入口；未在 Windows 实机执行"
      ]
     },
     "license": {
@@ -4831,13 +4801,13 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "MIT",
+     "symbol": "SPDX: MIT",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: MIT"
+     "spdx": "MIT"
     },
     "windows_path": {
      "met": false,
@@ -4845,20 +4815,24 @@
       "setup.py:17-37",
       "examples/storm_examples/run_storm_wiki_gpt.py:24-44"
      ],
-     "path": "无 CLI/MCP 入口；示例脚本不是安装入口",
+     "symbol": "no CLI/MCP entry",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "无 Windows 本地入口；未实机运行"
+      "无 CLI/MCP 入口；示例脚本不是安装入口；未实机运行"
      ],
-     "symbol": "no CLI/MCP entry"
+     "path": "无 CLI/MCP 入口；示例脚本不是安装入口",
+     "evidence_type": "仅有源码/示例；无 CLI-MCP 入口",
+     "reason": "无 CLI/MCP 入口，示例脚本不是安装入口；不足以支持。"
     },
     "all_three_met": false,
     "actually_run": false,
     "unverified": [
-     "未提供可安装的 Windows CLI/MCP 入口；未实机运行"
+     "无 CLI/MCP 入口；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "无 CLI/MCP 入口；示例脚本不是安装入口；未实机运行"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3": {
     "repo_id": "776854298",
@@ -4898,7 +4872,6 @@
    },
    "m10_ref_checks": [
     {
-     "subitem": "entry",
      "ref": "setup.py:17-37",
      "type": "source",
      "exists": true,
@@ -4906,10 +4879,10 @@
      "path": "setup.py",
      "start": 17,
      "end": 37,
-     "file_lines": 38
+     "file_lines": 38,
+     "subitem": "entry"
     },
     {
-     "subitem": "entry",
      "ref": "examples/storm_examples/run_storm_wiki_gpt.py:24-44",
      "type": "source",
      "exists": true,
@@ -4917,10 +4890,10 @@
      "path": "examples/storm_examples/run_storm_wiki_gpt.py",
      "start": 24,
      "end": 44,
-     "file_lines": 242
+     "file_lines": 242,
+     "subitem": "entry"
     },
     {
-     "subitem": "license",
      "ref": "LICENSE:1-2",
      "type": "source",
      "exists": true,
@@ -4928,10 +4901,10 @@
      "path": "LICENSE",
      "start": 1,
      "end": 2,
-     "file_lines": 21
+     "file_lines": 21,
+     "subitem": "license"
     },
     {
-     "subitem": "windows_path",
      "ref": "setup.py:17-37",
      "type": "source",
      "exists": true,
@@ -4939,10 +4912,10 @@
      "path": "setup.py",
      "start": 17,
      "end": 37,
-     "file_lines": 38
+     "file_lines": 38,
+     "subitem": "windows_path"
     },
     {
-     "subitem": "windows_path",
      "ref": "examples/storm_examples/run_storm_wiki_gpt.py:24-44",
      "type": "source",
      "exists": true,
@@ -4950,19 +4923,35 @@
      "path": "examples/storm_examples/run_storm_wiki_gpt.py",
      "start": 24,
      "end": 44,
-     "file_lines": 242
+     "file_lines": 242,
+     "subitem": "windows_path"
     }
    ]
   }
  ],
  "score_changes": {
-  "raw_scores_changed": false,
+  "raw_scores_changed": true,
   "ranking_changed": false,
   "metadata_changes": [
-   "applicable_max 75 -> 100 (stale field; normalized/rank unchanged)",
-   "D5 confidence -> low for all projects",
-   "M10/S3/D5 evidence blocks added"
+   "M10 final recheck: 4/7 all_three_met=true; langgraph/pr-agent windows_path=false",
+   "D1 recomputed for langgraph 3.97->2.65 and pr-agent 2.21->0.88",
+   "raw_total/normalized updated for langgraph 65.97->64.65 / 66.0->64.7; pr-agent 65.21->63.88 / 65.2->63.9",
+   "M10 evidence for github-mcp-server uses release binary, not Windows CI"
   ],
-  "note": "No D1–D8 weight, E0–E3 cap, or raw score was changed in this final evidence pass; D5 is explicitly marked not executed."
+  "m10_changes": [
+   {
+    "repo": "langchain-ai/langgraph",
+    "old": true,
+    "new": false,
+    "reason": "only generic uv/Python CLI; no Windows-specific install/start evidence"
+   },
+   {
+    "repo": "The-PR-Agent/pr-agent",
+    "old": true,
+    "new": false,
+    "reason": "only generic pip/CLI; no Windows-specific install/start evidence"
+   }
+  ],
+  "note": "D1 weights and E0-E3 caps unchanged; only M10 windows_path evidence/status changed; ranking order unchanged."
  }
 }

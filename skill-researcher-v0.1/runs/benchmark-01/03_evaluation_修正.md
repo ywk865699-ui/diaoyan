@@ -8,8 +8,8 @@
 | 排名 | 仓库 | 总分 | 归一化 | D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 | 证据覆盖率 | 最低置信维度 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | 71.97/100 | 72 | 3.97 | 11 | 13 | 13 | 10 | 9 | 8 | 4 | 88% | E2（7 项：D2,D3,D4,D5,D6,D7,D8） |
-| 2 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | 65.97/100 | 66 | 3.97 | 10 | 13 | 7 | 11 | 9 | 8 | 4 | 83% | E2（7 项：D2,D3,D4,D5,D6,D7,D8） |
-| 3 | [The-PR-Agent/pr-agent](https://github.com/The-PR-Agent/pr-agent) | 65.21/100 | 65.2 | 2.21 | 12 | 12 | 9 | 10 | 9 | 8 | 3 | 100% | E2（7 项：D2,D3,D4,D5,D6,D7,D8） |
+| 2 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | 64.65/100 | 64.7 | 2.65 | 10 | 13 | 7 | 11 | 9 | 8 | 4 | 83% | E2（7 项：D2,D3,D4,D5,D6,D7,D8） |
+| 3 | [The-PR-Agent/pr-agent](https://github.com/The-PR-Agent/pr-agent) | 63.88/100 | 63.9 | 0.88 | 12 | 12 | 9 | 10 | 9 | 8 | 3 | 100% | E2（7 项：D2,D3,D4,D5,D6,D7,D8） |
 | 4 | [assafelovic/gpt-researcher](https://github.com/assafelovic/gpt-researcher) | 63.03/100 | 63 | 3.53 | 13 | 12 | 7 | 9 | 8 | 8 | 2.5 | 88% | E1（1 项：D8） |
 | 5 | [github/github-mcp-server](https://github.com/github/github-mcp-server) | 60.47/100 | 60.5 | 3.97 | 8 | 12 | 5 | 9 | 9 | 9 | 4.5 | 88% | E1（1 项：D4） |
 | 6 | [yusufkaraaslan/Skill_Seekers](https://github.com/yusufkaraaslan/Skill_Seekers) | 52.53/100 | 52.5 | 3.53 | 9 | 11 | 6 | 5 | 8 | 7 | 3 | 83% | E2（7 项：D2,D3,D4,D5,D6,D7,D8） |
@@ -32,11 +32,11 @@
 
 > 备注：本轮最接近“可恢复证据型审查”的项目：resume identity + fingerprint 复用值得直接借鉴。
 
-### langchain-ai/langgraph — 原始分 65.97 / 归一化 66（`1947e3b587`）
+### langchain-ai/langgraph — 原始分 64.65 / 归一化 64.7（`1947e3b587`）
 
 | 维度 | 原始分 | 等级 | 封顶后 | 依据 | 扣分 | 置信度 |
 |---|---|---|---|---|---|---|
-| D1 需求匹配度 | — | — | 3.97/15 | criteria_hits 命中率 | — | — |
+| D1 需求匹配度 | — | — | 2.65/15 | criteria_hits 命中率；M10=false（仅通用 uv/Python CLI，无 Windows 专项证据） | — | — |
 | D2 自主调研能力 | 10/15 | E2 | 10/15 | `libs/langgraph/langgraph/pregel/main.py:457`<br>提供编排原语，不提供调研策略 | -5 无搜索/评审策略，需使用者自建图 | medium |
 | D3 源码审查能力 | 13/15 | E2 | 13/15 | `libs/langgraph/langgraph/pregel/main.py:1480-1503`<br>图执行与检查点实现深 | -2 无检索/审查能力 | medium |
 | D4 证据可靠性 | 7/15 | E2 | 7/15 | `libs/langgraph/langgraph/pregel/main.py:1480-1503`<br>状态可追溯，但不记录外部证据来源 | -6 无外部证据/来源台账；-2 无证据等级 | medium |
@@ -47,11 +47,11 @@
 
 > 备注：只作为状态机/检查点底座，不是调研系统。
 
-### The-PR-Agent/pr-agent — 原始分 65.21 / 归一化 65.2（`c5af43a14f`）
+### The-PR-Agent/pr-agent — 原始分 63.88 / 归一化 63.9（`c5af43a14f`）
 
 | 维度 | 原始分 | 等级 | 封顶后 | 依据 | 扣分 | 置信度 |
 |---|---|---|---|---|---|---|
-| D1 需求匹配度 | — | — | 2.21/15 | criteria_hits 命中率 | — | — |
+| D1 需求匹配度 | — | — | 0.88/15 | criteria_hits 命中率；M10=false（仅通用 pip/CLI，无 Windows 专项证据） | — | — |
 | D2 自主调研能力 | 12/15 | E2 | 12/15 | `pr_agent/commands/pr_reviewer.py:487-520`<br>能自动完成一次评审，但需平台上下文 | -2 需 PR 与平台 token，不能独立选题；-1 无跨仓库批量调研 | medium |
 | D3 源码审查能力 | 12/15 | E2 | 12/15 | `pr_agent/algo/pr_processing.py:223-300`<br>diff 处理与平台适配实现深，结论仍由 LLM 生成 | -2 评审结论依赖 LLM，确定性规则少；-1 无源码语义索引 | medium |
 | D4 证据可靠性 | 9/15 | E2 | 9/15 | `pr_agent/commands/pr_reviewer.py:568-580`<br>评论带文件/行，但无证据等级 | -4 无 claim→证据 台账；-2 失败通知可追踪，但不构成证据链 | medium |

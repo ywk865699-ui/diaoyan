@@ -66,7 +66,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "cmd/opencodereview/main.go:16-27; cmd/opencodereview/root.go:56-66; LICENSE:1-2; install.ps1:1-8; go.mod:1; cmd/opencodereview/main.go:16-27"
+     "evidence": "cmd/opencodereview/main.go:16-27; cmd/opencodereview/root.go:56-66; LICENSE:1-2; install.ps1:1-8; README.md:109"
     },
     {
      "id": "S1",
@@ -260,7 +260,20 @@
     "changed_criteria": [
      "M4",
      "M8"
-    ]
+    ],
+    "m10_final": {
+     "old_m10": true,
+     "new_m10": true,
+     "old_windows_path": true,
+     "new_windows_path": true,
+     "old_d1": 3.97,
+     "new_d1": 3.97,
+     "old_raw_total": 71.97,
+     "new_raw_total": 71.97,
+     "old_normalized": 72.0,
+     "new_normalized": 72.0,
+     "reason": "Windows 本地路径证据按类型重审；不足则 M10 false 并重算 D1"
+    }
    },
    "m10_subitems": {
     "entry": {
@@ -281,13 +294,13 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "Apache-2.0",
+     "symbol": "SPDX: Apache-2.0",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: Apache-2.0"
+     "spdx": "Apache-2.0"
     },
     "windows_path": {
      "met": true,
@@ -295,20 +308,24 @@
       "install.ps1:1-8",
       "README.md:109"
      ],
-     "path": "Windows PowerShell 安装器 + Go 单二进制",
+     "symbol": "install.ps1 + ocr binary",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "README.md:109 明确列出 Windows；未在 Windows 实机执行 install.ps1"
+      "README.md:109 明确列出 Windows；未在 Windows 实机执行 install.ps1 或 ocr"
      ],
-     "symbol": "install.ps1 + ocr binary"
+     "path": "Windows PowerShell 安装器 + Go 单二进制",
+     "evidence_type": "Windows PowerShell 安装脚本 + Windows 支持声明",
+     "reason": "README.md:109 明确列 Windows，install.ps1:1-8 是 Windows PowerShell 安装器；足以支持静态 Windows 原生路径，但未实机执行。"
     },
     "all_three_met": true,
     "actually_run": false,
     "unverified": [
-     "未在 Windows 实机执行 install.ps1 或 ocr review"
+     "入口静态存在；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "README.md:109 明确列出 Windows；未在 Windows 实机执行 install.ps1 或 ocr"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3_verification": {
     "repo_id": "1241960226",
@@ -406,8 +423,8 @@
     {
      "id": "M10",
      "weight": 3,
-     "met": true,
-     "evidence": "libs/cli/pyproject.toml:35-36; libs/cli/langgraph_cli/cli.py:821-842; LICENSE:1-2; libs/cli/pyproject.toml:10; libs/cli/README.md:14"
+     "met": false,
+     "evidence": "libs/cli/pyproject.toml:35-36; libs/cli/langgraph_cli/cli.py:821-842; LICENSE:1-2; libs/cli/README.md:11-19; libs/cli/README.md:41-47"
     },
     {
      "id": "S1",
@@ -434,9 +451,9 @@
      "evidence": "未验证副作用边界"
     }
    ],
-   "d1": 3.97,
+   "d1": 2.65,
    "scores": {
-    "D1": 3.97,
+    "D1": 2.65,
     "D2": 10,
     "D3": 13,
     "D4": 7,
@@ -579,11 +596,11 @@
      "confidence": "medium"
     }
    ],
-   "raw_total": 65.97,
+   "raw_total": 64.65,
    "applicable_max": 100,
-   "normalized": 66.0,
+   "normalized": 64.7,
    "verdict": "D",
-   "verdict_reason": "D1=3.97/15 < 8，核心需求对不上",
+   "verdict_reason": "D1=2.65/15 < 8，核心需求对不上",
    "claims_total": 6,
    "claims_evidenced": 5,
    "evidence_coverage": 0.833,
@@ -599,7 +616,20 @@
     "old_rank": 3,
     "changed_criteria": [
      "S2"
-    ]
+    ],
+    "m10_final": {
+     "old_m10": true,
+     "new_m10": false,
+     "old_windows_path": true,
+     "new_windows_path": false,
+     "old_d1": 3.97,
+     "new_d1": 2.65,
+     "old_raw_total": 65.97,
+     "new_raw_total": 64.65,
+     "old_normalized": 66.0,
+     "new_normalized": 64.7,
+     "reason": "Windows 本地路径证据按类型重审；不足则 M10 false 并重算 D1"
+    }
    },
    "m10_subitems": {
     "entry": {
@@ -620,35 +650,38 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "MIT",
+     "symbol": "SPDX: MIT",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: MIT"
+     "spdx": "MIT"
     },
     "windows_path": {
-     "met": true,
+     "met": false,
      "evidence": [
       "libs/cli/README.md:11-19",
-      "libs/cli/README.md:41-47",
-      "libs/cli/pyproject.toml:10"
+      "libs/cli/README.md:41-47"
      ],
-     "path": "uv add langgraph-cli；langgraph dev 本地开发模式（Docker 仅用于 up）",
+     "symbol": "uv add / langgraph dev",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "README 只证明平台无关的 uv/pip 本地路径；Windows 实机未验证"
+      "官方 CLI README 未提 Windows；未找到 Windows 原生安装/启动说明；未实机执行"
      ],
-     "symbol": "uv add / langgraph dev"
+     "path": "通用 Python/uv 本地命令；未给出 Windows 专项说明",
+     "evidence_type": "通用 Python/uv；无 Windows 专项证据",
+     "reason": "仅有通用 uv/Python CLI；repo 文档未给出 Windows 原生安装/启动说明，不足以支持 windows_path=true。"
     },
-    "all_three_met": true,
+    "all_three_met": false,
     "actually_run": false,
     "unverified": [
-     "未在 Windows 实机安装 langgraph-cli 或运行 langgraph dev"
+     "入口静态存在；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "官方 CLI README 未提 Windows；未找到 Windows 原生安装/启动说明；未实机执行"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3_verification": {
     "repo_id": "676672661",
@@ -745,8 +778,8 @@
     {
      "id": "M10",
      "weight": 3,
-     "met": true,
-     "evidence": "pyproject.toml:142-143; LICENSE:1-2; pyproject.toml:20; pyproject.toml:142-143"
+     "met": false,
+     "evidence": "pyproject.toml:142-143; LICENSE:1-2; README.md:115-123"
     },
     {
      "id": "S1",
@@ -773,9 +806,9 @@
      "evidence": "会向 PR 写评论，存在外部副作用"
     }
    ],
-   "d1": 2.21,
+   "d1": 0.88,
    "scores": {
-    "D1": 2.21,
+    "D1": 0.88,
     "D2": 12,
     "D3": 12,
     "D4": 9,
@@ -934,11 +967,11 @@
      "confidence": "medium"
     }
    ],
-   "raw_total": 65.21,
+   "raw_total": 63.88,
    "applicable_max": 100,
-   "normalized": 65.2,
+   "normalized": 63.9,
    "verdict": "D",
-   "verdict_reason": "D1=2.21/15 < 8，核心需求对不上",
+   "verdict_reason": "D1=0.88/15 < 8，核心需求对不上",
    "claims_total": 8,
    "claims_evidenced": 8,
    "evidence_coverage": 1.0,
@@ -954,7 +987,20 @@
     "old_rank": 2,
     "changed_criteria": [
      "M9"
-    ]
+    ],
+    "m10_final": {
+     "old_m10": true,
+     "new_m10": false,
+     "old_windows_path": true,
+     "new_windows_path": false,
+     "old_d1": 2.21,
+     "new_d1": 0.88,
+     "old_raw_total": 65.21,
+     "new_raw_total": 63.88,
+     "old_normalized": 65.2,
+     "new_normalized": 63.9,
+     "reason": "Windows 本地路径证据按类型重审；不足则 M10 false 并重算 D1"
+    }
    },
    "m10_subitems": {
     "entry": {
@@ -974,34 +1020,37 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "MIT",
+     "symbol": "SPDX: MIT",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: MIT"
+     "spdx": "MIT"
     },
     "windows_path": {
-     "met": true,
+     "met": false,
      "evidence": [
-      "README.md:115-123",
-      "pyproject.toml:142-143"
+      "README.md:115-123"
      ],
-     "path": "pip install pr-agent[github]；pr-agent 本地 CLI",
+     "symbol": "pip install + pr-agent CLI",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "README 未单独写 Windows；Windows 实机未验证"
+      "README/docs 未找到 Windows 原生安装/启动说明；未实机执行"
      ],
-     "symbol": "pip install + pr-agent CLI"
+     "path": "通用 pip 安装 + 本地 CLI；未给出 Windows 专项说明",
+     "evidence_type": "通用 pip/CLI；无 Windows 专项证据",
+     "reason": "仅有通用 pip/CLI；README/docs 未给出 Windows 原生安装/启动说明，不足以支持 windows_path=true。"
     },
-    "all_three_met": true,
+    "all_three_met": false,
     "actually_run": false,
     "unverified": [
-     "未在 Windows 实机安装或运行 pr-agent"
+     "入口静态存在；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "README/docs 未找到 Windows 原生安装/启动说明；未实机执行"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3_verification": {
     "repo_id": "662766482",
@@ -1099,7 +1148,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "cli.py:31-44; cli.py:365-368; LICENSE:1-2; pyproject.toml:22; cli.py:7"
+     "evidence": "cli.py:31-44; cli.py:365-368; LICENSE:1-2; docs/docs/gpt-researcher/getting-started/getting-started.md:55-71; README.md:102-137"
     },
     {
      "id": "S1",
@@ -1312,7 +1361,20 @@
     "old_rank": 4,
     "changed_criteria": [
      "S2"
-    ]
+    ],
+    "m10_final": {
+     "old_m10": true,
+     "new_m10": true,
+     "old_windows_path": true,
+     "new_windows_path": true,
+     "old_d1": 3.53,
+     "new_d1": 3.53,
+     "old_raw_total": 63.03,
+     "new_raw_total": 63.03,
+     "old_normalized": 63.0,
+     "new_normalized": 63.0,
+     "reason": "Windows 本地路径证据按类型重审；不足则 M10 false 并重算 D1"
+    }
    },
    "m10_subitems": {
     "entry": {
@@ -1333,34 +1395,38 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "Apache-2.0",
+     "symbol": "SPDX: Apache-2.0",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: Apache-2.0"
+     "spdx": "Apache-2.0"
     },
     "windows_path": {
      "met": true,
      "evidence": [
-      "README.md:102-137",
-      "README.md:143-146"
+      "docs/docs/gpt-researcher/getting-started/getting-started.md:55-71",
+      "README.md:102-137"
      ],
-     "path": "Python 3.12 + pip install；uvicorn/cli 本地启动",
+     "symbol": "PowerShell/CMD venv + .\\env\\Scripts\\activate + uvicorn",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "README 未单独写 Windows；Windows 实机未验证"
+      "官方文档给出 Windows PowerShell/CMD venv 与激活脚本；未在 Windows 实机执行 pip/uvicorn"
      ],
-     "symbol": "pip install + uvicorn"
+     "path": "Windows 原生 Python venv 文档；pip/uvicorn 本地启动",
+     "evidence_type": "Windows 原生本地安装/启动文档（PowerShell/CMD）",
+     "reason": "官方 getting-started 明确给出 PowerShell/CMD venv 与 .\\env\\Scripts\\activate；足以支持静态 Windows 原生路径，但未实机运行。"
     },
     "all_three_met": true,
     "actually_run": false,
     "unverified": [
-     "未在 Windows 实机安装或运行 cli.py"
+     "入口静态存在；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "官方文档给出 Windows PowerShell/CMD venv 与激活脚本；未在 Windows 实机执行 pip/uvicorn"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3_verification": {
     "repo_id": "639835356",
@@ -1458,7 +1524,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "cmd/github-mcp-server/main.go:32-44; cmd/github-mcp-server/main.go:308-318; LICENSE:1-2; .github/workflows/go.yml:12; .github/workflows/go.yml:44; go.mod:1"
+     "evidence": "cmd/github-mcp-server/main.go:32-44; cmd/github-mcp-server/main.go:308-318; LICENSE:1-2; .goreleaser.yaml:13-32; docs/installation-guides/README.md:59-63; docs/installation-guides/install-claude.md:88-94"
     },
     {
      "id": "S1",
@@ -1660,7 +1726,20 @@
     "old_rank": 5,
     "changed_criteria": [
      "S2"
-    ]
+    ],
+    "m10_final": {
+     "old_m10": true,
+     "new_m10": true,
+     "old_windows_path": true,
+     "new_windows_path": true,
+     "old_d1": 3.97,
+     "new_d1": 3.97,
+     "old_raw_total": 60.47,
+     "new_raw_total": 60.47,
+     "old_normalized": 60.5,
+     "new_normalized": 60.5,
+     "reason": "Windows 本地路径证据按类型重审；不足则 M10 false 并重算 D1"
+    }
    },
    "m10_subitems": {
     "entry": {
@@ -1681,35 +1760,39 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "MIT",
+     "symbol": "SPDX: MIT",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: MIT"
+     "spdx": "MIT"
     },
     "windows_path": {
      "met": true,
      "evidence": [
-      ".github/workflows/go.yml:12",
-      ".github/workflows/go.yml:44",
-      "go.mod:1"
+      ".goreleaser.yaml:13-32",
+      "docs/installation-guides/README.md:59-63",
+      "docs/installation-guides/install-claude.md:88-94"
      ],
-     "path": "windows-latest CI 执行 go build ./cmd/github-mcp-server",
+     "symbol": "Windows zip release + github-mcp-server stdio",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "CI 构建不等同 Windows 本地安装/启动；Windows 实机未验证"
+      "Goreleaser 生成 Windows zip；未下载 Windows release 实机执行；二进制安装说明未逐字写 Windows"
      ],
-     "symbol": "windows-latest CI + go build"
+     "path": "Goreleaser Windows zip；下载预编译二进制、加入 PATH、运行 stdio",
+     "evidence_type": "Windows 发布二进制 + 本地二进制运行（非 CI、非 Docker）",
+     "reason": "Goreleaser 明确产出 Windows zip，官方文档提供 release binary + PATH + stdio（no Docker）；不是 CI/Docker，足以支持静态 Windows 发布二进制路径，但未下载实机。"
     },
     "all_three_met": true,
     "actually_run": false,
     "unverified": [
-     "未在 Windows 实机构建/启动 stdio MCP server"
+     "入口静态存在；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "Goreleaser 生成 Windows zip；未下载 Windows release 实机执行；二进制安装说明未逐字写 Windows"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3_verification": {
     "repo_id": "942771284",
@@ -1809,7 +1892,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "pyproject.toml:313-315; LICENSE:1-2; pyproject.toml:10; pyproject.toml:313-315"
+     "evidence": "pyproject.toml:313-315; LICENSE:1-2; docs/getting-started/01-installation.md:216-225; docs/FAQ.md:166; README.md:41-42"
     },
     {
      "id": "S1",
@@ -2020,7 +2103,20 @@
      "M4",
      "M5",
      "S2"
-    ]
+    ],
+    "m10_final": {
+     "old_m10": true,
+     "new_m10": true,
+     "old_windows_path": true,
+     "new_windows_path": true,
+     "old_d1": 3.53,
+     "new_d1": 3.53,
+     "old_raw_total": 52.53,
+     "new_raw_total": 52.53,
+     "old_normalized": 52.5,
+     "new_normalized": 52.5,
+     "reason": "Windows 本地路径证据按类型重审；不足则 M10 false 并重算 D1"
+    }
    },
    "m10_subitems": {
     "entry": {
@@ -2040,35 +2136,39 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "MIT",
+     "symbol": "SPDX: MIT",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: MIT"
+     "spdx": "MIT"
     },
     "windows_path": {
      "met": true,
      "evidence": [
-      "README.md:41-42",
+      "docs/getting-started/01-installation.md:216-225",
       "docs/FAQ.md:166",
-      "pyproject.toml:313-315"
+      "README.md:41-42"
      ],
-     "path": "pip install skill-seekers；Windows 支持（WSL 推荐）",
+     "symbol": "PowerShell python -m pip install + PATH",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "FAQ 明确 Windows 支持但推荐 WSL；Windows 原生实机未验证"
+      "文档同时推荐 WSL2；未在 Windows 实机执行 PowerShell 直装；未把 WSL 当作原生证据"
      ],
-     "symbol": "pip install + WSL"
+     "path": "Windows 原生 PowerShell 直装；WSL2 仅推荐备选",
+     "evidence_type": "Windows 原生 PowerShell 安装；WSL 仅推荐备选",
+     "reason": "官方文档有 'Or use Windows directly (PowerShell)' 直装段；WSL 只是推荐；足以支持静态 Windows 原生路径，但未实机执行。"
     },
     "all_three_met": true,
     "actually_run": false,
     "unverified": [
-     "未在 Windows 实机安装或运行 skill-seekers"
+     "入口静态存在；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "文档同时推荐 WSL2；未在 Windows 实机执行 PowerShell 直装；未把 WSL 当作原生证据"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3_verification": {
     "repo_id": "1078319457",
@@ -2379,7 +2479,20 @@
     "changed_criteria": [
      "M10",
      "S3"
-    ]
+    ],
+    "m10_final": {
+     "old_m10": false,
+     "new_m10": false,
+     "old_windows_path": false,
+     "new_windows_path": false,
+     "old_d1": 2.65,
+     "new_d1": 2.65,
+     "old_raw_total": 51.15,
+     "new_raw_total": 51.15,
+     "old_normalized": 51.1,
+     "new_normalized": 51.1,
+     "reason": "Windows 本地路径证据按类型重审；不足则 M10 false 并重算 D1"
+    }
    },
    "m10_subitems": {
     "entry": {
@@ -2392,7 +2505,7 @@
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "入口静态存在；未在 Windows 实机执行"
+      "无 CLI/MCP 入口；未在 Windows 实机执行"
      ]
     },
     "license": {
@@ -2400,13 +2513,13 @@
      "evidence": [
       "LICENSE:1-2"
      ],
-     "spdx": "MIT",
+     "symbol": "SPDX: MIT",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
       "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
      ],
-     "symbol": "SPDX: MIT"
+     "spdx": "MIT"
     },
     "windows_path": {
      "met": false,
@@ -2414,20 +2527,24 @@
       "setup.py:17-37",
       "examples/storm_examples/run_storm_wiki_gpt.py:24-44"
      ],
-     "path": "无 CLI/MCP 入口；示例脚本不是安装入口",
+     "symbol": "no CLI/MCP entry",
      "evidence_level": "E2",
      "actually_run": false,
      "unverified": [
-      "无 Windows 本地入口；未实机运行"
+      "无 CLI/MCP 入口；示例脚本不是安装入口；未实机运行"
      ],
-     "symbol": "no CLI/MCP entry"
+     "path": "无 CLI/MCP 入口；示例脚本不是安装入口",
+     "evidence_type": "仅有源码/示例；无 CLI-MCP 入口",
+     "reason": "无 CLI/MCP 入口，示例脚本不是安装入口；不足以支持。"
     },
     "all_three_met": false,
     "actually_run": false,
     "unverified": [
-     "未提供可安装的 Windows CLI/MCP 入口；未实机运行"
+     "无 CLI/MCP 入口；未在 Windows 实机执行",
+     "仅核对 LICENSE 文件头；未做 SPDX 工具扫描",
+     "无 CLI/MCP 入口；示例脚本不是安装入口；未实机运行"
     ],
-    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+    "evidence_scope": "静态入口/许可/Windows 本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
    },
    "s3_verification": {
     "repo_id": "776854298",
@@ -2467,7 +2584,7 @@
   "C": 0,
   "D": 7
  },
- "observation": "修正版：D1 按 ChatGPT 复核结果重算；D2–D8 原始分本轮不重算，D5 未把静态测试发现当作运行验证，保留原分但置信度降为 low；applicable_max 由陈旧的 75 修正为 100（8 个维度满分之和），rank/normalized 口径不变。旧版文件保留。",
+ "observation": "修正版：D1 按 ChatGPT 复核结果重算；本轮 M10 Windows 本地路径按证据类型重审，langgraph/pr-agent 改判 false 并重算 D1；D2–D8 原始分、权重、E0–E3 封顶不变；applicable_max=100。旧版文件保留。",
  "applicable_max": 100,
  "evidence_audit": {
   "generated_at": "2026-12-06T12:41:36+08:00",
@@ -2480,5 +2597,32 @@
    "no third-party machine run",
    "pushed_at snapshot not refreshed"
   ]
+ },
+ "m10_final_review": {
+  "reviewed_at": "2026-12-06",
+  "definition": "entry + license + Windows local install/start evidence; categories not interchangeable",
+  "old_true": 6,
+  "new_true": 4,
+  "changed": [
+   {
+    "repo": "langchain-ai/langgraph",
+    "old_m10": true,
+    "new_m10": false,
+    "old_d1": 3.97,
+    "new_d1": 2.65,
+    "old_total": 65.97,
+    "new_total": 64.65
+   },
+   {
+    "repo": "The-PR-Agent/pr-agent",
+    "old_m10": true,
+    "new_m10": false,
+    "old_d1": 2.21,
+    "new_d1": 0.88,
+    "old_total": 65.21,
+    "new_total": 63.88
+   }
+  ],
+  "note": "Only M10 windows_path evidence changed; D1 recomputed from criteria weights; D2-D8 raw scores, weights, E0-E3 caps unchanged."
  }
 }

@@ -6,8 +6,8 @@
 | 排名 | 仓库 | 归一化 | D1 | D7 | License | 建议 | 理由 |
 |---|---|---|---|---|---|---|---|
 | 1 | alibaba/open-code-review | 72 | 3.97 | 8 | Apache-2.0 | **D** | D1=4.0/15 < 8，核心需求对不上 |
-| 2 | langchain-ai/langgraph | 66 | 3.97 | 8 | MIT | **D** | D1=4.0/15 < 8，核心需求对不上 |
-| 3 | The-PR-Agent/pr-agent | 65.2 | 2.21 | 8 | MIT | **D** | D1=2.2/15 < 8，核心需求对不上 |
+| 2 | langchain-ai/langgraph | 64.7 | 2.65 | 8 | MIT | **D** | D1=2.7/15 < 8，核心需求对不上；M10=false（无 Windows 专项证据） |
+| 3 | The-PR-Agent/pr-agent | 63.9 | 0.88 | 8 | MIT | **D** | D1=0.9/15 < 8，核心需求对不上；M10=false（无 Windows 专项证据） |
 | 4 | assafelovic/gpt-researcher | 63 | 3.53 | 8 | Apache-2.0 | **D** | D1=3.5/15 < 8，核心需求对不上 |
 | 5 | github/github-mcp-server | 60.5 | 3.97 | 9 | MIT | **D** | D1=4.0/15 < 8，核心需求对不上 |
 | 6 | yusufkaraaslan/Skill_Seekers | 52.5 | 3.53 | 7 | MIT | **D** | D1=3.5/15 < 8，核心需求对不上 |

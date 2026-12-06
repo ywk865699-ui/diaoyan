@@ -1799,5 +1799,87 @@
   "project_level": "7/7 remain D because D1 < 8 in all cases; no A/B/C project-level change.",
   "mechanism_level": "open-code-review no longer supports M4/M8 claims; only M9/M10/S2/S3/S4 remain. Skill_Seekers gains M5 but loses M4; pr-agent loses M9. Mechanism borrowing text must be updated accordingly.",
   "combination_claim": "The old 'M1/M2/M4/M8/M9/M10' combination is no longer valid. The corrected union of MUST hits is M1/M2/M5/M9/M10; M3/M4/M6/M7/M8 remain uncovered."
+ },
+ "m10_final_review": {
+  "reviewed_at": "2026-12-06",
+  "baseline": "b9e02c00df24b6240ca2d94ca25c6775148f6249",
+  "old_true": 6,
+  "new_true": 4,
+  "changed": [
+   {
+    "repo": "langchain-ai/langgraph",
+    "old_m10": true,
+    "new_m10": false,
+    "old_d1": 3.97,
+    "new_d1": 2.65,
+    "old_total": 65.97,
+    "new_total": 64.65,
+    "old_normalized": 66.0,
+    "new_normalized": 64.7
+   },
+   {
+    "repo": "The-PR-Agent/pr-agent",
+    "old_m10": true,
+    "new_m10": false,
+    "old_d1": 2.21,
+    "new_d1": 0.88,
+    "old_total": 65.21,
+    "new_total": 63.88,
+    "old_normalized": 65.2,
+    "new_normalized": 63.9
+   }
+  ],
+  "final_scores": [
+   {
+    "repo": "alibaba/open-code-review",
+    "d1": 3.97,
+    "raw_total": 71.97,
+    "normalized": 72.0,
+    "rank": 1
+   },
+   {
+    "repo": "langchain-ai/langgraph",
+    "d1": 2.65,
+    "raw_total": 64.65,
+    "normalized": 64.7,
+    "rank": 2
+   },
+   {
+    "repo": "The-PR-Agent/pr-agent",
+    "d1": 0.88,
+    "raw_total": 63.88,
+    "normalized": 63.9,
+    "rank": 3
+   },
+   {
+    "repo": "assafelovic/gpt-researcher",
+    "d1": 3.53,
+    "raw_total": 63.03,
+    "normalized": 63.0,
+    "rank": 4
+   },
+   {
+    "repo": "github/github-mcp-server",
+    "d1": 3.97,
+    "raw_total": 60.47,
+    "normalized": 60.5,
+    "rank": 5
+   },
+   {
+    "repo": "yusufkaraaslan/Skill_Seekers",
+    "d1": 3.53,
+    "raw_total": 52.53,
+    "normalized": 52.5,
+    "rank": 6
+   },
+   {
+    "repo": "stanford-oval/storm",
+    "d1": 2.65,
+    "raw_total": 51.15,
+    "normalized": 51.1,
+    "rank": 7
+   }
+  ],
+  "note": "This section is the final M10 correction. Earlier new_d1/new_total fields remain as previous-correction history and must not be read as final where they conflict; use 统一评分_修正.json."
  }
 }

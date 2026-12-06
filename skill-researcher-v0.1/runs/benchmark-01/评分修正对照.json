@@ -1,0 +1,1803 @@
+{
+ "generated_at": "2026-12-06T00:00:00+08:00",
+ "baseline": {
+  "repo": "https://github.com/ywk865699-ui/diaoyan",
+  "old_head": "0e1eaa9ede39b7fe1acf2c076635efbe94ff2d69",
+  "old_content_commit": "8e246e4b0ca659f47a529e1e859fd28ce3b64ccb",
+  "score_model": "V0.1 D1–D8; D1 = 15 * sum(met weights) / 34; weights unchanged"
+ },
+ "changed_criteria_count": 11,
+ "changed_criteria": [
+  {
+   "slug": "github__github-mcp-server",
+   "repo": "github/github-mcp-server",
+   "criterion": "S2",
+   "weight": 1,
+   "old_met": false,
+   "new_met": true,
+   "d1_delta": 0.44,
+   "why": "原判定 false 的理由是“未验证测试内容”，但 S2 的口径是“有测试/评测目录或执行入口”，不是“已执行”。仓库有大量 *_test.go 和 CI，改判 true；执行情况仍不计入 D5。"
+  },
+  {
+   "slug": "assafelovic__gpt-researcher",
+   "repo": "assafelovic/gpt-researcher",
+   "criterion": "S2",
+   "weight": 1,
+   "old_met": false,
+   "new_met": true,
+   "d1_delta": 0.44,
+   "why": "原判定 false 的理由是“测试未执行”，但 S2 只要求测试机制存在；tests/ 与 pytest 配置存在，改判 true。"
+  },
+  {
+   "slug": "stanford-oval__storm",
+   "repo": "stanford-oval/storm",
+   "criterion": "M10",
+   "weight": 3,
+   "old_met": true,
+   "new_met": false,
+   "d1_delta": -1.32,
+   "why": "原证据 knowledge_storm/storm_wiki/engine.py:341-351 是流水线 run()，不是 CLI/MCP 入口；setup.py 没有 entry_points/console_scripts，examples 只是示例脚本。三条件缺入口，改判 false。"
+  },
+  {
+   "slug": "stanford-oval__storm",
+   "repo": "stanford-oval/storm",
+   "criterion": "S3",
+   "weight": 1,
+   "old_met": true,
+   "new_met": false,
+   "d1_delta": -0.44,
+   "why": "原判定忽略了 commit_date=2025-09-30，距基准 2026-12-06 约 14.2 个月，不满足“近 6 个月有提交”；License 虽为 MIT，S3 仍不成立，改判 false。"
+  },
+  {
+   "slug": "The-PR-Agent__pr-agent",
+   "repo": "The-PR-Agent/pr-agent",
+   "criterion": "M9",
+   "weight": 3,
+   "old_met": true,
+   "new_met": false,
+   "d1_delta": -1.32,
+   "why": "原证据 pr_agent/algo/unchanged_diff.py:120-176 是“成功后按 diff 指纹跳过重复运行”的 UnchangedDiffGuard；它不持久化中断点，也没有从失败步骤恢复的入口。跳过≠断点续跑，改判 false。"
+  },
+  {
+   "slug": "langchain-ai__langgraph",
+   "repo": "langchain-ai/langgraph",
+   "criterion": "S2",
+   "weight": 1,
+   "old_met": false,
+   "new_met": true,
+   "d1_delta": 0.44,
+   "why": "原判定 false 的理由是“测试未执行”，但 S2 只要求测试机制存在；libs/checkpoint/tests 等测试目录存在，改判 true。"
+  },
+  {
+   "slug": "alibaba__open-code-review",
+   "repo": "alibaba/open-code-review",
+   "criterion": "M4",
+   "weight": 3,
+   "old_met": true,
+   "new_met": false,
+   "d1_delta": -1.32,
+   "why": "原证据 internal/reviewtask/task.go:118-159 是主任务循环，不包含 clone、固定 commit checkout 或符号定位；工具读取的是调用者本地 git 仓库。固定 commit 条件不成立，改判 false。"
+  },
+  {
+   "slug": "alibaba__open-code-review",
+   "repo": "alibaba/open-code-review",
+   "criterion": "M8",
+   "weight": 3,
+   "old_met": true,
+   "new_met": false,
+   "d1_delta": -1.32,
+   "why": "原证据 internal/session/resume.go:21-60 是 ResumeState（会话续跑状态），不是“path:line + 证据等级 + 未验证标记”的证据台账；三要素不同时存在，改判 false。"
+  },
+  {
+   "slug": "yusufkaraaslan__Skill_Seekers",
+   "repo": "yusufkaraaslan/Skill_Seekers",
+   "criterion": "M4",
+   "weight": 3,
+   "old_met": true,
+   "new_met": false,
+   "d1_delta": -1.32,
+   "why": "原证据 unified_codebase_analyzer.py:1-45 只是模块 docstring；实际 clone 在 github_fetcher.py:203-223，使用 git clone --depth 1 默认分支，没有 checkout 固定 SHA，也没有 commit 参数。固定 commit 条件不成立，改判 false。"
+  },
+  {
+   "slug": "yusufkaraaslan__Skill_Seekers",
+   "repo": "yusufkaraaslan/Skill_Seekers",
+   "criterion": "M5",
+   "weight": 3,
+   "old_met": false,
+   "new_met": true,
+   "d1_delta": 1.32,
+   "why": "原判定 false 说“未综合 Issue”；实际 github_fetcher.py:166-200 结构化读取 README、issues、metadata，unified_codebase_analyzer.py:245-266 构建 dependency graph。README/依赖/Issue 已达三类，改判 true。注意仍缺 commit history/PR 两类。"
+  },
+  {
+   "slug": "yusufkaraaslan__Skill_Seekers",
+   "repo": "yusufkaraaslan/Skill_Seekers",
+   "criterion": "S2",
+   "weight": 1,
+   "old_met": false,
+   "new_met": true,
+   "d1_delta": 0.44,
+   "why": "原判定 false 的理由是“测试未执行”，但 S2 只要求测试机制存在；tests/ 目录和 pytest 文件存在，改判 true。"
+  }
+ ],
+ "projects": [
+  {
+   "slug": "github__github-mcp-server",
+   "repo": "github/github-mcp-server",
+   "commit": "0f01201313c2858dd127010aa04262747054463c",
+   "old_d1": 3.53,
+   "new_d1": 3.97,
+   "old_total": 60.03,
+   "new_total": 60.47,
+   "old_normalized": 60.0,
+   "new_normalized": 60.5,
+   "old_rank": 5,
+   "new_rank": 5,
+   "old_verdict": "D",
+   "new_verdict": "D",
+   "changed_criteria": [
+    "S2"
+   ],
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "pkg/github/search.go:23-63",
+     "new_evidence": "pkg/github/search.go:23-63",
+     "sources": [
+      {
+       "path": "pkg/github/search.go",
+       "lines": "23-63",
+       "supports": "search_repositories tool (repo surface)"
+      },
+      {
+       "path": "pkg/github/search.go",
+       "lines": "289-320",
+       "supports": "search_code tool (code surface)"
+      }
+     ],
+     "recheck": "维持",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到查询规划/改写循环",
+     "new_evidence": "未找到查询规划/改写循环",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到去重/排序/分层实现",
+     "new_evidence": "未找到去重/排序/分层实现",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到 clone/文件树/符号定位实现",
+     "new_evidence": "未找到 clone/文件树/符号定位实现",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到 README/依赖/提交/Issue 综合逻辑",
+     "new_evidence": "未找到 README/依赖/提交/Issue 综合逻辑",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到机制提取产物",
+     "new_evidence": "未找到机制提取产物",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到评分/决策实现",
+     "new_evidence": "未找到评分/决策实现",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到证据台账",
+     "new_evidence": "未找到证据台账",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到续跑/恢复实现",
+     "new_evidence": "未找到续跑/恢复实现",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "pkg/github/search.go:54-63",
+     "new_evidence": "cmd/github-mcp-server/main.go:30-42",
+     "sources": [
+      {
+       "path": "cmd/github-mcp-server/main.go",
+       "lines": "30-42",
+       "supports": "Cobra root + stdio MCP server"
+      },
+      {
+       "path": "LICENSE",
+       "lines": "1",
+       "supports": "MIT License"
+      },
+      {
+       "path": ".github/workflows/go.yml",
+       "lines": "12",
+       "supports": "windows-latest CI matrix"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到编排实现",
+     "new_evidence": "未找到编排实现",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "old_met": false,
+     "new_met": true,
+     "old_evidence": "未验证测试内容",
+     "new_evidence": "cmd/github-mcp-server/main_test.go:1",
+     "sources": [
+      {
+       "path": "cmd/github-mcp-server/main_test.go",
+       "lines": "1",
+       "supports": "Go test entry exists"
+      },
+      {
+       "path": ".github/workflows/go.yml",
+       "lines": "1",
+       "supports": "CI workflow"
+      }
+     ],
+     "recheck": "改判",
+     "why": "原判定 false 的理由是“未验证测试内容”，但 S2 的口径是“有测试/评测目录或执行入口”，不是“已执行”。仓库有大量 *_test.go 和 CI，改判 true；执行情况仍不计入 D5。"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "facts.license.spdx_guess=MIT; facts.commit_date=2026-12-04",
+     "new_evidence": "LICENSE:1; facts.commit_date=2026-12-04T14:47:11+01:00",
+     "sources": [
+      {
+       "path": "LICENSE",
+       "lines": "1",
+       "supports": "MIT License"
+      },
+      {
+       "path": "facts.commit_date",
+       "lines": "2026-12-04T14:47:11+01:00",
+       "supports": "commit within 6 months"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "pkg/github/search.go:58-63",
+     "new_evidence": "pkg/github/search.go:58-63",
+     "sources": [
+      {
+       "path": "pkg/github/search.go",
+       "lines": "58-63",
+       "supports": "ReadOnlyHint=true on search tool"
+      }
+     ],
+     "recheck": "维持",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    }
+   ]
+  },
+  {
+   "slug": "assafelovic__gpt-researcher",
+   "repo": "assafelovic/gpt-researcher",
+   "commit": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+   "old_d1": 3.09,
+   "new_d1": 3.53,
+   "old_total": 62.59,
+   "new_total": 63.03,
+   "old_normalized": 62.6,
+   "new_normalized": 63.0,
+   "old_rank": 4,
+   "new_rank": 4,
+   "old_verdict": "D",
+   "new_verdict": "D",
+   "changed_criteria": [
+    "S2"
+   ],
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "检索面是 web/local/vector，不含 GitHub 多检索面",
+     "new_evidence": "检索面是 web/local/vector，不含 GitHub 多检索面",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "gpt_researcher/skills/researcher.py:395-428",
+     "new_evidence": "gpt_researcher/skills/researcher.py:395-428",
+     "sources": [
+      {
+       "path": "gpt_researcher/skills/researcher.py",
+       "lines": "395-428",
+       "supports": "initial search -> plan_research -> concurrent sub-queries"
+      }
+     ],
+     "recheck": "维持",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "只有 URL 去重，无候选分层排序",
+     "new_evidence": "只有 URL 去重，无候选分层排序",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到 clone/符号定位",
+     "new_evidence": "未找到 clone/符号定位",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到 README/依赖/提交/Issue 综合",
+     "new_evidence": "未找到 README/依赖/提交/Issue 综合",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到机制提取",
+     "new_evidence": "未找到机制提取",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到统一评分",
+     "new_evidence": "未找到统一评分",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "引用仅 URL 级",
+     "new_evidence": "引用仅 URL 级",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到断点续跑",
+     "new_evidence": "未找到断点续跑",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "gpt_researcher/agent.py:364",
+     "new_evidence": "cli.py:1-20",
+     "sources": [
+      {
+       "path": "cli.py",
+       "lines": "1-20",
+       "supports": "argparse CLI entry; python cli.py"
+      },
+      {
+       "path": "LICENSE",
+       "lines": "1",
+       "supports": "Apache-2.0"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "有 subtopic 研究者，但不构成可复用 Skill 编排",
+     "new_evidence": "有 subtopic 研究者，但不构成可复用 Skill 编排",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "old_met": false,
+     "new_met": true,
+     "old_evidence": "测试未执行",
+     "new_evidence": "tests/backend/test_report_chat_route_uniqueness.py:1",
+     "sources": [
+      {
+       "path": "tests/backend/test_report_chat_route_uniqueness.py",
+       "lines": "1",
+       "supports": "pytest test exists"
+      }
+     ],
+     "recheck": "改判",
+     "why": "原判定 false 的理由是“测试未执行”，但 S2 只要求测试机制存在；tests/ 与 pytest 配置存在，改判 true。"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "facts.license.spdx_guess=Apache-2.0; facts.commit_date=2026-11-28",
+     "new_evidence": "LICENSE:1; facts.commit_date=2026-11-28T20:34:38+02:00",
+     "sources": [
+      {
+       "path": "LICENSE",
+       "lines": "1",
+       "supports": "Apache-2.0"
+      },
+      {
+       "path": "facts.commit_date",
+       "lines": "2026-11-28T20:34:38+02:00",
+       "supports": "commit within 6 months"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "默认联网抓取任意 URL，未做域名/权限约束",
+     "new_evidence": "默认联网抓取任意 URL，未做域名/权限约束",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    }
+   ]
+  },
+  {
+   "slug": "stanford-oval__storm",
+   "repo": "stanford-oval/storm",
+   "commit": "fb951af7744dab086e34962e9bc6fe878e145f83",
+   "old_d1": 4.41,
+   "new_d1": 2.65,
+   "old_total": 52.91,
+   "new_total": 51.15,
+   "old_normalized": 52.9,
+   "new_normalized": 51.1,
+   "old_rank": 6,
+   "new_rank": 7,
+   "old_verdict": "D",
+   "new_verdict": "D",
+   "changed_criteria": [
+    "M10",
+    "S3"
+   ],
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "检索面是通用 web/语料，不含 GitHub 多检索面",
+     "new_evidence": "检索面是通用 web/语料，不含 GitHub 多检索面",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:204-216",
+     "new_evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:204-216",
+     "sources": [
+      {
+       "path": "knowledge_storm/storm_wiki/modules/knowledge_curation.py",
+       "lines": "204-216",
+       "supports": "question -> query generation -> retrieval"
+      }
+     ],
+     "recheck": "维持",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "只有 URL/snippet 去重，无候选分层排序",
+     "new_evidence": "只有 URL/snippet 去重，无候选分层排序",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到 clone/符号定位",
+     "new_evidence": "未找到 clone/符号定位",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到 README/依赖/提交/Issue 综合",
+     "new_evidence": "未找到 README/依赖/提交/Issue 综合",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到机制提取",
+     "new_evidence": "未找到机制提取",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到统一评分",
+     "new_evidence": "未找到统一评分",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "URL 级引用，无行号",
+     "new_evidence": "URL 级引用，无行号",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "knowledge_storm/storm_wiki/engine.py:396-418",
+     "new_evidence": "knowledge_storm/storm_wiki/engine.py:396-418",
+     "sources": [
+      {
+       "path": "knowledge_storm/storm_wiki/engine.py",
+       "lines": "396-418",
+       "supports": "do_* flags load prior stage files"
+      },
+      {
+       "path": "knowledge_storm/storm_wiki/engine.py",
+       "lines": "341-351",
+       "supports": "run() exposes stage flags"
+      }
+     ],
+     "recheck": "维持",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "old_met": true,
+     "new_met": false,
+     "old_evidence": "knowledge_storm/storm_wiki/engine.py:341-351",
+     "new_evidence": "setup.py:17-37; examples/storm_examples/run_storm_wiki_gpt.py:24-44",
+     "sources": [
+      {
+       "path": "setup.py",
+       "lines": "17-37",
+       "supports": "no entry_points/console_scripts"
+      },
+      {
+       "path": "examples/storm_examples/run_storm_wiki_gpt.py",
+       "lines": "24-44",
+       "supports": "example argparse main; not an installed console script"
+      }
+     ],
+     "recheck": "改判",
+     "why": "原证据 knowledge_storm/storm_wiki/engine.py:341-351 是流水线 run()，不是 CLI/MCP 入口；setup.py 没有 entry_points/console_scripts，examples 只是示例脚本。三条件缺入口，改判 false。"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "单流水线，不做多 Skill 编排",
+     "new_evidence": "单流水线，不做多 Skill 编排",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无测试目录",
+     "new_evidence": "无测试目录",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "old_met": true,
+     "new_met": false,
+     "old_evidence": "facts.license.spdx_guess=MIT; facts.commit_date=2025-09-30",
+     "new_evidence": "LICENSE:1; facts.commit_date:2025-09-30T11:07:17-07:00",
+     "sources": [
+      {
+       "path": "LICENSE",
+       "lines": "1",
+       "supports": "MIT License exists"
+      },
+      {
+       "path": "facts.commit_date",
+       "lines": "2025-09-30T11:07:17-07:00",
+       "supports": "older than 6 months"
+      }
+     ],
+     "recheck": "改判",
+     "why": "原判定忽略了 commit_date=2025-09-30，距基准 2026-12-06 约 14.2 个月，不满足“近 6 个月有提交”；License 虽为 MIT，S3 仍不成立，改判 false。"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到权限/域名约束",
+     "new_evidence": "未找到权限/域名约束",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    }
+   ]
+  },
+  {
+   "slug": "The-PR-Agent__pr-agent",
+   "repo": "The-PR-Agent/pr-agent",
+   "commit": "c5af43a14fc9830574e37edce3b7a85a31d68555",
+   "old_d1": 3.53,
+   "new_d1": 2.21,
+   "old_total": 66.53,
+   "new_total": 65.21,
+   "old_normalized": 66.5,
+   "new_normalized": 65.2,
+   "old_rank": 2,
+   "new_rank": 3,
+   "old_verdict": "D",
+   "new_verdict": "D",
+   "changed_criteria": [
+    "M9"
+   ],
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "输入是 PR diff，不含 GitHub 候选发现",
+     "new_evidence": "输入是 PR diff，不含 GitHub 候选发现",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到查询规划",
+     "new_evidence": "未找到查询规划",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到候选分层",
+     "new_evidence": "未找到候选分层",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "不做仓库 clone/符号定位",
+     "new_evidence": "不做仓库 clone/符号定位",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "只读 diff，未综合 README/依赖/提交历史",
+     "new_evidence": "只读 diff，未综合 README/依赖/提交历史",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到机制提取",
+     "new_evidence": "未找到机制提取",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未找到统一评分",
+     "new_evidence": "未找到统一评分",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "有文件/行评论，但无证据台账与等级",
+     "new_evidence": "有文件/行评论，但无证据台账与等级",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "old_met": true,
+     "new_met": false,
+     "old_evidence": "pr_agent/algo/unchanged_diff.py:120-176",
+     "new_evidence": "pr_agent/algo/unchanged_diff.py:120-171",
+     "sources": [
+      {
+       "path": "pr_agent/algo/unchanged_diff.py",
+       "lines": "120-171",
+       "supports": "skip-after-success guard, no resume entry"
+      }
+     ],
+     "recheck": "改判",
+     "why": "原证据 pr_agent/algo/unchanged_diff.py:120-176 是“成功后按 diff 指纹跳过重复运行”的 UnchangedDiffGuard；它不持久化中断点，也没有从失败步骤恢复的入口。跳过≠断点续跑，改判 false。"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "pr_agent/commands/pr_reviewer.py:487-493",
+     "new_evidence": "pyproject.toml:142-143",
+     "sources": [
+      {
+       "path": "pyproject.toml",
+       "lines": "142-143",
+       "supports": "console script pr-agent = pr_agent.cli:run"
+      },
+      {
+       "path": "LICENSE",
+       "lines": "1",
+       "supports": "MIT License"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "单命令执行，无多 Skill 编排",
+     "new_evidence": "单命令执行，无多 Skill 编排",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "facts.tests.present=true",
+     "new_evidence": "tests/e2e_tests/test_bitbucket_app.py:1",
+     "sources": [
+      {
+       "path": "tests/e2e_tests/test_bitbucket_app.py",
+       "lines": "1",
+       "supports": "pytest test exists"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "facts.license.spdx_guess=MIT; facts.commit_date=2026-12-05",
+     "new_evidence": "LICENSE:1; facts.commit_date=2026-12-05T16:22:56Z",
+     "sources": [
+      {
+       "path": "LICENSE",
+       "lines": "1",
+       "supports": "MIT License"
+      },
+      {
+       "path": "facts.commit_date",
+       "lines": "2026-12-05T16:22:56Z",
+       "supports": "commit within 6 months"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "会向 PR 写评论，存在外部副作用",
+     "new_evidence": "会向 PR 写评论，存在外部副作用",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    }
+   ]
+  },
+  {
+   "slug": "langchain-ai__langgraph",
+   "repo": "langchain-ai/langgraph",
+   "commit": "1947e3b58703d9a1f62db6a29af3376c44ad0c25",
+   "old_d1": 3.53,
+   "new_d1": 3.97,
+   "old_total": 65.53,
+   "new_total": 65.97,
+   "old_normalized": 65.5,
+   "new_normalized": 66.0,
+   "old_rank": 3,
+   "new_rank": 2,
+   "old_verdict": "D",
+   "new_verdict": "D",
+   "changed_criteria": [
+    "S2"
+   ],
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无搜索/候选发现",
+     "new_evidence": "无搜索/候选发现",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无查询规划",
+     "new_evidence": "无查询规划",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无候选筛选",
+     "new_evidence": "无候选筛选",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无仓库审查",
+     "new_evidence": "无仓库审查",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无 README/依赖/提交综合分析",
+     "new_evidence": "无 README/依赖/提交综合分析",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无机制提取",
+     "new_evidence": "无机制提取",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无统一评分",
+     "new_evidence": "无统一评分",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "有状态快照，但不是证据台账",
+     "new_evidence": "有状态快照，但不是证据台账",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "libs/langgraph/langgraph/pregel/main.py:1480-1503",
+     "new_evidence": "libs/langgraph/langgraph/pregel/main.py:1480-1503",
+     "sources": [
+      {
+       "path": "libs/langgraph/langgraph/pregel/main.py",
+       "lines": "1480-1503",
+       "supports": "get_state reads checkpointer state"
+      },
+      {
+       "path": "libs/langgraph/langgraph/pregel/main.py",
+       "lines": "2637",
+       "supports": "update_state writes a new checkpoint"
+      }
+     ],
+     "recheck": "维持",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "libs/langgraph/langgraph/pregel/main.py:457",
+     "new_evidence": "libs/cli/pyproject.toml:35-36",
+     "sources": [
+      {
+       "path": "libs/cli/pyproject.toml",
+       "lines": "35-36",
+       "supports": "console script langgraph = langgraph_cli.cli:cli"
+      },
+      {
+       "path": "LICENSE",
+       "lines": "1",
+       "supports": "MIT License"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "libs/langgraph/langgraph/pregel/main.py:457",
+     "new_evidence": "libs/langgraph/langgraph/pregel/main.py:457-475",
+     "sources": [
+      {
+       "path": "libs/langgraph/langgraph/pregel/main.py",
+       "lines": "457-475",
+       "supports": "Pregel orchestration runtime"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "old_met": false,
+     "new_met": true,
+     "old_evidence": "测试未执行",
+     "new_evidence": "libs/checkpoint/tests/test_encrypted.py:1",
+     "sources": [
+      {
+       "path": "libs/checkpoint/tests/test_encrypted.py",
+       "lines": "1",
+       "supports": "pytest test exists"
+      }
+     ],
+     "recheck": "改判",
+     "why": "原判定 false 的理由是“测试未执行”，但 S2 只要求测试机制存在；libs/checkpoint/tests 等测试目录存在，改判 true。"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "facts.license.spdx_guess=MIT; facts.commit_date=2026-12-04",
+     "new_evidence": "LICENSE:1; facts.commit_date=2026-12-04T16:47:31-05:00",
+     "sources": [
+      {
+       "path": "LICENSE",
+       "lines": "1",
+       "supports": "MIT License"
+      },
+      {
+       "path": "facts.commit_date",
+       "lines": "2026-12-04T16:47:31-05:00",
+       "supports": "commit within 6 months"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未验证副作用边界",
+     "new_evidence": "未验证副作用边界",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    }
+   ]
+  },
+  {
+   "slug": "alibaba__open-code-review",
+   "repo": "alibaba/open-code-review",
+   "commit": "22cfc246eec3436e19716c3f2af8a3d7a4bbbf38",
+   "old_d1": 6.62,
+   "new_d1": 3.97,
+   "old_total": 74.62,
+   "new_total": 71.97,
+   "old_normalized": 74.6,
+   "new_normalized": 72.0,
+   "old_rank": 1,
+   "new_rank": 1,
+   "old_verdict": "D",
+   "new_verdict": "D",
+   "changed_criteria": [
+    "M4",
+    "M8"
+   ],
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无 GitHub 候选发现",
+     "new_evidence": "无 GitHub 候选发现",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无查询规划",
+     "new_evidence": "无查询规划",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无候选分层",
+     "new_evidence": "无候选分层",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "old_met": true,
+     "new_met": false,
+     "old_evidence": "internal/reviewtask/task.go:118-159",
+     "new_evidence": "internal/reviewtask/task.go:118-159; acp/internal/adapter/workspace/root.go:28",
+     "sources": [
+      {
+       "path": "internal/reviewtask/task.go",
+       "lines": "118-159",
+       "supports": "main task loop only"
+      },
+      {
+       "path": "acp/internal/adapter/workspace/root.go",
+       "lines": "28",
+       "supports": "reads local git root, no clone"
+      }
+     ],
+     "recheck": "改判",
+     "why": "原证据 internal/reviewtask/task.go:118-159 是主任务循环，不包含 clone、固定 commit checkout 或符号定位；工具读取的是调用者本地 git 仓库。固定 commit 条件不成立，改判 false。"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "未综合 README/依赖/提交历史/Issue",
+     "new_evidence": "未综合 README/依赖/提交历史/Issue",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无机制提取",
+     "new_evidence": "无机制提取",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无统一量表评分",
+     "new_evidence": "无统一量表评分",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "old_met": true,
+     "new_met": false,
+     "old_evidence": "internal/session/resume.go:21-60",
+     "new_evidence": "internal/session/resume.go:21-60",
+     "sources": [
+      {
+       "path": "internal/session/resume.go",
+       "lines": "21-60",
+       "supports": "ResumeState only; no evidence grade/unverified marker"
+      }
+     ],
+     "recheck": "改判",
+     "why": "原证据 internal/session/resume.go:21-60 是 ResumeState（会话续跑状态），不是“path:line + 证据等级 + 未验证标记”的证据台账；三要素不同时存在，改判 false。"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "cmd/opencodereview/review_cmd.go:85-86",
+     "new_evidence": "cmd/opencodereview/review_cmd.go:85-86",
+     "sources": [
+      {
+       "path": "cmd/opencodereview/review_cmd.go",
+       "lines": "85-86",
+       "supports": "--resume <session-id> flag"
+      },
+      {
+       "path": "internal/session/resume.go",
+       "lines": "21-60",
+       "supports": "ResumeState replay + fingerprint reuse"
+      },
+      {
+       "path": "cmd/opencodereview/review_cmd.go",
+       "lines": "466-480",
+       "supports": "identity validation before resume"
+      }
+     ],
+     "recheck": "维持",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "cmd/opencodereview/root.go:56-66",
+     "new_evidence": "cmd/opencodereview/main.go:16",
+     "sources": [
+      {
+       "path": "cmd/opencodereview/main.go",
+       "lines": "16",
+       "supports": "CLI main entry"
+      },
+      {
+       "path": "cmd/opencodereview/root.go",
+       "lines": "16",
+       "supports": "Cobra command name ocr"
+      },
+      {
+       "path": "install.ps1",
+       "lines": "1",
+       "supports": "Windows install script"
+      },
+      {
+       "path": "LICENSE",
+       "lines": "1",
+       "supports": "Apache-2.0"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "单 CLI，多命令但无 Skill 编排",
+     "new_evidence": "单 CLI，多命令但无 Skill 编排",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "facts.tests.present=true",
+     "new_evidence": "cmd/opencodereview/main_test.go:1",
+     "sources": [
+      {
+       "path": "cmd/opencodereview/main_test.go",
+       "lines": "1",
+       "supports": "Go test exists"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "facts.license.spdx_guess=Apache-2.0; facts.commit_date=2026-12-04",
+     "new_evidence": "LICENSE:1; facts.commit_date=2026-12-04T23:08:47+08:00",
+     "sources": [
+      {
+       "path": "LICENSE",
+       "lines": "1",
+       "supports": "Apache-2.0"
+      },
+      {
+       "path": "facts.commit_date",
+       "lines": "2026-12-04T23:08:47+08:00",
+       "supports": "commit within 6 months"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "internal/agent/estimate.go:41-93",
+     "new_evidence": "acp/internal/adapter/workspace/files.go:24-71",
+     "sources": [
+      {
+       "path": "acp/internal/adapter/workspace/files.go",
+       "lines": "24-71",
+       "supports": "read-only open + root containment"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    }
+   ]
+  },
+  {
+   "slug": "yusufkaraaslan__Skill_Seekers",
+   "repo": "yusufkaraaslan/Skill_Seekers",
+   "commit": "4aed91194d309e0323d5a5904f09a3ef0a3bf07e",
+   "old_d1": 3.09,
+   "new_d1": 3.53,
+   "old_total": 52.09,
+   "new_total": 52.53,
+   "old_normalized": 52.1,
+   "new_normalized": 52.5,
+   "old_rank": 7,
+   "new_rank": 6,
+   "old_verdict": "D",
+   "new_verdict": "D",
+   "changed_criteria": [
+    "M4",
+    "M5",
+    "S2"
+   ],
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无 GitHub 候选发现",
+     "new_evidence": "无 GitHub 候选发现",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无查询规划",
+     "new_evidence": "无查询规划",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无候选分层",
+     "new_evidence": "无候选分层",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "old_met": true,
+     "new_met": false,
+     "old_evidence": "src/skill_seekers/cli/unified_codebase_analyzer.py:1-45",
+     "new_evidence": "src/skill_seekers/cli/github_fetcher.py:203-223",
+     "sources": [
+      {
+       "path": "src/skill_seekers/cli/github_fetcher.py",
+       "lines": "203-223",
+       "supports": "git clone --depth 1 default branch; no SHA checkout"
+      }
+     ],
+     "recheck": "改判",
+     "why": "原证据 unified_codebase_analyzer.py:1-45 只是模块 docstring；实际 clone 在 github_fetcher.py:203-223，使用 git clone --depth 1 默认分支，没有 checkout 固定 SHA，也没有 commit 参数。固定 commit 条件不成立，改判 false。"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "old_met": false,
+     "new_met": true,
+     "old_evidence": "未综合提交历史/Issue/PR",
+     "new_evidence": "src/skill_seekers/cli/github_fetcher.py:166-200",
+     "sources": [
+      {
+       "path": "src/skill_seekers/cli/github_fetcher.py",
+       "lines": "166-200",
+       "supports": "README + issues + metadata three-stream extraction"
+      },
+      {
+       "path": "src/skill_seekers/cli/unified_codebase_analyzer.py",
+       "lines": "245-266",
+       "supports": "dependency graph build"
+      }
+     ],
+     "recheck": "改判",
+     "why": "原判定 false 说“未综合 Issue”；实际 github_fetcher.py:166-200 结构化读取 README、issues、metadata，unified_codebase_analyzer.py:245-266 构建 dependency graph。README/依赖/Issue 已达三类，改判 true。注意仍缺 commit history/PR 两类。"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "能生成 skill 文档，但不是机制卡提取",
+     "new_evidence": "能生成 skill 文档，但不是机制卡提取",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无统一量表评分",
+     "new_evidence": "无统一量表评分",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无证据台账",
+     "new_evidence": "无证据台账",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "resume 分支未实现",
+     "new_evidence": "resume 分支未实现",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "src/skill_seekers/cli/main.py:90-136",
+     "new_evidence": "pyproject.toml:313-315",
+     "sources": [
+      {
+       "path": "pyproject.toml",
+       "lines": "313-315",
+       "supports": "console script skill-seekers = skill_seekers.cli.main:main"
+      },
+      {
+       "path": "LICENSE",
+       "lines": "1",
+       "supports": "MIT License"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "无多 Skill 编排",
+     "new_evidence": "无多 Skill 编排",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "old_met": false,
+     "new_met": true,
+     "old_evidence": "测试未执行",
+     "new_evidence": "tests/test_adaptors/test_base.py:1",
+     "sources": [
+      {
+       "path": "tests/test_adaptors/test_base.py",
+       "lines": "1",
+       "supports": "pytest test exists"
+      }
+     ],
+     "recheck": "改判",
+     "why": "原判定 false 的理由是“测试未执行”，但 S2 只要求测试机制存在；tests/ 目录和 pytest 文件存在，改判 true。"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "old_met": true,
+     "new_met": true,
+     "old_evidence": "facts.license.spdx_guess=MIT; facts.commit_date=2026-11-27",
+     "new_evidence": "LICENSE:1; facts.commit_date=2026-11-27T13:26:59+03:00",
+     "sources": [
+      {
+       "path": "LICENSE",
+       "lines": "1",
+       "supports": "MIT License"
+      },
+      {
+       "path": "facts.commit_date",
+       "lines": "2026-11-27T13:26:59+03:00",
+       "supports": "commit within 6 months"
+      }
+     ],
+     "recheck": "证据替换",
+     "why": "原判定 true；复核确认路径存在，证据替换为更直接的入口/测试/许可引用，判定与分数不变。"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "old_met": false,
+     "new_met": false,
+     "old_evidence": "抓取任意站点、写文件面大",
+     "new_evidence": "抓取任意站点、写文件面大",
+     "sources": [],
+     "recheck": "维持",
+     "why": "原判定 false，复核维持：全仓搜索未发现对应实现；原 evidence 是缺失说明，不是源码证据。"
+    }
+   ]
+  }
+ ],
+ "score_changes": [
+  {
+   "repo": "github/github-mcp-server",
+   "old_d1": 3.53,
+   "new_d1": 3.97,
+   "old_total": 60.03,
+   "new_total": 60.47,
+   "old_normalized": 60.0,
+   "new_normalized": 60.5,
+   "old_rank": 5,
+   "new_rank": 5,
+   "old_verdict": "D",
+   "new_verdict": "D"
+  },
+  {
+   "repo": "assafelovic/gpt-researcher",
+   "old_d1": 3.09,
+   "new_d1": 3.53,
+   "old_total": 62.59,
+   "new_total": 63.03,
+   "old_normalized": 62.6,
+   "new_normalized": 63.0,
+   "old_rank": 4,
+   "new_rank": 4,
+   "old_verdict": "D",
+   "new_verdict": "D"
+  },
+  {
+   "repo": "stanford-oval/storm",
+   "old_d1": 4.41,
+   "new_d1": 2.65,
+   "old_total": 52.91,
+   "new_total": 51.15,
+   "old_normalized": 52.9,
+   "new_normalized": 51.1,
+   "old_rank": 6,
+   "new_rank": 7,
+   "old_verdict": "D",
+   "new_verdict": "D"
+  },
+  {
+   "repo": "The-PR-Agent/pr-agent",
+   "old_d1": 3.53,
+   "new_d1": 2.21,
+   "old_total": 66.53,
+   "new_total": 65.21,
+   "old_normalized": 66.5,
+   "new_normalized": 65.2,
+   "old_rank": 2,
+   "new_rank": 3,
+   "old_verdict": "D",
+   "new_verdict": "D"
+  },
+  {
+   "repo": "langchain-ai/langgraph",
+   "old_d1": 3.53,
+   "new_d1": 3.97,
+   "old_total": 65.53,
+   "new_total": 65.97,
+   "old_normalized": 65.5,
+   "new_normalized": 66.0,
+   "old_rank": 3,
+   "new_rank": 2,
+   "old_verdict": "D",
+   "new_verdict": "D"
+  },
+  {
+   "repo": "alibaba/open-code-review",
+   "old_d1": 6.62,
+   "new_d1": 3.97,
+   "old_total": 74.62,
+   "new_total": 71.97,
+   "old_normalized": 74.6,
+   "new_normalized": 72.0,
+   "old_rank": 1,
+   "new_rank": 1,
+   "old_verdict": "D",
+   "new_verdict": "D"
+  },
+  {
+   "repo": "yusufkaraaslan/Skill_Seekers",
+   "old_d1": 3.09,
+   "new_d1": 3.53,
+   "old_total": 52.09,
+   "new_total": 52.53,
+   "old_normalized": 52.1,
+   "new_normalized": 52.5,
+   "old_rank": 7,
+   "new_rank": 6,
+   "old_verdict": "D",
+   "new_verdict": "D"
+  }
+ ],
+ "ranking_change": {
+  "new_order": [
+   "alibaba/open-code-review",
+   "langchain-ai/langgraph",
+   "The-PR-Agent/pr-agent",
+   "assafelovic/gpt-researcher",
+   "github/github-mcp-server",
+   "yusufkaraaslan/Skill_Seekers",
+   "stanford-oval/storm"
+  ],
+  "old_order": [
+   "alibaba/open-code-review",
+   "The-PR-Agent/pr-agent",
+   "langchain-ai/langgraph",
+   "assafelovic/gpt-researcher",
+   "github/github-mcp-server",
+   "stanford-oval/storm",
+   "yusufkaraaslan/Skill_Seekers"
+  ],
+  "swaps": [
+   {
+    "old": "The-PR-Agent/pr-agent → langchain-ai/langgraph",
+    "new": "langchain-ai/langgraph → The-PR-Agent/pr-agent"
+   },
+   {
+    "old": "stanford-oval/storm → yusufkaraaslan/Skill_Seekers",
+    "new": "yusufkaraaslan/Skill_Seekers → stanford-oval/storm"
+   }
+  ]
+ },
+ "adoption_impact": {
+  "project_level": "7/7 remain D because D1 < 8 in all cases; no A/B/C project-level change.",
+  "mechanism_level": "open-code-review no longer supports M4/M8 claims; only M9/M10/S2/S3/S4 remain. Skill_Seekers gains M5 but loses M4; pr-agent loses M9. Mechanism borrowing text must be updated accordingly.",
+  "combination_claim": "The old 'M1/M2/M4/M8/M9/M10' combination is no longer valid. The corrected union of MUST hits is M1/M2/M5/M9/M10; M3/M4/M6/M7/M8 remain uncovered."
+ }
+}

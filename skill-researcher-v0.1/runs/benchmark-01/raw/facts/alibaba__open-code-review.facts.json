@@ -1,0 +1,570 @@
+{
+  "repo": "alibaba/open-code-review",
+  "url": "https://github.com/alibaba/open-code-review",
+  "slug": "alibaba__open-code-review",
+  "acquired_at": "2026-12-06T12:46:39+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\bench01\\clones\\alibaba__open-code-review",
+  "commit": "22cfc246eec3436e19716c3f2af8a3d7a4bbbf38",
+  "commit_date": "2026-12-04T23:08:47+08:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 1351,
+    "dir_count": 197,
+    "total_kb": 18041.1,
+    "top_level": [
+      ".agents",
+      ".antigravity-plugin",
+      ".claude",
+      ".claude-plugin",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".kimi-plugin",
+      ".npmignore",
+      ".opencodereview",
+      "AGENTS.md",
+      "ASSURANCE_CASE.md",
+      "CLAUDE.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "GOVERNANCE.md",
+      "LICENSE",
+      "Makefile",
+      "README.md",
+      "ROADMAP.md",
+      "acp",
+      "action.yml",
+      "bin",
+      "cmd",
+      "docs",
+      "examples",
+      "extensions",
+      "go.mod",
+      "go.sum",
+      "imgs",
+      "install.ps1",
+      "install.sh",
+      "internal",
+      "npm",
+      "package.json",
+      "pages",
+      "plugins",
+      "scripts",
+      "skills"
+    ],
+    "loc_total": 300158,
+    "loc_by_ext": {
+      ".go": 158088,
+      ".md": 48943,
+      ".json": 26568,
+      ".js": 18835,
+      ".ts": 11265,
+      ".kt": 8502,
+      ".tsx": 7838,
+      ".py": 7503,
+      ".css": 5416,
+      ".yml": 3546
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "package.json",
+      "kind": "manifest"
+    },
+    {
+      "path": "Makefile",
+      "kind": "manifest"
+    },
+    {
+      "path": "go.mod",
+      "kind": "manifest"
+    },
+    {
+      "path": ".antigravity-plugin/install-local.sh",
+      "kind": "script"
+    },
+    {
+      "path": "install.ps1",
+      "kind": "script"
+    },
+    {
+      "path": "install.sh",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/add-license.sh",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/verify-action-pins.sh",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/verify-license.sh",
+      "kind": "script"
+    },
+    {
+      "path": "package.json",
+      "kind": "package_bin",
+      "detail": [
+        "ocr"
+      ]
+    },
+    {
+      "path": "package.json",
+      "kind": "npm_scripts",
+      "detail": [
+        "postinstall",
+        "test:github-actions",
+        "test:update",
+        "test:launcher"
+      ]
+    }
+  ],
+  "deps": {
+    "files": [
+      "go.mod",
+      "package.json",
+      "acp/go.mod",
+      "pages/go.mod",
+      "pages/package.json"
+    ],
+    "python": [],
+    "node": [],
+    "other": [
+      "charm.land/bubbles/v2",
+      "charm.land/bubbletea/v2",
+      "charm.land/glamour/v2",
+      "charm.land/lipgloss/v2",
+      "github.com/anthropics/anthropic-sdk-go",
+      "github.com/aws/aws-sdk-go-v2/config",
+      "github.com/bmatcuk/doublestar/v4",
+      "github.com/charmbracelet/x/ansi",
+      "github.com/charmbracelet/x/term",
+      "github.com/google/jsonschema-go",
+      "github.com/google/uuid",
+      "github.com/microcosm-cc/bluemonday",
+      "github.com/modelcontextprotocol/go-sdk",
+      "github.com/openai/openai-go/v3",
+      "github.com/pkoukk/tiktoken-go",
+      "github.com/spf13/cobra",
+      "github.com/spf13/pflag",
+      "github.com/tidwall/sjson",
+      "github.com/yuin/goldmark",
+      "go.opentelemetry.io/otel",
+      "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+      "go.opentelemetry.io/otel/exporters/stdout/stdoutmetric",
+      "go.opentelemetry.io/otel/exporters/stdout/stdouttrace",
+      "go.opentelemetry.io/otel/metric",
+      "go.opentelemetry.io/otel/sdk",
+      "go.opentelemetry.io/otel/sdk/metric",
+      "go.opentelemetry.io/otel/trace",
+      "golang.org/x/sys",
+      "github.com/alecthomas/chroma/v2",
+      "github.com/atotto/clipboard",
+      "github.com/aws/aws-sdk-go-v2",
+      "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
+      "github.com/aws/aws-sdk-go-v2/credentials",
+      "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
+      "github.com/aws/aws-sdk-go-v2/internal/configsources",
+      "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
+      "github.com/aws/aws-sdk-go-v2/internal/v4a",
+      "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
+      "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
+      "github.com/aws/aws-sdk-go-v2/service/signin",
+      "github.com/aws/aws-sdk-go-v2/service/sso",
+      "github.com/aws/aws-sdk-go-v2/service/ssooidc",
+      "github.com/aws/aws-sdk-go-v2/service/sts",
+      "github.com/aws/smithy-go",
+      "github.com/aymerick/douceur",
+      "github.com/bahlo/generic-list-go",
+      "github.com/buger/jsonparser",
+      "github.com/cenkalti/backoff/v5",
+      "github.com/cespare/xxhash/v2",
+      "github.com/charmbracelet/colorprofile",
+      "github.com/charmbracelet/ultraviolet",
+      "github.com/charmbracelet/x/exp/slice",
+      "github.com/charmbracelet/x/termios",
+      "github.com/charmbracelet/x/windows",
+      "github.com/clipperhouse/displaywidth",
+      "github.com/clipperhouse/uax29/v2",
+      "github.com/dlclark/regexp2",
+      "github.com/go-logr/logr",
+      "github.com/go-logr/stdr",
+      "github.com/gorilla/css",
+      "github.com/grpc-ecosystem/grpc-gateway/v2",
+      "github.com/inconshreveable/mousetrap",
+      "github.com/invopop/jsonschema",
+      "github.com/lucasb-eyer/go-colorful",
+      "github.com/mattn/go-runewidth",
+      "github.com/muesli/cancelreader",
+      "github.com/pb33f/ordered-map/v2",
+      "github.com/rivo/uniseg",
+      "github.com/segmentio/asm",
+      "github.com/segmentio/encoding",
+      "github.com/standard-webhooks/standard-webhooks/libraries",
+      "github.com/tidwall/gjson",
+      "github.com/tidwall/match",
+      "github.com/tidwall/pretty",
+      "github.com/xo/terminfo",
+      "github.com/yosida95/uritemplate/v3",
+      "github.com/yuin/goldmark-emoji",
+      "go.opentelemetry.io/auto/sdk",
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "go.opentelemetry.io/otel/log",
+      "go.opentelemetry.io/proto/otlp",
+      "go.yaml.in/yaml/v4",
+      "golang.org/x/net",
+      "golang.org/x/oauth2",
+      "golang.org/x/sync",
+      "golang.org/x/text",
+      "golang.org/x/time",
+      "google.golang.org/genproto/googleapis/api",
+      "google.golang.org/genproto/googleapis/rpc",
+      "google.golang.org/grpc",
+      "google.golang.org/protobuf"
+    ]
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "bin/ocr.test.js",
+      "examples/codeup_ci/post_review_test.py",
+      "examples/gerrit_ci/post_review_test.py",
+      "examples/gitflic_ci/post_review_test.py",
+      "examples/gitlab_ci/post_review_test.py",
+      "extensions/frontend/src/shared/__tests__/i18n.test.ts",
+      "extensions/frontend/src/shared/__tests__/providers.test.ts",
+      "extensions/frontend/src/webview/__tests__/FailedView.test.ts",
+      "extensions/frontend/src/webview/__tests__/store.test.ts",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/FrontendSources.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/OcrBundleTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/jcef/IdeaThemeTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/jcef/WebviewHtmlTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/messages/HostMessagesTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/messages/MessageContractTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/messages/WebviewMessagesTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/model/HostStringsTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/providers/CommentAnchorTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/services/CliCancellationTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/services/CliParseTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/services/CliServiceConcurrencyTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/services/CliServiceTreeKillTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/services/ConfigDraftTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/services/ConfigParseTest.kt",
+      "extensions/idea/src/test/kotlin/com/alibaba/opencodereview/idea/services/ConfigUtilsTest.kt"
+    ],
+    "count": 65,
+    "ci": [
+      ".github/workflows/acp-ci.yml",
+      ".github/workflows/action-contract.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/deploy-pages.yml",
+      ".github/workflows/frontend-ext.yml",
+      ".github/workflows/idea-ext.yml",
+      ".github/workflows/ocr-review.yml",
+      ".github/workflows/pages-ci.yml",
+      ".github/workflows/plugin-contract.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": "                                 Apache License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "acp/internal/intent/llm/diagnostics_test.go",
+        "line": 99,
+        "snippet": "client, _ := NewClient(Endpoint{URL: \"http://example.invalid\", Token: \"fake-token-secret\", Model: \"test-model\", Protocol: ProtocolOpenAI})"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "acp/internal/intent/llm/diagnostics_test.go",
+        "line": 231,
+        "snippet": "client := &Client{ep: Endpoint{URL: endpoint, Token: \"different-secret\"}}"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "acp/internal/intent/llm/diagnostics_test.go",
+        "line": 246,
+        "snippet": "client, _ := NewClient(Endpoint{URL: srv.URL, Token: \"fake-token-secret\", Model: \"test-model\", Protocol: ProtocolAnthropic,"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "acp/internal/intent/llm/resolve.go",
+        "line": 36,
+        "snippet": "EnvAPIKey   = \"OCR_ACP_PARSER_API_KEY\""
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "examples/gitlab_ci/post_review_test.py",
+        "line": 1981,
+        "snippet": "exec(compile(source, readme, \"exec\"), {\"__name__\": \"__main__\"})"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "install.sh",
+        "line": 7,
+        "snippet": "#   curl -fsSL https://open-codereview.ai/install.sh | sh"
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "internal/config/rules/rule_docs/python.md",
+        "line": 72,
+        "snippet": "- `subprocess` with `shell=True` built from unsanitized input; pass an argument list and avoid the shell"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "internal/config/rules/rule_docs/ts_js_tsx_jsx.md",
+        "line": 37,
+        "snippet": "- **Code Injection Protection**: Using eval(), Function() constructor, and string argument forms of setTimeout/setInterval is strictly prohibited"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "internal/diff/git_test.go",
+        "line": 278,
+        "snippet": "if err := os.WriteFile(release, []byte(\"import os\\nos.system('echo hi')\\n\"), 0o644); err != nil {"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "internal/diff/git_test.go",
+        "line": 307,
+        "snippet": "if !strings.Contains(releaseDiff, \"os.system(\") {"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "pages/src/components/HeroSection.tsx",
+        "line": 140,
+        "snippet": "{ key: 'macos', labelKey: 'hero.installMacOS', cmd: 'curl -fsSL https://open-codereview.ai/install.sh | sh', icons: [appleIcon], primary: false },"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "pages/src/components/HeroSection.tsx",
+        "line": 141,
+        "snippet": "{ key: 'linux', labelKey: 'hero.installLinux', cmd: 'curl -fsSL https://open-codereview.ai/install.sh | sh', icons: [linuxIcon], primary: false },"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "pages/src/content/docs/en/installation.md",
+        "line": 58,
+        "snippet": "## Install script (curl | sh)"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "scripts/github-actions/action-contract.test.js",
+        "line": 54,
+        "snippet": "const match = /^  ([A-Za-z0-9_]+):\\s*$/.exec(lines[index]);"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "scripts/github-actions/action-contract.test.js",
+        "line": 60,
+        "snippet": "const defaultMatch = /^    default:\\s*(.*)$/.exec(lines[cursor]);"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "examples/gerrit_ci/post_review_test.py",
+        "line": 551,
+        "snippet": "base64.b64decode(auth[len(\"Basic \"):]).decode(\"utf-8\"),"
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "internal/agent/preview_test.go",
+        "line": 484,
+        "snippet": "path:     \"id_rsa\","
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "internal/agent/preview_test.go",
+        "line": 489,
+        "snippet": "path:     \"foo/.ssh/id_ed25519\","
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "internal/agent/preview_test.go",
+        "line": 518,
+        "snippet": "path:     \"id_rsa.pub\","
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "internal/behaviortask/code.go",
+        "line": 141,
+        "snippet": "if component == \"..\" || component == \".git\" || component == \".ssh\" || component == \".aws\" || component == \".gnupg\" {"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "action.yml",
+        "line": 356,
+        "snippet": "sudo apt-get update"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "action.yml",
+        "line": 357,
+        "snippet": "sudo apt-get install -y git"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "action.yml",
+        "line": 361,
+        "snippet": "sudo yum install -y git"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "action.yml",
+        "line": 363,
+        "snippet": "sudo apk add --no-cache git"
+      }
+    ],
+    "scanned_files": 1236,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-12-04|llmloop: feed zero-tool-call rounds to the empty-round guard (#2011)"
+  ],
+  "key_files": [
+    "README.md",
+    ".antigravity-plugin/install-local.sh",
+    "install.ps1",
+    "install.sh",
+    "scripts/add-license.sh",
+    "scripts/verify-action-pins.sh",
+    "scripts/verify-license.sh",
+    "package.json",
+    "go.mod",
+    "acp/go.mod",
+    "LICENSE",
+    "scripts/github-actions/post-review-comments.test.js"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": ".antigravity-plugin/install-local.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "install.ps1",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "install.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/add-license.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/verify-action-pins.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/verify-license.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "package.json",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/github-actions/post-review-comments.test.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "scripts/github-actions/post-review-comments.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "examples/gitlab_ci/post_review_test.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "go.mod",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "package.json",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "bin/ocr.test.js",
+      "why": "测试样例"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "repo": "stanford-oval/storm",
+  "commit": "fb951af7744dab086e34962e9bc6fe878e145f83",
+  "slug": "stanford-oval__storm",
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "四阶段流水线：知识策展→大纲→正文→润色，可用 do_* 开关分段执行",
+      "verdict": "Confirmed",
+      "evidence": [
+        "knowledge_storm/storm_wiki/engine.py:341-430"
+      ]
+    },
+    {
+      "id": "C2",
+      "statement": "关闭某阶段时从输出目录加载 conversation_log.json / storm_gen_outline.txt，具备阶段级续跑",
+      "verdict": "Confirmed",
+      "evidence": [
+        "knowledge_storm/storm_wiki/engine.py:396-418"
+      ]
+    },
+    {
+      "id": "C3",
+      "statement": "按 persona 并发生成多场作者-专家对话",
+      "verdict": "Confirmed",
+      "evidence": [
+        "knowledge_storm/storm_wiki/modules/knowledge_curation.py:286-345"
+      ]
+    },
+    {
+      "id": "C4",
+      "statement": "每轮对话内由问题生成多个查询，去重后检索，top-k 片段喂给回答",
+      "verdict": "Confirmed",
+      "evidence": [
+        "knowledge_storm/storm_wiki/modules/knowledge_curation.py:204-222"
+      ]
+    },
+    {
+      "id": "C5",
+      "statement": "无检索结果时明确拒答，降低幻觉",
+      "verdict": "Confirmed",
+      "evidence": [
+        "knowledge_storm/storm_wiki/modules/knowledge_curation.py:238-240"
+      ]
+    },
+    {
+      "id": "C6",
+      "statement": "以 URL 为键合并信息，snippet 用 set 去重",
+      "verdict": "Confirmed",
+      "evidence": [
+        "knowledge_storm/storm_wiki/modules/storm_dataclass.py:65-80"
+      ]
+    },
+    {
+      "id": "C7",
+      "statement": "信息表可 dump/load JSON，包含对话日志与 URL→snippet 映射",
+      "verdict": "Confirmed",
+      "evidence": [
+        "knowledge_storm/storm_wiki/modules/storm_dataclass.py:93-107"
+      ]
+    },
+    {
+      "id": "C8",
+      "statement": "项目自带自动化测试",
+      "verdict": "Contradicted",
+      "evidence": [
+        "facts.tests.present=false"
+      ]
+    }
+  ],
+  "files_read": [
+    {
+      "path": "knowledge_storm/storm_wiki/engine.py",
+      "what": "四阶段编排与阶段级加载"
+    },
+    {
+      "path": "knowledge_storm/storm_wiki/modules/knowledge_curation.py",
+      "what": "对话循环、查询生成、检索、拒答"
+    },
+    {
+      "path": "knowledge_storm/storm_wiki/modules/storm_dataclass.py",
+      "what": "URL 去重、snippet 去重、持久化"
+    }
+  ],
+  "unverified": [
+    "未运行 STORM 主流程（需 LLM + 检索服务）",
+    "14.2 个月无提交，依赖版本兼容性未验证"
+  ],
+  "verification": [
+    {
+      "what": "静态审查：git rev-parse HEAD 核对固定 commit",
+      "command": "git -C clones/stanford-oval__storm rev-parse HEAD",
+      "exit": 0,
+      "output": "fb951af7744dab086e34962e9bc6fe878e145f83"
+    },
+    {
+      "what": "静态审查：audit_repo.py --local 生成 facts（不含目标项目执行）",
+      "command": "python skill-researcher/scripts/audit_repo.py --local ...",
+      "exit": 0,
+      "output": "facts.json generated"
+    }
+  ],
+  "review_mode": "A 静态审查（未执行目标项目；B/C 均未做）"
+}

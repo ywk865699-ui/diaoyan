@@ -1,0 +1,106 @@
+{
+ "score_py": "D:\\Temp\\sr_publish\\diaoyan\\skill-researcher-v0.1\\skill-researcher\\scripts\\score.py",
+ "score_py_sha256": "84151c92190b0c5827bcf72c4d636762c576e2304e8629eb2c595dc7ec3d7a25",
+ "cases": [
+  {
+   "id": "T1",
+   "question": "是否验证 path:line 的行号有效",
+   "expected": "应拒绝 9999 行（文件只有 3 行）",
+   "actual": "check_ref 返回 True，errors=[]",
+   "defect_reproduced": true,
+   "detail": "strip_ref 解析了行号，但 check_ref 丢弃 _lines，只查文件存在。"
+  },
+  {
+   "id": "T2",
+   "question": "是否验证 path:line-line 的完整范围",
+   "expected": "应拒绝越界范围",
+   "actual": "check_ref 返回 True，errors=[]",
+   "defect_reproduced": true,
+   "detail": "check_ref 只接收 path，不接收 line range。"
+  },
+  {
+   "id": "T3",
+   "question": "是否拒绝 0 行",
+   "expected": "应拒绝 line=0",
+   "actual": "check_ref 返回 True",
+   "defect_reproduced": true,
+   "detail": "行号从未被解析成整数或校验范围。"
+  },
+  {
+   "id": "T4",
+   "question": "路径写错但 basename 存在时是否放行",
+   "expected": "应拒绝不存在的 docs/README.md",
+   "actual": "check_ref 返回 True",
+   "defect_reproduced": true,
+   "detail": "file_ok 在精确路径失败后遍历 root，按 basename 命中 README.md。"
+  },
+  {
+   "id": "T5",
+   "question": "是否强制 path:line",
+   "expected": "应拒绝没有行号的 README.md",
+   "actual": "check_ref 返回 True",
+   "defect_reproduced": true,
+   "detail": "strip_ref 的 m2 分支接受裸文件名，返回 lines=''。"
+  },
+  {
+   "id": "T6",
+   "question": "是否接受 facts.* / verification / URL 等非文件引用",
+   "expected": "应拒绝或单独标注为非源码证据",
+   "actual": "check_ref 返回 True",
+   "defect_reproduced": true,
+   "detail": "strip_ref 对 facts./verification/null/n/a/-/URL 返回 None，check_ref 直接放行。"
+  },
+  {
+   "id": "T7",
+   "question": "local_path 不存在时是否错误放行",
+   "expected": "应报错或拒绝所有路径",
+   "actual": "Checker(None).check_ref 返回 True",
+   "defect_reproduced": true,
+   "detail": "main() 在 local_path 不是目录时把 root 设为 None；file_ok(None) 对任意路径返回 True。"
+  },
+  {
+   "id": "T8",
+   "question": "License 门槛是否只排除 none/unknown",
+   "expected": "AGPL-3.0 不应被判 A",
+   "actual": "suggest_verdict 返回 A / 总分 80.0、D1 12.0、D7 8、License agpl-3.0",
+   "defect_reproduced": true,
+   "detail": "A 门槛只检查 license 非空，不检查 AGPL/GPL 等 copyleft 限制。"
+  },
+  {
+   "id": "T9",
+   "question": "脚本是否实现 B 档",
+   "expected": "应能返回 B（组合使用）",
+   "actual": "suggest_verdict 返回 C / 总分 60.0（50–75），需改造",
+   "defect_reproduced": true,
+   "detail": "脚本只有 A/C/D 分支；B 只在报告层人工判定。这是设计限制，不是本次改判依据。"
+  },
+  {
+   "id": "T10",
+   "question": "README 自述能否单独支撑源码机制 claim；claim 是否强制证据等级；commit 是否必须一致",
+   "expected": "应拒绝 README-only 机制 claim、拒绝无 evidence_level 的 claim、拒绝三方 commit 不一致",
+   "actual": "score.py exit=0; stdout=[ok] test/repo: raw=90.0 norm=90.0 verdict=A evidence_cov=100%\n\n[done] D:\\Temp\\bench01_run_mmrnp9_x\\readme_run\\03_evaluation.md\n[done] D:\\Temp\\bench01_run_mmrnp9_x\\readme_run\\03_ranking.md",
+   "defect_reproduced": true,
+   "detail": "README 第 1 行是 '# Test'，明确不实现 fixed-commit clone；score.py 仍通过。claim 没有 evidence_level；facts/review/score 的 commit 分别是 a/b/c。"
+  },
+  {
+   "id": "T11",
+   "question": "local_path 缺失 + ghost 文件 + 只给 1 条 criteria + deduction 证据不存在",
+   "expected": "应报错：路径不存在、criteria 不完整、扣分证据不存在",
+   "actual": "score.py exit=0; stdout=[ok] test/repo: raw=90.0 norm=90.0 verdict=A evidence_cov=100%\n\n[done] D:\\Temp\\bench01_run_ges6oybf\\missing_run\\03_evaluation.md\n[done] D:\\Temp\\bench01_run_ges6oybf\\missing_run\\03_ranking.md",
+   "defect_reproduced": true,
+   "detail": "root=None 放行 ghost.py；criteria_hits 只有 M1，den=3，D1=15；deductions[].evidence 从未被 check_ref。"
+  },
+  {
+   "id": "T12",
+   "question": "是否校验 claim verdict 枚举与 evidence_level 取值",
+   "expected": "应拒绝 MadeUpVerdict / E9",
+   "actual": "score.py exit=0; stdout=[ok] test/repo: raw=90.0 norm=90.0 verdict=A evidence_cov=0%\n\n[done] D:\\Temp\\bench01_run_6any_hk5\\verdict_run\\03_evaluation.md\n[done] D:\\Temp\\bench01_run_6any_hk5\\verdict_run\\03_ranking.md",
+   "defect_reproduced": true,
+   "detail": "verdict 只用于字符串比较；evidence_level 在 claim 上完全没有读取。"
+  }
+ ],
+ "summary": {
+  "total": 12,
+  "defects_reproduced": 12
+ }
+}

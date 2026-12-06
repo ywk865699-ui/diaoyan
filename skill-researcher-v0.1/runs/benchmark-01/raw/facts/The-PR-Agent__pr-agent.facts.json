@@ -1,0 +1,409 @@
+{
+  "repo": "The-PR-Agent/pr-agent",
+  "url": "https://github.com/The-PR-Agent/pr-agent",
+  "slug": "The-PR-Agent__pr-agent",
+  "acquired_at": "2026-12-06T12:46:20+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\bench01\\clones\\The-PR-Agent__pr-agent",
+  "commit": "c5af43a14fc9830574e37edce3b7a85a31d68555",
+  "commit_date": "2026-12-05T16:22:56Z",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 831,
+    "dir_count": 50,
+    "total_kb": 16047.6,
+    "top_level": [
+      ".dockerignore",
+      ".github",
+      ".gitignore",
+      ".pr_agent.toml",
+      ".pre-commit-config.yaml",
+      ".python-version",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "Dockerfile.github_action_dockerhub",
+      "LICENSE",
+      "MANIFEST.in",
+      "README.md",
+      "RELEASE_NOTES.md",
+      "SECURITY.md",
+      "action.yaml",
+      "codecov.yml",
+      "docker",
+      "docs",
+      "github_action",
+      "pr_agent",
+      "pr_compliance_checklist.yaml",
+      "pyproject.toml",
+      "scripts",
+      "setup.py",
+      "tests",
+      "uv.lock"
+    ],
+    "loc_total": 285822,
+    "loc_by_ext": {
+      ".py": 247111,
+      ".json": 19227,
+      ".md": 10153,
+      ".toml": 5313,
+      ".css": 1428,
+      ".yaml": 914,
+      ".yml": 865,
+      ".js": 339,
+      ".jsx": 306,
+      ".sh": 153
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "setup.py",
+      "kind": "manifest"
+    },
+    {
+      "path": "github_action/entrypoint.sh",
+      "kind": "script"
+    },
+    {
+      "path": "pr_agent/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "pr_agent/cli.py",
+      "kind": "script"
+    },
+    {
+      "path": "pr_agent/cli_pip.py",
+      "kind": "script"
+    },
+    {
+      "path": "pr_agent/command_descriptions.py",
+      "kind": "script"
+    },
+    {
+      "path": "pr_agent/config_loader.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml",
+      "setup.py",
+      "docs/package.json"
+    ],
+    "python": [
+      ",",
+      ",\n  # pr_agent/telemetry imports these directly; already resolved transitively via\n  # langfuse and litellm, pinned here to lock the version the code is tested against.",
+      "GitPython",
+      "Jinja2",
+      "PyJWT",
+      "PyYAML",
+      "aiohttp",
+      "anthropic",
+      "certifi",
+      "dynaconf",
+      "fastapi",
+      "filelock",
+      "gunicorn",
+      "langfuse",
+      "litellm",
+      "loguru",
+      "openai",
+      "pydantic",
+      "s declared constraint on upgrade; the observability guard covers callback imports.",
+      "starlette",
+      "starlette-context",
+      "tenacity",
+      "tiktoken",
+      "ujson",
+      "unidiff",
+      "urllib3",
+      "uvicorn",
+      "uvicorn-worker"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "scripts/review_context/test_hardening.py",
+      "tests/e2e_tests/e2e_utils.py",
+      "tests/e2e_tests/langchain_ai_handler.py",
+      "tests/e2e_tests/test_bitbucket_app.py",
+      "tests/e2e_tests/test_gitea_app.py",
+      "tests/e2e_tests/test_github_app.py",
+      "tests/e2e_tests/test_gitlab_webhook.py",
+      "tests/health_test/main.py",
+      "tests/health_test/test_github_smoke.py",
+      "tests/packaging/test_help_docs_package.py",
+      "tests/unittest/conftest.py",
+      "tests/unittest/test_add_docs_indent_anchor.py",
+      "tests/unittest/test_add_docs_line_range_guard.py",
+      "tests/unittest/test_add_docs_missing_key.py",
+      "tests/unittest/test_add_docs_output_anchor_shape.py",
+      "tests/unittest/test_add_docs_trigger.py",
+      "tests/unittest/test_apply_repo_settings.py",
+      "tests/unittest/test_apply_repo_settings_security.py",
+      "tests/unittest/test_artifacts.py",
+      "tests/unittest/test_artifact_credential_redaction.py",
+      "tests/unittest/test_artifact_findings.py",
+      "tests/unittest/test_ask_image_url_safety.py",
+      "tests/unittest/test_attempt_token_budget.py",
+      "tests/unittest/test_auto_approval_gate.py",
+      "tests/unittest/test_auto_approval_push_revoke.py"
+    ],
+    "count": 467,
+    "ci": [
+      ".github/workflows/build-and-test.yaml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/docs-ci.yaml",
+      ".github/workflows/e2e_tests.yaml",
+      ".github/workflows/pr-agent-review.yaml",
+      ".github/workflows/pre-commit.yml",
+      ".github/workflows/provider-smoke.yaml",
+      ".github/workflows/publish.yml",
+      ".github/workflows/release-drafter.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "docs/docs/core-abilities/fetching_ticket_context.md",
+        "line": 165,
+        "snippet": "api_token = \"your-personal-api-key\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "docs/docs/core-abilities/fetching_ticket_context.md",
+        "line": 227,
+        "snippet": "api_token = \"YOUR_PERSONAL_ACCESS_TOKEN\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "docs/docs/core-abilities/fetching_ticket_context.md",
+        "line": 233,
+        "snippet": "ASANA__API_TOKEN=\"YOUR_PERSONAL_ACCESS_TOKEN\""
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "tests/unittest/test_add_docs_indent_anchor.py",
+        "line": 246,
+        "snippet": "exec(compile(\"def f():\\n\" + result + \"\\n\\treturn 1\", \"a.py\", \"exec\"), namespace)"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "tests/unittest/test_aws_secrets_manager_logging.py",
+        "line": 13,
+        "snippet": "ERROR_SECRET = \"aws-error-secret-sentinel\""
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "tests/unittest/test_code_replacement.py",
+        "line": 42,
+        "snippet": "exec(aligned, namespace)"
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "docs/docs/core-abilities/agent_skills.md",
+        "line": 45,
+        "snippet": "`skills.paths` **cannot be set from a repository's `.pr_agent.toml`** and is configurable only where the deployment is administered. Because it reads files from"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "pr_agent/algo/output_sinks.py",
+        "line": 57,
+        "snippet": "response = requests.post(url, json=body, timeout=5, allow_redirects=False)"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "pr_agent/algo/output_sinks.py",
+        "line": 183,
+        "snippet": "# Measure the default JSON encoding used by requests.post(json=card)."
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "pr_agent/config_security.py",
+        "line": 12,
+        "snippet": "# sensitive host files (e.g. ~/.ssh/*) into the LLM prompt. `paths` therefore stays host-only."
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "pr_agent/git_providers/gerrit_provider.py",
+        "line": 266,
+        "snippet": "response = requests.post("
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "pr_agent/git_providers/gitlab_provider.py",
+        "line": 450,
+        "snippet": "return base64.b64decode(c).decode(\"utf-8\", \"ignore\")"
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "scripts/review_context/graph_bundle_ts.py",
+        "line": 111,
+        "snippet": "\"secrets.toml\", \"*.pem\", \"*.key\", \"*.p12\", \"*.pfx\", \"*.jks\", \"*.keystore\", \"id_rsa*\", \"id_dsa*\","
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "tests/e2e_tests/test_gitea_app.py",
+        "line": 87,
+        "snippet": "response = requests.post("
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "tests/unittest/test_file_filter.py",
+        "line": 585,
+        "snippet": "renamed_in = _BitbucketDiffstat('id_rsa.pem', 'notes.txt')"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "tests/unittest/test_gitea_e2e_results.py",
+        "line": 86,
+        "snippet": "assert base64.b64decode(payload[\"content\"]).decode() == gitea_e2e.NEW_FILE_CONTENT"
+      }
+    ],
+    "scanned_files": 764,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-12-05|chore: up pyyaml to 6.0.4 (#5224)"
+  ],
+  "key_files": [
+    "README.md",
+    "github_action/entrypoint.sh",
+    "pr_agent/__init__.py",
+    "pr_agent/cli.py",
+    "pr_agent/cli_pip.py",
+    "pr_agent/command_descriptions.py",
+    "pr_agent/config_loader.py",
+    "pyproject.toml",
+    "setup.py",
+    "docs/package.json",
+    "LICENSE",
+    "tests/unittest/test_litellm_api_key_guard.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "github_action/entrypoint.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pr_agent/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pr_agent/cli.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pr_agent/cli_pip.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pr_agent/command_descriptions.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pr_agent/config_loader.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/unittest/test_litellm_api_key_guard.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pr_agent/algo/ai_handlers/litellm_ai_handler.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "tests/unittest/test_gitlab_provider.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "setup.py",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "scripts/review_context/test_hardening.py",
+      "why": "测试样例"
+    }
+  ]
+}

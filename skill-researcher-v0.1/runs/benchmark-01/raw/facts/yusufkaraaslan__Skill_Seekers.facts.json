@@ -1,0 +1,520 @@
+{
+  "repo": "yusufkaraaslan/Skill_Seekers",
+  "url": "https://github.com/yusufkaraaslan/Skill_Seekers",
+  "slug": "yusufkaraaslan__Skill_Seekers",
+  "acquired_at": "2026-12-06T12:46:57+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\bench01\\clones\\yusufkaraaslan__Skill_Seekers",
+  "commit": "4aed91194d309e0323d5a5904f09a3ef0a3bf07e",
+  "commit_date": "2026-11-27T13:26:59+03:00",
+  "branch": "development",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 3152,
+    "dir_count": 165,
+    "total_kb": 39913.7,
+    "top_level": [
+      ".claude",
+      ".codex-plugin",
+      ".dockerignore",
+      ".env.example",
+      ".github",
+      ".gitignore",
+      ".gitmodules",
+      ".mcp.json",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CLAUDE.md",
+      "CONTRIBUTING.md",
+      "Dockerfile",
+      "Dockerfile.mcp",
+      "LICENSE",
+      "QWEN.md",
+      "README.ar.md",
+      "README.de.md",
+      "README.es.md",
+      "README.fr.md",
+      "README.hi.md",
+      "README.ja.md",
+      "README.ko.md",
+      "README.md",
+      "README.pt-BR.md",
+      "README.ru.md",
+      "README.tr.md",
+      "README.zh-CN.md",
+      "ROADMAP.md",
+      "SPONSORS.md",
+      "SPONSORSHIP.md",
+      "api",
+      "codecov.yml",
+      "configs",
+      "distribution",
+      "docker-compose.yml",
+      "docs",
+      "example-mcp-config.json",
+      "examples",
+      "helm"
+    ],
+    "loc_total": 1181549,
+    "loc_by_ext": {
+      ".html": 810961,
+      ".py": 200284,
+      ".md": 121146,
+      ".tsx": 12514,
+      ".css": 10364,
+      ".yaml": 9215,
+      ".json": 8727,
+      ".js": 2666,
+      ".sh": 1945,
+      ".yml": 1599
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "Dockerfile",
+      "kind": "manifest"
+    },
+    {
+      "path": ".github/create_issues.sh",
+      "kind": "script"
+    },
+    {
+      "path": "api/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "api/config_analyzer.py",
+      "kind": "script"
+    },
+    {
+      "path": "api/main.py",
+      "kind": "script"
+    },
+    {
+      "path": "examples/http_transport_examples.sh",
+      "kind": "script"
+    },
+    {
+      "path": "examples/test_http_server.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml",
+      "requirements.txt",
+      "api/requirements.txt",
+      "ui/package.json"
+    ],
+    "python": [
+      ",",
+      ", # Required for sync monitoring",
+      ", # Required for workflow preset management",
+      ", # TOML parser for version reading",
+      "GitPython",
+      "Pillow",
+      "PyGithub",
+      "PyMuPDF",
+      "PyYAML",
+      "Pygments",
+      "annotated-types",
+      "anthropic",
+      "anyio",
+      "attrs",
+      "beautifulsoup4",
+      "certifi",
+      "charset-normalizer",
+      "click",
+      "coverage",
+      "fastapi",
+      "h11",
+      "html5lib",
+      "httpcore",
+      "httpx",
+      "httpx-sse",
+      "idna",
+      "iniconfig",
+      "jsonschema",
+      "jsonschema-specifications",
+      "mcp",
+      "networkx",
+      "packaging",
+      "pathspec",
+      "pluggy",
+      "pydantic",
+      "pydantic-settings",
+      "pydantic_core",
+      "pytesseract",
+      "pytest",
+      "pytest-asyncio"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "examples/test_http_server.py",
+      "src/skill_seekers/cli/test_example_extractor.py",
+      "src/skill_seekers/cli/test_unified_simple.py",
+      "src/skill_seekers/cli/parsers/test_examples_parser.py",
+      "tests/conftest.py",
+      "tests/docker-compose.test.yml",
+      "tests/mcp_integration_test.md",
+      "tests/phase2_golden_utils.py",
+      "tests/subprocess_helpers.py",
+      "tests/test_adaptor_benchmarks.py",
+      "tests/test_agent_client.py",
+      "tests/test_analysis_resource_limits.py",
+      "tests/test_api_reference_builder.py",
+      "tests/test_architectural_pattern_detector.py",
+      "tests/test_architecture_scenarios.py",
+      "tests/test_async_scraping.py",
+      "tests/test_benchmark.py",
+      "tests/test_bootstrap_skill.py",
+      "tests/test_bootstrap_skill_e2e.py",
+      "tests/test_browser_renderer.py",
+      "tests/test_c3_integration.py",
+      "tests/test_chunking_integration.py",
+      "tests/test_cli_parsers.py",
+      "tests/test_cli_paths.py",
+      "tests/test_cli_refactor_e2e.py"
+    ],
+    "count": 331,
+    "ci": [
+      ".github/workflows/docker-publish.yml",
+      ".github/workflows/quality-metrics.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/scheduled-updates.yml",
+      ".github/workflows/test-vector-dbs.yml",
+      ".github/workflows/tests.yml",
+      ".github/workflows/vector-db-export.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": ".github/workflows/release.yml",
+        "line": 28,
+        "snippet": "curl -LsSf https://astral.sh/uv/install.sh | sh"
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "docs/BUG_AUDIT.md",
+        "line": 27,
+        "snippet": "**No security/RCE findings.** Subprocess calls use argv arrays (no `shell=True`); path-traversal guards in `config_publisher`, `marketplace_publisher`, and `wor"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "docs/KUBERNETES_DEPLOYMENT.md",
+        "line": 44,
+        "snippet": "curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "docs/UML/html/index.html/assets/js/less-1.7.0.min.js",
+        "line": 15,
+        "snippet": "},eval:function(b){var c,d,e,f,g,h,i,j,k,l,m,n,o=[],p=!1,q=[],r=[],s=a.defaultFunc,t=0,u=1,v=2;for(e=this.arguments&&this.arguments.map(function(a){return{name:"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "docs/integrations/PINECONE.md",
+        "line": 88,
+        "snippet": "pc = Pinecone(api_key=\"your-pinecone-api-key\")"
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "docs/reference/CODE_QUALITY.md",
+        "line": 638,
+        "snippet": "# ❌ UNSAFE: Using shell=True with user input (NEVER DO THIS)"
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "docs/reference/CODE_QUALITY.md",
+        "line": 640,
+        "snippet": "# subprocess.run(f'ls {user_input}', shell=True)"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "docs/reference/CODE_QUALITY.md",
+        "line": 648,
+        "snippet": "# os.system(f'rm {filename}')"
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "docs/reference/CODE_QUALITY.md",
+        "line": 656,
+        "snippet": "- Never use `shell=True` with user input"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "docs/zh-CN/reference/CODE_QUALITY.md",
+        "line": 648,
+        "snippet": "# os.system(f'rm {filename}')"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "src/skill_seekers/cli/enhance_status.py",
+        "line": 114,
+        "snippet": "# os.system('clear' if os.name != 'nt' else 'cls')"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "tests/test_git_repo.py",
+        "line": 99,
+        "snippet": "token = \"ghp_testtoken123\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "tests/test_git_repo.py",
+        "line": 107,
+        "snippet": "token = \"ghp_testtoken123\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "tests/test_issue_219_e2e.py",
+        "line": 224,
+        "snippet": "custom_token = \"custom-auth-token-456\""
+      },
+      {
+        "pattern": "bypass_flag",
+        "severity": "medium",
+        "why": "绕过安全确认",
+        "file": "CHANGELOG.md",
+        "line": 1061,
+        "snippet": "- **Claude Code** (default): Claude Code CLI with `--dangerously-skip-permissions`"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "src/skill_seekers/cli/adaptors/claude.py",
+        "line": 215,
+        "snippet": "response = requests.post(api_url, headers=headers, files=files, timeout=timeout)"
+      },
+      {
+        "pattern": "bypass_flag",
+        "severity": "medium",
+        "why": "绕过安全确认",
+        "file": "src/skill_seekers/cli/agent_client.py",
+        "line": 54,
+        "snippet": "# --dangerously-skip-permissions inserted for headless runs (interactive"
+      },
+      {
+        "pattern": "bypass_flag",
+        "severity": "medium",
+        "why": "绕过安全确认",
+        "file": "src/skill_seekers/cli/agent_client.py",
+        "line": 308,
+        "snippet": "working directory) and the conditional --dangerously-skip-permissions"
+      },
+      {
+        "pattern": "bypass_flag",
+        "severity": "medium",
+        "why": "绕过安全确认",
+        "file": "src/skill_seekers/cli/agent_client.py",
+        "line": 317,
+        "snippet": "include_permissions_flag: Insert --dangerously-skip-permissions for"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "src/skill_seekers/cli/agent_client.py",
+        "line": 953,
+        "snippet": "{\"mime_type\": media_type, \"data\": base64.b64decode(image_data)},"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "src/skill_seekers/cli/word_scraper.py",
+        "line": 342,
+        "snippet": "img_bytes = base64.b64decode(b64data)"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "src/skill_seekers/sync/notifier.py",
+        "line": 92,
+        "snippet": "response = requests.post("
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "src/skill_seekers/sync/notifier.py",
+        "line": 130,
+        "snippet": "response = requests.post(self.slack_webhook, json=slack_payload, timeout=10)"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "docs/BEST_PRACTICES.md",
+        "line": 189,
+        "snippet": "2. Verify firewall settings: `sudo ufw status`"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "docs/DOCKER_DEPLOYMENT.md",
+        "line": 634,
+        "snippet": "sudo lsof -i :8765"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "docs/KUBERNETES_DEPLOYMENT.md",
+        "line": 41,
+        "snippet": "sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "docs/PRODUCTION_DEPLOYMENT.md",
+        "line": 38,
+        "snippet": "sudo apt update"
+      }
+    ],
+    "scanned_files": 3081,
+    "skipped_binary_or_large": 1
+  },
+  "recent_commits": [
+    "2026-11-27|Fix video environment creation on relocatable POSIX Python"
+  ],
+  "key_files": [
+    "README.md",
+    ".github/create_issues.sh",
+    "api/__init__.py",
+    "api/config_analyzer.py",
+    "api/main.py",
+    "examples/http_transport_examples.sh",
+    "examples/test_http_server.py",
+    "pyproject.toml",
+    "requirements.txt",
+    "api/requirements.txt",
+    "LICENSE",
+    "tests/test_video_scraper.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": ".github/create_issues.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "api/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "api/config_analyzer.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "api/main.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "examples/http_transport_examples.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "examples/test_http_server.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_video_scraper.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/skill_seekers/cli/doc_scraper.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/skill_seekers/cli/unified_skill_builder.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "requirements.txt",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "examples/test_http_server.py",
+      "why": "测试样例"
+    }
+  ]
+}

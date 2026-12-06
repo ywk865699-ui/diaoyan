@@ -1,0 +1,58 @@
+[
+ {
+  "repo": "github/github-mcp-server",
+  "dir": "D:\\Temp\\bench01\\clones\\github__github-mcp-server",
+  "commit": "0f01201313c2858dd127010aa04262747054463c",
+  "commit_date": "2026-12-04T14:47:11+01:00",
+  "size_mb": 9.3,
+  "cloned_at": "2026-12-06T12:42:03+08:00"
+ },
+ {
+  "repo": "assafelovic/gpt-researcher",
+  "dir": "D:\\Temp\\bench01\\clones\\assafelovic__gpt-researcher",
+  "commit": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "commit_date": "2026-11-28T20:34:38+02:00",
+  "size_mb": 39.9,
+  "cloned_at": "2026-12-06T12:42:52+08:00"
+ },
+ {
+  "repo": "stanford-oval/storm",
+  "dir": "D:\\Temp\\bench01\\clones\\stanford-oval__storm",
+  "commit": "fb951af7744dab086e34962e9bc6fe878e145f83",
+  "commit_date": "2025-09-30T11:07:17-07:00",
+  "size_mb": 11.5,
+  "cloned_at": "2026-12-06T12:43:14+08:00"
+ },
+ {
+  "repo": "The-PR-Agent/pr-agent",
+  "dir": "D:\\Temp\\bench01\\clones\\The-PR-Agent__pr-agent",
+  "commit": "c5af43a14fc9830574e37edce3b7a85a31d68555",
+  "commit_date": "2026-12-05T16:22:56Z",
+  "size_mb": 21.7,
+  "cloned_at": "2026-12-06T12:43:51+08:00"
+ },
+ {
+  "repo": "langchain-ai/langgraph",
+  "dir": "D:\\Temp\\bench01\\clones\\langchain-ai__langgraph",
+  "commit": "1947e3b58703d9a1f62db6a29af3376c44ad0c25",
+  "commit_date": "2026-12-04T16:47:31-05:00",
+  "size_mb": 17.6,
+  "cloned_at": "2026-12-06T12:44:14+08:00"
+ },
+ {
+  "repo": "alibaba/open-code-review",
+  "dir": "D:\\Temp\\bench01\\clones\\alibaba__open-code-review",
+  "commit": "22cfc246eec3436e19716c3f2af8a3d7a4bbbf38",
+  "commit_date": "2026-12-04T23:08:47+08:00",
+  "size_mb": 25.5,
+  "cloned_at": "2026-12-06T12:44:53+08:00"
+ },
+ {
+  "repo": "yusufkaraaslan/Skill_Seekers",
+  "dir": "D:\\Temp\\bench01\\clones\\yusufkaraaslan__Skill_Seekers",
+  "commit": "4aed91194d309e0323d5a5904f09a3ef0a3bf07e",
+  "commit_date": "2026-11-27T13:26:59+03:00",
+  "size_mb": 50.3,
+  "cloned_at": "2026-12-06T12:45:44+08:00"
+ }
+]

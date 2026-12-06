@@ -1,0 +1,5832 @@
+{
+ "generated_at": "2026-12-06T00:00:00+08:00",
+ "source": {
+  "search_raw": "raw/search_raw/*.json (38 files)",
+  "search_log": "raw/search_log.jsonl (38 records)",
+  "candidate_raw": "raw/candidate_raw.json",
+  "tiers": "tiers.json",
+  "recompute_script": "raw/scripts/recompute_stats.py"
+ },
+ "definitions": {
+  "api_total_count": "GitHub Search API total_count: total hits reported by GitHub for one query; not the number of fetched items, and duplicated across queries.",
+  "api_returned": "len(response.items) for one query; capped by per_page=30 in search*.py.",
+  "logged_taken": "min(len(items),20) written by search*.py. It is a human-inspection display cap only; it is NOT the number of items entering the candidate pipeline.",
+  "processed": "Items actually iterated by pool.py. pool.py loops over all response.items; therefore processed == api_returned for every query.",
+  "unique": "Distinct GitHub repository id across all 571 returned items after cross-query dedup.",
+  "candidate": "Unique repositories remaining after pool.py prefilter exclusions."
+ },
+ "totals": {
+  "queries": 38,
+  "http_200": 38,
+  "http_error": 0,
+  "api_total_count_sum": 34818,
+  "api_returned_sum": 571,
+  "logged_taken_sum": 410,
+  "processed_sum": 571,
+  "duplicates_removed": 72,
+  "unique_repos": 499,
+  "prefilter_excluded": 101,
+  "candidate": 398,
+  "tiers": {
+   "S": 7,
+   "A": 19,
+   "B": 27,
+   "C": 186,
+   "D": 260
+  }
+ },
+ "consistency": {
+  "returned_minus_unique": 72,
+  "returned_equals_processed": true,
+  "taken_is_not_processed": true,
+  "unique_claimed": 499,
+  "unique_recomputed": 499,
+  "unique_match": true,
+  "candidate_claimed": 398,
+  "tier_sum": 499,
+  "tier_sum_equals_unique": true
+ },
+ "per_query": [
+  {
+   "qid": "S1-Q1",
+   "strategy": "S1",
+   "query": "deep research agent stars:>500 archived:false",
+   "time": "2026-12-06T12:34:12+08:00",
+   "http_status": 200,
+   "api_total_count": 42,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 30,
+   "duplicates": 0,
+   "cumulative_unique": 30
+  },
+  {
+   "qid": "S1-Q2",
+   "strategy": "S1",
+   "query": "\"research agent\" multi-agent stars:>500 archived:false",
+   "time": "2026-12-06T12:34:23+08:00",
+   "http_status": 200,
+   "api_total_count": 4,
+   "api_returned": 4,
+   "logged_taken": 4,
+   "processed": 4,
+   "first_seen": 2,
+   "duplicates": 2,
+   "cumulative_unique": 32
+  },
+  {
+   "qid": "S1-Q3",
+   "strategy": "S1",
+   "query": "topic:deep-research",
+   "time": "2026-12-06T12:36:46+08:00",
+   "http_status": 200,
+   "api_total_count": 1056,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 21,
+   "duplicates": 9,
+   "cumulative_unique": 53
+  },
+  {
+   "qid": "S1-Q4",
+   "strategy": "S1",
+   "query": "deep-research in:name stars:>200",
+   "time": "2026-12-06T12:36:56+08:00",
+   "http_status": 200,
+   "api_total_count": 56,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 17,
+   "duplicates": 13,
+   "cumulative_unique": 70
+  },
+  {
+   "qid": "S1-Q5",
+   "strategy": "S1",
+   "query": "topic:research-agent",
+   "time": "2026-12-06T12:41:13+08:00",
+   "http_status": 200,
+   "api_total_count": 716,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 27,
+   "duplicates": 3,
+   "cumulative_unique": 97
+  },
+  {
+   "qid": "S2-Q1",
+   "strategy": "S2",
+   "query": "codebase analysis agent stars:>300 archived:false",
+   "time": "2026-12-06T12:34:33+08:00",
+   "http_status": 200,
+   "api_total_count": 0,
+   "api_returned": 0,
+   "logged_taken": 0,
+   "processed": 0,
+   "first_seen": 0,
+   "duplicates": 0,
+   "cumulative_unique": 97
+  },
+  {
+   "qid": "S2-Q2",
+   "strategy": "S2",
+   "query": "\"repo map\" OR \"repository understanding\" LLM stars:>200 archived:false",
+   "time": "2026-12-06T12:34:41+08:00",
+   "http_status": 200,
+   "api_total_count": 5859,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 30,
+   "duplicates": 0,
+   "cumulative_unique": 127
+  },
+  {
+   "qid": "S2-Q3",
+   "strategy": "S2",
+   "query": "codebase agent in:description stars:>200",
+   "time": "2026-12-06T12:37:09+08:00",
+   "http_status": 200,
+   "api_total_count": 59,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 29,
+   "duplicates": 1,
+   "cumulative_unique": 156
+  },
+  {
+   "qid": "S2-Q4",
+   "strategy": "S2",
+   "query": "repo context in:description stars:>300",
+   "time": "2026-12-06T12:37:20+08:00",
+   "http_status": 200,
+   "api_total_count": 11,
+   "api_returned": 11,
+   "logged_taken": 11,
+   "processed": 11,
+   "first_seen": 10,
+   "duplicates": 1,
+   "cumulative_unique": 166
+  },
+  {
+   "qid": "S2-Q5",
+   "strategy": "S2",
+   "query": "codebase in:name stars:>3000",
+   "time": "2026-12-06T12:40:48+08:00",
+   "http_status": 200,
+   "api_total_count": 3,
+   "api_returned": 3,
+   "logged_taken": 3,
+   "processed": 3,
+   "first_seen": 3,
+   "duplicates": 0,
+   "cumulative_unique": 169
+  },
+  {
+   "qid": "S2-Q6",
+   "strategy": "S2",
+   "query": "repository context in:description stars:>1000",
+   "time": "2026-12-06T12:40:56+08:00",
+   "http_status": 200,
+   "api_total_count": 8,
+   "api_returned": 8,
+   "logged_taken": 8,
+   "processed": 8,
+   "first_seen": 7,
+   "duplicates": 1,
+   "cumulative_unique": 176
+  },
+  {
+   "qid": "S3-Q1",
+   "strategy": "S3",
+   "query": "\"code review\" agent LLM stars:>500 archived:false",
+   "time": "2026-12-06T12:34:50+08:00",
+   "http_status": 200,
+   "api_total_count": 2,
+   "api_returned": 2,
+   "logged_taken": 2,
+   "processed": 2,
+   "first_seen": 2,
+   "duplicates": 0,
+   "cumulative_unique": 178
+  },
+  {
+   "qid": "S3-Q2",
+   "strategy": "S3",
+   "query": "pull request review automation AI stars:>300 archived:false",
+   "time": "2026-12-06T12:35:00+08:00",
+   "http_status": 200,
+   "api_total_count": 0,
+   "api_returned": 0,
+   "logged_taken": 0,
+   "processed": 0,
+   "first_seen": 0,
+   "duplicates": 0,
+   "cumulative_unique": 178
+  },
+  {
+   "qid": "S3-Q3",
+   "strategy": "S3",
+   "query": "topic:code-review",
+   "time": "2026-12-06T12:37:30+08:00",
+   "http_status": 200,
+   "api_total_count": 13109,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 27,
+   "duplicates": 3,
+   "cumulative_unique": 205
+  },
+  {
+   "qid": "S3-Q4",
+   "strategy": "S3",
+   "query": "review agent in:name stars:>300",
+   "time": "2026-12-06T12:37:40+08:00",
+   "http_status": 200,
+   "api_total_count": 2,
+   "api_returned": 2,
+   "logged_taken": 2,
+   "processed": 2,
+   "first_seen": 2,
+   "duplicates": 0,
+   "cumulative_unique": 207
+  },
+  {
+   "qid": "S4-Q1",
+   "strategy": "S4",
+   "query": "\"query expansion\" agent search stars:>200 archived:false",
+   "time": "2026-12-06T12:35:08+08:00",
+   "http_status": 200,
+   "api_total_count": 0,
+   "api_returned": 0,
+   "logged_taken": 0,
+   "processed": 0,
+   "first_seen": 0,
+   "duplicates": 0,
+   "cumulative_unique": 207
+  },
+  {
+   "qid": "S4-Q2",
+   "strategy": "S4",
+   "query": "\"search planning\" LLM agent stars:>150 archived:false",
+   "time": "2026-12-06T12:35:16+08:00",
+   "http_status": 200,
+   "api_total_count": 0,
+   "api_returned": 0,
+   "logged_taken": 0,
+   "processed": 0,
+   "first_seen": 0,
+   "duplicates": 0,
+   "cumulative_unique": 207
+  },
+  {
+   "qid": "S4-Q3",
+   "strategy": "S4",
+   "query": "\"search agent\" stars:>500",
+   "time": "2026-12-06T12:37:48+08:00",
+   "http_status": 200,
+   "api_total_count": 12,
+   "api_returned": 12,
+   "logged_taken": 12,
+   "processed": 12,
+   "first_seen": 12,
+   "duplicates": 0,
+   "cumulative_unique": 219
+  },
+  {
+   "qid": "S4-Q4",
+   "strategy": "S4",
+   "query": "\"web search\" agent in:description stars:>300",
+   "time": "2026-12-06T12:37:58+08:00",
+   "http_status": 200,
+   "api_total_count": 16,
+   "api_returned": 16,
+   "logged_taken": 16,
+   "processed": 16,
+   "first_seen": 16,
+   "duplicates": 0,
+   "cumulative_unique": 235
+  },
+  {
+   "qid": "S5-Q1",
+   "strategy": "S5",
+   "query": "citation verification agent stars:>100 archived:false",
+   "time": "2026-12-06T12:35:23+08:00",
+   "http_status": 200,
+   "api_total_count": 7,
+   "api_returned": 7,
+   "logged_taken": 7,
+   "processed": 7,
+   "first_seen": 7,
+   "duplicates": 0,
+   "cumulative_unique": 242
+  },
+  {
+   "qid": "S5-Q2",
+   "strategy": "S5",
+   "query": "\"claim verification\" LLM evidence stars:>200 archived:false",
+   "time": "2026-12-06T12:35:31+08:00",
+   "http_status": 200,
+   "api_total_count": 0,
+   "api_returned": 0,
+   "logged_taken": 0,
+   "processed": 0,
+   "first_seen": 0,
+   "duplicates": 0,
+   "cumulative_unique": 242
+  },
+  {
+   "qid": "S5-Q3",
+   "strategy": "S5",
+   "query": "topic:fact-checking",
+   "time": "2026-12-06T12:38:06+08:00",
+   "http_status": 200,
+   "api_total_count": 1932,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 29,
+   "duplicates": 1,
+   "cumulative_unique": 271
+  },
+  {
+   "qid": "S5-Q4",
+   "strategy": "S5",
+   "query": "verification agent in:name stars:>200",
+   "time": "2026-12-06T12:38:15+08:00",
+   "http_status": 200,
+   "api_total_count": 0,
+   "api_returned": 0,
+   "logged_taken": 0,
+   "processed": 0,
+   "first_seen": 0,
+   "duplicates": 0,
+   "cumulative_unique": 271
+  },
+  {
+   "qid": "S6-Q1",
+   "strategy": "S6",
+   "query": "github mcp server stars:>200 archived:false",
+   "time": "2026-12-06T12:35:40+08:00",
+   "http_status": 200,
+   "api_total_count": 21,
+   "api_returned": 21,
+   "logged_taken": 20,
+   "processed": 21,
+   "first_seen": 20,
+   "duplicates": 1,
+   "cumulative_unique": 291
+  },
+  {
+   "qid": "S6-Q2",
+   "strategy": "S6",
+   "query": "code search mcp server stars:>100 archived:false",
+   "time": "2026-12-06T12:35:50+08:00",
+   "http_status": 200,
+   "api_total_count": 42,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 26,
+   "duplicates": 4,
+   "cumulative_unique": 317
+  },
+  {
+   "qid": "S6-Q3",
+   "strategy": "S6",
+   "query": "topic:mcp-server github",
+   "time": "2026-12-06T12:38:23+08:00",
+   "http_status": 200,
+   "api_total_count": 1173,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 19,
+   "duplicates": 11,
+   "cumulative_unique": 336
+  },
+  {
+   "qid": "S6-Q4",
+   "strategy": "S6",
+   "query": "mcp github in:name stars:>100",
+   "time": "2026-12-06T12:38:34+08:00",
+   "http_status": 200,
+   "api_total_count": 4,
+   "api_returned": 4,
+   "logged_taken": 4,
+   "processed": 4,
+   "first_seen": 2,
+   "duplicates": 2,
+   "cumulative_unique": 338
+  },
+  {
+   "qid": "S6-Q5",
+   "strategy": "S6",
+   "query": "topic:code-search",
+   "time": "2026-12-06T12:41:04+08:00",
+   "http_status": 200,
+   "api_total_count": 1341,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 23,
+   "duplicates": 7,
+   "cumulative_unique": 361
+  },
+  {
+   "qid": "S7-Q1",
+   "strategy": "S7",
+   "query": "agent workflow orchestration checkpoint stars:>1000 archived:false",
+   "time": "2026-12-06T12:35:59+08:00",
+   "http_status": 200,
+   "api_total_count": 0,
+   "api_returned": 0,
+   "logged_taken": 0,
+   "processed": 0,
+   "first_seen": 0,
+   "duplicates": 0,
+   "cumulative_unique": 361
+  },
+  {
+   "qid": "S7-Q2",
+   "strategy": "S7",
+   "query": "\"durable execution\" agent LLM stars:>300 archived:false",
+   "time": "2026-12-06T12:36:07+08:00",
+   "http_status": 200,
+   "api_total_count": 1,
+   "api_returned": 1,
+   "logged_taken": 1,
+   "processed": 1,
+   "first_seen": 1,
+   "duplicates": 0,
+   "cumulative_unique": 362
+  },
+  {
+   "qid": "S7-Q3",
+   "strategy": "S7",
+   "query": "topic:agent-framework stars:>1000",
+   "time": "2026-12-06T12:38:44+08:00",
+   "http_status": 200,
+   "api_total_count": 68,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 28,
+   "duplicates": 2,
+   "cumulative_unique": 390
+  },
+  {
+   "qid": "S7-Q4",
+   "strategy": "S7",
+   "query": "workflow agent in:name stars:>2000",
+   "time": "2026-12-06T12:38:52+08:00",
+   "http_status": 200,
+   "api_total_count": 0,
+   "api_returned": 0,
+   "logged_taken": 0,
+   "processed": 0,
+   "first_seen": 0,
+   "duplicates": 0,
+   "cumulative_unique": 390
+  },
+  {
+   "qid": "S7-Q5",
+   "strategy": "S7",
+   "query": "topic:orchestration",
+   "time": "2026-12-06T12:40:29+08:00",
+   "http_status": 200,
+   "api_total_count": 7785,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 29,
+   "duplicates": 1,
+   "cumulative_unique": 419
+  },
+  {
+   "qid": "S7-Q6",
+   "strategy": "S7",
+   "query": "agent framework stars:>8000",
+   "time": "2026-12-06T12:40:38+08:00",
+   "http_status": 200,
+   "api_total_count": 46,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 27,
+   "duplicates": 3,
+   "cumulative_unique": 446
+  },
+  {
+   "qid": "S8-Q1",
+   "strategy": "S8",
+   "query": "\"competitive analysis\" agent automation stars:>100 archived:false",
+   "time": "2026-12-06T12:36:15+08:00",
+   "http_status": 200,
+   "api_total_count": 0,
+   "api_returned": 0,
+   "logged_taken": 0,
+   "processed": 0,
+   "first_seen": 0,
+   "duplicates": 0,
+   "cumulative_unique": 446
+  },
+  {
+   "qid": "S8-Q2",
+   "strategy": "S8",
+   "query": "\"technology research\" automation agent stars:>100 archived:false",
+   "time": "2026-12-06T12:36:23+08:00",
+   "http_status": 200,
+   "api_total_count": 0,
+   "api_returned": 0,
+   "logged_taken": 0,
+   "processed": 0,
+   "first_seen": 0,
+   "duplicates": 0,
+   "cumulative_unique": 446
+  },
+  {
+   "qid": "S8-Q3",
+   "strategy": "S8",
+   "query": "competitive intelligence agent",
+   "time": "2026-12-06T12:39:01+08:00",
+   "http_status": 200,
+   "api_total_count": 643,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 30,
+   "duplicates": 0,
+   "cumulative_unique": 476
+  },
+  {
+   "qid": "S8-Q4",
+   "strategy": "S8",
+   "query": "topic:research-automation",
+   "time": "2026-12-06T12:39:11+08:00",
+   "http_status": 200,
+   "api_total_count": 800,
+   "api_returned": 30,
+   "logged_taken": 20,
+   "processed": 30,
+   "first_seen": 23,
+   "duplicates": 7,
+   "cumulative_unique": 499
+  }
+ ],
+ "per_strategy": [
+  {
+   "strategy": "S1",
+   "queries": 5,
+   "api_returned": 124,
+   "logged_taken": 84,
+   "processed": 124,
+   "first_seen": 97,
+   "duplicates": 27
+  },
+  {
+   "strategy": "S2",
+   "queries": 6,
+   "api_returned": 82,
+   "logged_taken": 62,
+   "processed": 82,
+   "first_seen": 79,
+   "duplicates": 3
+  },
+  {
+   "strategy": "S3",
+   "queries": 4,
+   "api_returned": 34,
+   "logged_taken": 24,
+   "processed": 34,
+   "first_seen": 31,
+   "duplicates": 3
+  },
+  {
+   "strategy": "S4",
+   "queries": 4,
+   "api_returned": 28,
+   "logged_taken": 28,
+   "processed": 28,
+   "first_seen": 28,
+   "duplicates": 0
+  },
+  {
+   "strategy": "S5",
+   "queries": 4,
+   "api_returned": 37,
+   "logged_taken": 27,
+   "processed": 37,
+   "first_seen": 36,
+   "duplicates": 1
+  },
+  {
+   "strategy": "S6",
+   "queries": 5,
+   "api_returned": 115,
+   "logged_taken": 84,
+   "processed": 115,
+   "first_seen": 90,
+   "duplicates": 25
+  },
+  {
+   "strategy": "S7",
+   "queries": 6,
+   "api_returned": 91,
+   "logged_taken": 61,
+   "processed": 91,
+   "first_seen": 85,
+   "duplicates": 6
+  },
+  {
+   "strategy": "S8",
+   "queries": 4,
+   "api_returned": 60,
+   "logged_taken": 40,
+   "processed": 60,
+   "first_seen": 53,
+   "duplicates": 7
+  }
+ ],
+ "prefilter_breakdown": {
+  "candidate": 398,
+  "excluded_archived": 10,
+  "excluded_domain": 78,
+  "excluded_list": 7,
+  "excluded_nodesc": 5,
+  "excluded_old": 1
+ },
+ "candidate_quality": {
+  "candidate": 398,
+  "stale": 81,
+  "low_stars": 103,
+  "forks": 0,
+  "licenses": {
+   "MIT": 209,
+   "Apache-2.0": 101,
+   "None": 62,
+   "AGPL-3.0": 13,
+   "GPL-3.0": 5,
+   "BSD-3-Clause": 2,
+   "BSD-2-Clause": 1,
+   "CC-BY-4.0": 1,
+   "CC-BY-SA-4.0": 1,
+   "CC0-1.0": 1,
+   "MIT-0": 1,
+   "MPL-2.0": 1
+  }
+ },
+ "dedup": {
+  "method": "GitHub repo id; first occurrence in sorted qid order (same order as pool.py's sorted(glob)).",
+  "raw_occurrences": 571,
+  "unique": 499,
+  "occurrences": [
+   {
+    "qid": "S1-Q1",
+    "repo_id": "396569538",
+    "full_name": "khoj-ai/khoj",
+    "canonical_full_name": "khoj-ai/khoj",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "639835356",
+    "full_name": "assafelovic/gpt-researcher",
+    "canonical_full_name": "assafelovic/gpt-researcher",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "1076426995",
+    "full_name": "virattt/dexter",
+    "canonical_full_name": "virattt/dexter",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "914316754",
+    "full_name": "Alibaba-NLP/DeepResearch",
+    "canonical_full_name": "Alibaba-NLP/DeepResearch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "926861272",
+    "full_name": "dzhng/deep-research",
+    "canonical_full_name": "dzhng/deep-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "596516907",
+    "full_name": "arc53/DocsGPT",
+    "canonical_full_name": "arc53/DocsGPT",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "1033873680",
+    "full_name": "MiroMindAI/MiroThinker",
+    "canonical_full_name": "MiroMindAI/MiroThinker",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "929200745",
+    "full_name": "zilliztech/deep-searcher",
+    "canonical_full_name": "zilliztech/deep-searcher",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "926639724",
+    "full_name": "nickscamara/open-deep-research",
+    "canonical_full_name": "nickscamara/open-deep-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "1206357666",
+    "full_name": "jordan-gibbs/hyperresearch",
+    "canonical_full_name": "jordan-gibbs/hyperresearch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "1329272295",
+    "full_name": "Leonxlnx/unlazy",
+    "canonical_full_name": "Leonxlnx/unlazy",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "986717063",
+    "full_name": "SkyworkAI/DeepResearchAgent",
+    "canonical_full_name": "SkyworkAI/DeepResearchAgent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "892394936",
+    "full_name": "papersgpt/papersgpt-for-zotero",
+    "canonical_full_name": "papersgpt/papersgpt-for-zotero",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "931705070",
+    "full_name": "guy-hartstein/company-research-agent",
+    "canonical_full_name": "guy-hartstein/company-research-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "930132430",
+    "full_name": "AnotiaWang/deepfolio",
+    "canonical_full_name": "AnotiaWang/deepfolio",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "945763259",
+    "full_name": "agentset-ai/agentset",
+    "canonical_full_name": "agentset-ai/agentset",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "933502231",
+    "full_name": "HKUDS/Auto-Deep-Research",
+    "canonical_full_name": "HKUDS/Auto-Deep-Research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "1188009186",
+    "full_name": "917Dhj/DeepPaperNote",
+    "canonical_full_name": "917Dhj/DeepPaperNote",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "956332356",
+    "full_name": "RUC-NLPIR/WebThinker",
+    "canonical_full_name": "RUC-NLPIR/WebThinker",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "1152574482",
+    "full_name": "rohunvora/x-research-skill",
+    "canonical_full_name": "rohunvora/x-research-skill",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "1204520409",
+    "full_name": "Xiangyue-Zhang/auto-deep-researcher-24x7",
+    "canonical_full_name": "Xiangyue-Zhang/auto-deep-researcher-24x7",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "1157543432",
+    "full_name": "opencrabs/opencrabs",
+    "canonical_full_name": "opencrabs/opencrabs",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "1152520306",
+    "full_name": "DeepXiv/deepxiv_sdk",
+    "canonical_full_name": "DeepXiv/deepxiv_sdk",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "1460180740",
+    "full_name": "boringmarketer/boring-marketing-skills",
+    "canonical_full_name": "boringmarketer/boring-marketing-skills",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "931216241",
+    "full_name": "NVIDIA-AI-Blueprints/deep-researcher-agent",
+    "canonical_full_name": "NVIDIA-AI-Blueprints/deep-researcher-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "904010974",
+    "full_name": "zamalali/DeepGit",
+    "canonical_full_name": "zamalali/DeepGit",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "997120524",
+    "full_name": "DavidZWZ/Awesome-Deep-Research",
+    "canonical_full_name": "DavidZWZ/Awesome-Deep-Research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "1072343639",
+    "full_name": "VectorSpaceLab/general-agentic-memory",
+    "canonical_full_name": "VectorSpaceLab/general-agentic-memory",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "1001385046",
+    "full_name": "Ayanami0730/deep_research_bench",
+    "canonical_full_name": "Ayanami0730/deep_research_bench",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q1",
+    "repo_id": "897068154",
+    "full_name": "heurist-network/heurist-agent-framework",
+    "canonical_full_name": "heurist-network/heurist-agent-framework",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q2",
+    "repo_id": "986717063",
+    "full_name": "SkyworkAI/DeepResearchAgent",
+    "canonical_full_name": "SkyworkAI/DeepResearchAgent",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q2",
+    "repo_id": "931705070",
+    "full_name": "guy-hartstein/company-research-agent",
+    "canonical_full_name": "guy-hartstein/company-research-agent",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q2",
+    "repo_id": "885877865",
+    "full_name": "Haervwe/open-webui-tools",
+    "canonical_full_name": "Haervwe/open-webui-tools",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q2",
+    "repo_id": "1193465306",
+    "full_name": "iusztinpaul/designing-real-world-ai-agents-workshop",
+    "canonical_full_name": "iusztinpaul/designing-real-world-ai-agents-workshop",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "979115477",
+    "full_name": "bytedance/deer-flow",
+    "canonical_full_name": "bytedance/deer-flow",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "822604462",
+    "full_name": "666ghj/BettaFish",
+    "canonical_full_name": "666ghj/BettaFish",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "776854298",
+    "full_name": "stanford-oval/storm",
+    "canonical_full_name": "stanford-oval/storm",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "914316754",
+    "full_name": "Alibaba-NLP/DeepResearch",
+    "canonical_full_name": "Alibaba-NLP/DeepResearch",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "929868765",
+    "full_name": "LearningCircuit/local-deep-research",
+    "canonical_full_name": "LearningCircuit/local-deep-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "1033873680",
+    "full_name": "MiroMindAI/MiroThinker",
+    "canonical_full_name": "MiroMindAI/MiroThinker",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "929200745",
+    "full_name": "zilliztech/deep-searcher",
+    "canonical_full_name": "zilliztech/deep-searcher",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "1206357666",
+    "full_name": "jordan-gibbs/hyperresearch",
+    "canonical_full_name": "jordan-gibbs/hyperresearch",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "1074218324",
+    "full_name": "ruc-datalab/DeepAnalyze",
+    "canonical_full_name": "ruc-datalab/DeepAnalyze",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "936974548",
+    "full_name": "u14app/deep-research",
+    "canonical_full_name": "u14app/deep-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "674153903",
+    "full_name": "modelscope/ms-agent",
+    "canonical_full_name": "modelscope/ms-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "944080744",
+    "full_name": "pipeshub-ai/pipeshub-ai",
+    "canonical_full_name": "pipeshub-ai/pipeshub-ai",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "869881190",
+    "full_name": "johnbean393/Sidekick",
+    "canonical_full_name": "johnbean393/Sidekick",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "1032429296",
+    "full_name": "MiroMindAI/MiroFlow",
+    "canonical_full_name": "MiroMindAI/MiroFlow",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "892394936",
+    "full_name": "papersgpt/papersgpt-for-zotero",
+    "canonical_full_name": "papersgpt/papersgpt-for-zotero",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "1196982492",
+    "full_name": "Jesseovo/last30days-skill-cn",
+    "canonical_full_name": "Jesseovo/last30days-skill-cn",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "930132430",
+    "full_name": "AnotiaWang/deepfolio",
+    "canonical_full_name": "AnotiaWang/deepfolio",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "933502231",
+    "full_name": "HKUDS/Auto-Deep-Research",
+    "canonical_full_name": "HKUDS/Auto-Deep-Research",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "1148429262",
+    "full_name": "TIGER-AI-Lab/OpenResearcher",
+    "canonical_full_name": "TIGER-AI-Lab/OpenResearcher",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "752576871",
+    "full_name": "gomate-community/TrustRAG",
+    "canonical_full_name": "gomate-community/TrustRAG",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "962079433",
+    "full_name": "browserable/browserable",
+    "canonical_full_name": "browserable/browserable",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "1106580780",
+    "full_name": "vstorm-co/pydantic-deepagents",
+    "canonical_full_name": "vstorm-co/pydantic-deepagents",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "1044710507",
+    "full_name": "vamplabAI/sgr-agent-core",
+    "canonical_full_name": "vamplabAI/sgr-agent-core",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "1296366949",
+    "full_name": "nexu-io/codex-slides",
+    "canonical_full_name": "nexu-io/codex-slides",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "935223529",
+    "full_name": "IAAR-Shanghai/SurveyX",
+    "canonical_full_name": "IAAR-Shanghai/SurveyX",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "942796980",
+    "full_name": "principia-ai/WriteHERE",
+    "canonical_full_name": "principia-ai/WriteHERE",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "904010974",
+    "full_name": "zamalali/DeepGit",
+    "canonical_full_name": "zamalali/DeepGit",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "929013859",
+    "full_name": "fdarkaou/open-deep-research",
+    "canonical_full_name": "fdarkaou/open-deep-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "997120524",
+    "full_name": "DavidZWZ/Awesome-Deep-Research",
+    "canonical_full_name": "DavidZWZ/Awesome-Deep-Research",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q3",
+    "repo_id": "950839330",
+    "full_name": "qx-labs/agents-deep-research",
+    "canonical_full_name": "qx-labs/agents-deep-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "914316754",
+    "full_name": "Alibaba-NLP/DeepResearch",
+    "canonical_full_name": "Alibaba-NLP/DeepResearch",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "926861272",
+    "full_name": "dzhng/deep-research",
+    "canonical_full_name": "dzhng/deep-research",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "165826654",
+    "full_name": "google-deepmind/deepmind-research",
+    "canonical_full_name": "google-deepmind/deepmind-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "891642747",
+    "full_name": "langchain-ai/open_deep_research",
+    "canonical_full_name": "langchain-ai/open_deep_research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "929868765",
+    "full_name": "LearningCircuit/local-deep-research",
+    "canonical_full_name": "LearningCircuit/local-deep-research",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "898736877",
+    "full_name": "langchain-ai/local-deep-researcher",
+    "canonical_full_name": "langchain-ai/local-deep-researcher",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "926639724",
+    "full_name": "nickscamara/open-deep-research",
+    "canonical_full_name": "nickscamara/open-deep-research",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "922423439",
+    "full_name": "jina-ai/node-DeepResearch",
+    "canonical_full_name": "jina-ai/node-DeepResearch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "936974548",
+    "full_name": "u14app/deep-research",
+    "canonical_full_name": "u14app/deep-research",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "986717063",
+    "full_name": "SkyworkAI/DeepResearchAgent",
+    "canonical_full_name": "SkyworkAI/DeepResearchAgent",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "926822398",
+    "full_name": "mshumer/OpenDeepResearcher",
+    "canonical_full_name": "mshumer/OpenDeepResearcher",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "1124477911",
+    "full_name": "Weizhena/Deep-Research-skills",
+    "canonical_full_name": "Weizhena/Deep-Research-skills",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "907700606",
+    "full_name": "btahir/open-deep-research",
+    "canonical_full_name": "btahir/open-deep-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "933502231",
+    "full_name": "HKUDS/Auto-Deep-Research",
+    "canonical_full_name": "HKUDS/Auto-Deep-Research",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "116198266",
+    "full_name": "uber-research/deep-neuroevolution",
+    "canonical_full_name": "uber-research/deep-neuroevolution",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "1089628716",
+    "full_name": "199-biotechnologies/claude-deep-research-skill",
+    "canonical_full_name": "199-biotechnologies/claude-deep-research-skill",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "1058148535",
+    "full_name": "SalesforceAIResearch/enterprise-deep-research",
+    "canonical_full_name": "SalesforceAIResearch/enterprise-deep-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "1204520409",
+    "full_name": "Xiangyue-Zhang/auto-deep-researcher-24x7",
+    "canonical_full_name": "Xiangyue-Zhang/auto-deep-researcher-24x7",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "931216241",
+    "full_name": "NVIDIA-AI-Blueprints/deep-researcher-agent",
+    "canonical_full_name": "NVIDIA-AI-Blueprints/deep-researcher-agent",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "929013859",
+    "full_name": "fdarkaou/open-deep-research",
+    "canonical_full_name": "fdarkaou/open-deep-research",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "997120524",
+    "full_name": "DavidZWZ/Awesome-Deep-Research",
+    "canonical_full_name": "DavidZWZ/Awesome-Deep-Research",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "1001385046",
+    "full_name": "Ayanami0730/deep_research_bench",
+    "canonical_full_name": "Ayanami0730/deep_research_bench",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "1017768613",
+    "full_name": "langchain-ai/deep_research_from_scratch",
+    "canonical_full_name": "langchain-ai/deep_research_from_scratch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "959140268",
+    "full_name": "GAIR-NLP/DeepResearcher",
+    "canonical_full_name": "GAIR-NLP/DeepResearcher",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "950839330",
+    "full_name": "qx-labs/agents-deep-research",
+    "canonical_full_name": "qx-labs/agents-deep-research",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "1145134556",
+    "full_name": "Osilly/Vision-DeepResearch",
+    "canonical_full_name": "Osilly/Vision-DeepResearch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "952507917",
+    "full_name": "WuizaKaseiyo/awesome-deep-research-agent",
+    "canonical_full_name": "WuizaKaseiyo/awesome-deep-research-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "1260155434",
+    "full_name": "hoolulu/deep-research",
+    "canonical_full_name": "hoolulu/deep-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "1104374119",
+    "full_name": "stepfun-ai/StepDeepResearch",
+    "canonical_full_name": "stepfun-ai/StepDeepResearch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q4",
+    "repo_id": "1018278411",
+    "full_name": "NVlabs/UniversalDeepResearch",
+    "canonical_full_name": "NVlabs/UniversalDeepResearch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1033873680",
+    "full_name": "MiroMindAI/MiroThinker",
+    "canonical_full_name": "MiroMindAI/MiroThinker",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1206357666",
+    "full_name": "jordan-gibbs/hyperresearch",
+    "canonical_full_name": "jordan-gibbs/hyperresearch",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1032429296",
+    "full_name": "MiroMindAI/MiroFlow",
+    "canonical_full_name": "MiroMindAI/MiroFlow",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1237570742",
+    "full_name": "OpenNSWM-Lab/FAROS",
+    "canonical_full_name": "OpenNSWM-Lab/FAROS",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1208616942",
+    "full_name": "Muuuun/luxas",
+    "canonical_full_name": "Muuuun/luxas",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1280019852",
+    "full_name": "shuxiachai/academic-commercialization-agent",
+    "canonical_full_name": "shuxiachai/academic-commercialization-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1154200345",
+    "full_name": "yogsoth-ai/de-anthropocentric-research-engine",
+    "canonical_full_name": "yogsoth-ai/de-anthropocentric-research-engine",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1219788009",
+    "full_name": "damonwan1/AutoScholarLoop",
+    "canonical_full_name": "damonwan1/AutoScholarLoop",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1184318458",
+    "full_name": "robbyczgw-cla/hermes-web-search-plus",
+    "canonical_full_name": "robbyczgw-cla/hermes-web-search-plus",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1227067139",
+    "full_name": "socai-io/socai",
+    "canonical_full_name": "socai-io/socai",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1376303804",
+    "full_name": "socai-io/jev-social",
+    "canonical_full_name": "socai-io/jev-social",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "794845935",
+    "full_name": "ulab-uiuc/research-town",
+    "canonical_full_name": "ulab-uiuc/research-town",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1008459332",
+    "full_name": "liugangcode/deepevolve",
+    "canonical_full_name": "liugangcode/deepevolve",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1430780036",
+    "full_name": "zzp1221/Research-Assistant-Agent",
+    "canonical_full_name": "zzp1221/Research-Assistant-Agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1218603313",
+    "full_name": "smileformylove/XScientist",
+    "canonical_full_name": "smileformylove/XScientist",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1270774253",
+    "full_name": "YihongT/CoAutoResearch",
+    "canonical_full_name": "YihongT/CoAutoResearch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1248166324",
+    "full_name": "appleweiping/Oneiros",
+    "canonical_full_name": "appleweiping/Oneiros",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1345072328",
+    "full_name": "Omni-Scientist/Awesome-AI-Scientist",
+    "canonical_full_name": "Omni-Scientist/Awesome-AI-Scientist",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1352195116",
+    "full_name": "JiahongXu88/PaperTeam",
+    "canonical_full_name": "JiahongXu88/PaperTeam",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1243027635",
+    "full_name": "LunonAI/lunon-deep-research",
+    "canonical_full_name": "LunonAI/lunon-deep-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1255841208",
+    "full_name": "AlekseiUL/hermes-researcher-agent",
+    "canonical_full_name": "AlekseiUL/hermes-researcher-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1418520963",
+    "full_name": "sunyasheng/JevGPT",
+    "canonical_full_name": "sunyasheng/JevGPT",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1465208119",
+    "full_name": "CYFARE/Mariana-Studio",
+    "canonical_full_name": "CYFARE/Mariana-Studio",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1115512795",
+    "full_name": "pkargupta/idea_catalyst",
+    "canonical_full_name": "pkargupta/idea_catalyst",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1273471983",
+    "full_name": "AutoResearch-Factory/Agon",
+    "canonical_full_name": "AutoResearch-Factory/Agon",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1192386725",
+    "full_name": "0xmariowu/Autosearch",
+    "canonical_full_name": "0xmariowu/Autosearch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1368581502",
+    "full_name": "cpt13-g/build-research-evidence",
+    "canonical_full_name": "cpt13-g/build-research-evidence",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1247841301",
+    "full_name": "tonyblu331/research-proof",
+    "canonical_full_name": "tonyblu331/research-proof",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1139194056",
+    "full_name": "adongwanai/adong-skills",
+    "canonical_full_name": "adongwanai/adong-skills",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S1-Q5",
+    "repo_id": "1072220823",
+    "full_name": "qrzou/FML-bench",
+    "canonical_full_name": "qrzou/FML-bench",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "1136590548",
+    "full_name": "affaan-m/ECC",
+    "canonical_full_name": "affaan-m/ECC",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "1024554267",
+    "full_name": "NousResearch/hermes-agent",
+    "canonical_full_name": "NousResearch/hermes-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "1142983825",
+    "full_name": "multica-ai/andrej-karpathy-skills",
+    "canonical_full_name": "multica-ai/andrej-karpathy-skills",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "787076358",
+    "full_name": "firecrawl/firecrawl",
+    "canonical_full_name": "firecrawl/firecrawl",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "1266797999",
+    "full_name": "DietrichGebert/ponytail",
+    "canonical_full_name": "DietrichGebert/ponytail",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "658928958",
+    "full_name": "ollama/ollama",
+    "canonical_full_name": "ollama/ollama",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "614765452",
+    "full_name": "Significant-Gravitas/AutoGPT",
+    "canonical_full_name": "Significant-Gravitas/AutoGPT",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "574523116",
+    "full_name": "f/prompts.chat",
+    "canonical_full_name": "f/prompts.chat",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "155220641",
+    "full_name": "huggingface/transformers",
+    "canonical_full_name": "huggingface/transformers",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "626805178",
+    "full_name": "langgenius/dify",
+    "canonical_full_name": "langgenius/dify",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "701547123",
+    "full_name": "open-webui/open-webui",
+    "canonical_full_name": "open-webui/open-webui",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "1200597263",
+    "full_name": "Graphify-Labs/graphify",
+    "canonical_full_name": "Graphify-Labs/graphify",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "552661142",
+    "full_name": "langchain-ai/langchain",
+    "canonical_full_name": "langchain-ai/langchain",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "770153867",
+    "full_name": "harry0703/MoneyPrinterTurbo",
+    "canonical_full_name": "harry0703/MoneyPrinterTurbo",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "793375104",
+    "full_name": "Shubhamsaboo/awesome-llm-apps",
+    "canonical_full_name": "Shubhamsaboo/awesome-llm-apps",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "612354784",
+    "full_name": "ggml-org/llama.cpp",
+    "canonical_full_name": "ggml-org/llama.cpp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "1035029907",
+    "full_name": "earendil-works/pi",
+    "canonical_full_name": "earendil-works/pi",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "909213664",
+    "full_name": "TauricResearch/TradingAgents",
+    "canonical_full_name": "TauricResearch/TradingAgents",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "1201173969",
+    "full_name": "JuliusBrussee/caveman",
+    "canonical_full_name": "JuliusBrussee/caveman",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "881458615",
+    "full_name": "browser-use/browser-use",
+    "canonical_full_name": "browser-use/browser-use",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "1170821064",
+    "full_name": "paperclipai/paperclip",
+    "canonical_full_name": "paperclipai/paperclip",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "669879380",
+    "full_name": "rasbt/LLMs-from-scratch",
+    "canonical_full_name": "rasbt/LLMs-from-scratch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "1211139949",
+    "full_name": "tt-a1i/archify",
+    "canonical_full_name": "tt-a1i/archify",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "599547518",
+    "full_name": "vllm-project/vllm",
+    "canonical_full_name": "vllm-project/vllm",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "771302083",
+    "full_name": "OpenHands/OpenHands",
+    "canonical_full_name": "OpenHands/OpenHands",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "1385896447",
+    "full_name": "Ebony-Vinyl/dsh-our-free-model",
+    "canonical_full_name": "Ebony-Vinyl/dsh-our-free-model",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "262296122",
+    "full_name": "PaddlePaddle/PaddleOCR",
+    "canonical_full_name": "PaddlePaddle/PaddleOCR",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "1139971460",
+    "full_name": "rtk-ai/rtk",
+    "canonical_full_name": "rtk-ai/rtk",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "1052050442",
+    "full_name": "datawhalechina/hello-agents",
+    "canonical_full_name": "datawhalechina/hello-agents",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q2",
+    "repo_id": "798201435",
+    "full_name": "unclecode/crawl4ai",
+    "canonical_full_name": "unclecode/crawl4ai",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "937253475",
+    "full_name": "anthropics/claude-code",
+    "canonical_full_name": "anthropics/claude-code",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1211139949",
+    "full_name": "tt-a1i/archify",
+    "canonical_full_name": "tt-a1i/archify",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1277477208",
+    "full_name": "langchain-ai/openwiki",
+    "canonical_full_name": "langchain-ai/openwiki",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "838542536",
+    "full_name": "humanlayer/humanlayer",
+    "canonical_full_name": "humanlayer/humanlayer",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "997125912",
+    "full_name": "zilliztech/claude-context",
+    "canonical_full_name": "zilliztech/claude-context",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1225774688",
+    "full_name": "vercel-labs/deepsec",
+    "canonical_full_name": "vercel-labs/deepsec",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1021086512",
+    "full_name": "buildermethods/agent-os",
+    "canonical_full_name": "buildermethods/agent-os",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "846729675",
+    "full_name": "sourcebot-dev/sourcebot",
+    "canonical_full_name": "sourcebot-dev/sourcebot",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1248955957",
+    "full_name": "code-yeongyu/lazycodex",
+    "canonical_full_name": "code-yeongyu/lazycodex",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1197262207",
+    "full_name": "codeaashu/claude-code",
+    "canonical_full_name": "codeaashu/claude-code",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1327679001",
+    "full_name": "aoci-spec/aoci-code",
+    "canonical_full_name": "aoci-spec/aoci-code",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1316317581",
+    "full_name": "redhat-et/ripwire",
+    "canonical_full_name": "redhat-et/ripwire",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1197079556",
+    "full_name": "tanbiralam/claude-code",
+    "canonical_full_name": "tanbiralam/claude-code",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1177225364",
+    "full_name": "vercel-labs/lat.md",
+    "canonical_full_name": "vercel-labs/lat.md",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1295154902",
+    "full_name": "cosmtrek/mindwalk",
+    "canonical_full_name": "cosmtrek/mindwalk",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1202912730",
+    "full_name": "coleam00/claude-memory-compiler",
+    "canonical_full_name": "coleam00/claude-memory-compiler",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1178198291",
+    "full_name": "caliber-ai-org/ai-setup",
+    "canonical_full_name": "caliber-ai-org/ai-setup",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1235491525",
+    "full_name": "Mininglamp-OSS/octo-web",
+    "canonical_full_name": "Mininglamp-OSS/octo-web",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "872493611",
+    "full_name": "EuniAI/Prometheus",
+    "canonical_full_name": "EuniAI/Prometheus",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "960490922",
+    "full_name": "langwatch/scenario",
+    "canonical_full_name": "langwatch/scenario",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1212149375",
+    "full_name": "AlmanacCode/codealmanac",
+    "canonical_full_name": "AlmanacCode/codealmanac",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "352983353",
+    "full_name": "instadeepai/Mava",
+    "canonical_full_name": "instadeepai/Mava",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1374682325",
+    "full_name": "MichaelKinsy/PiG",
+    "canonical_full_name": "MichaelKinsy/PiG",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1343177267",
+    "full_name": "AxiomCodeAI/axiomcodegraph",
+    "canonical_full_name": "AxiomCodeAI/axiomcodegraph",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1163168741",
+    "full_name": "harshkedia177/axon",
+    "canonical_full_name": "harshkedia177/axon",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1022508659",
+    "full_name": "divar-ir/ai-doc-gen",
+    "canonical_full_name": "divar-ir/ai-doc-gen",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1032400350",
+    "full_name": "shotgun-sh/shotgun",
+    "canonical_full_name": "shotgun-sh/shotgun",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1204572994",
+    "full_name": "WoJiSama/skill-based-architecture",
+    "canonical_full_name": "WoJiSama/skill-based-architecture",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1332840481",
+    "full_name": "Sidiora-Labs/hyperfide-oss",
+    "canonical_full_name": "Sidiora-Labs/hyperfide-oss",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q3",
+    "repo_id": "1164951586",
+    "full_name": "steveclarke/real-world-rails",
+    "canonical_full_name": "steveclarke/real-world-rails",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q4",
+    "repo_id": "1167788341",
+    "full_name": "tirth8205/code-review-graph",
+    "canonical_full_name": "tirth8205/code-review-graph",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q4",
+    "repo_id": "1012480482",
+    "full_name": "coleam00/context-engineering-intro",
+    "canonical_full_name": "coleam00/context-engineering-intro",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q4",
+    "repo_id": "1316317581",
+    "full_name": "redhat-et/ripwire",
+    "canonical_full_name": "redhat-et/ripwire",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q4",
+    "repo_id": "784470957",
+    "full_name": "NVIDIA/RULER",
+    "canonical_full_name": "NVIDIA/RULER",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q4",
+    "repo_id": "1118099356",
+    "full_name": "0xranx/OpenContext",
+    "canonical_full_name": "0xranx/OpenContext",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q4",
+    "repo_id": "945243550",
+    "full_name": "TencentARC/VideoPainter",
+    "canonical_full_name": "TencentARC/VideoPainter",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q4",
+    "repo_id": "1242274559",
+    "full_name": "KirtiRamchandani/memory.cpp",
+    "canonical_full_name": "KirtiRamchandani/memory.cpp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q4",
+    "repo_id": "795577184",
+    "full_name": "backnotprop/prompt-tower",
+    "canonical_full_name": "backnotprop/prompt-tower",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q4",
+    "repo_id": "274472671",
+    "full_name": "zszszszsz/.config",
+    "canonical_full_name": "zszszszsz/.config",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q4",
+    "repo_id": "1051662726",
+    "full_name": "reposwarm/reposwarm",
+    "canonical_full_name": "reposwarm/reposwarm",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q4",
+    "repo_id": "750129892",
+    "full_name": "madtank/autogenstudio-skills",
+    "canonical_full_name": "madtank/autogenstudio-skills",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q5",
+    "repo_id": "1166102148",
+    "full_name": "DeusData/codebase-memory-mcp",
+    "canonical_full_name": "DeusData/codebase-memory-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q5",
+    "repo_id": "959473422",
+    "full_name": "The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge",
+    "canonical_full_name": "The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q5",
+    "repo_id": "1188997672",
+    "full_name": "zarazhangrui/codebase-to-course",
+    "canonical_full_name": "zarazhangrui/codebase-to-course",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q6",
+    "repo_id": "1026964974",
+    "full_name": "iflow-ai/iflow-cli",
+    "canonical_full_name": "iflow-ai/iflow-cli",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q6",
+    "repo_id": "1327679001",
+    "full_name": "aoci-spec/aoci-code",
+    "canonical_full_name": "aoci-spec/aoci-code",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q6",
+    "repo_id": "881680142",
+    "full_name": "ali-vilab/In-Context-LoRA",
+    "canonical_full_name": "ali-vilab/In-Context-LoRA",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q6",
+    "repo_id": "1280296384",
+    "full_name": "aakarim/OpenLore",
+    "canonical_full_name": "aakarim/OpenLore",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q6",
+    "repo_id": "1303494416",
+    "full_name": "yc-duan/fastctx",
+    "canonical_full_name": "yc-duan/fastctx",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q6",
+    "repo_id": "92865843",
+    "full_name": "vmbrasseur/Public_Speaking",
+    "canonical_full_name": "vmbrasseur/Public_Speaking",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q6",
+    "repo_id": "902041585",
+    "full_name": "modelcontextprotocol/quickstart-resources",
+    "canonical_full_name": "modelcontextprotocol/quickstart-resources",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S2-Q6",
+    "repo_id": "950338765",
+    "full_name": "johnhuang316/code-index-mcp",
+    "canonical_full_name": "johnhuang316/code-index-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q1",
+    "repo_id": "1241960226",
+    "full_name": "alibaba/open-code-review",
+    "canonical_full_name": "alibaba/open-code-review",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q1",
+    "repo_id": "1339271188",
+    "full_name": "0sec-labs/0security",
+    "canonical_full_name": "0sec-labs/0security",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1179264259",
+    "full_name": "garrytan/gstack",
+    "canonical_full_name": "garrytan/gstack",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1241960226",
+    "full_name": "alibaba/open-code-review",
+    "canonical_full_name": "alibaba/open-code-review",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1167788341",
+    "full_name": "tirth8205/code-review-graph",
+    "canonical_full_name": "tirth8205/code-review-graph",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "19620844",
+    "full_name": "ovity/octotree",
+    "canonical_full_name": "ovity/octotree",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "662766482",
+    "full_name": "The-PR-Agent/pr-agent",
+    "canonical_full_name": "The-PR-Agent/pr-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1123956658",
+    "full_name": "backnotprop/plannotator",
+    "canonical_full_name": "backnotprop/plannotator",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1156960719",
+    "full_name": "millionco/react-doctor",
+    "canonical_full_name": "millionco/react-doctor",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "130879558",
+    "full_name": "gitpod-io/gitpod",
+    "canonical_full_name": "gitpod-io/gitpod",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1184626912",
+    "full_name": "modem-dev/hunk",
+    "canonical_full_name": "modem-dev/hunk",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "71133469",
+    "full_name": "reviewdog/reviewdog",
+    "canonical_full_name": "reviewdog/reviewdog",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1168900408",
+    "full_name": "Gentleman-Programming/gentle-ai",
+    "canonical_full_name": "Gentleman-Programming/gentle-ai",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1186742994",
+    "full_name": "jnMetaCode/superpowers-zh",
+    "canonical_full_name": "jnMetaCode/superpowers-zh",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1060250338",
+    "full_name": "lintsinghua/DeepAudit",
+    "canonical_full_name": "lintsinghua/DeepAudit",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1314510108",
+    "full_name": "Tencent/LoopForge",
+    "canonical_full_name": "Tencent/LoopForge",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "43347873",
+    "full_name": "danger/danger",
+    "canonical_full_name": "danger/danger",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "66146807",
+    "full_name": "danger/danger-js",
+    "canonical_full_name": "danger/danger-js",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1250276806",
+    "full_name": "michael-denyer/pstack-claude",
+    "canonical_full_name": "michael-denyer/pstack-claude",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "119754321",
+    "full_name": "joho/awesome-code-review",
+    "canonical_full_name": "joho/awesome-code-review",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1130139388",
+    "full_name": "agavra/tuicr",
+    "canonical_full_name": "agavra/tuicr",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "681211986",
+    "full_name": "twinnydotdev/twinny",
+    "canonical_full_name": "twinnydotdev/twinny",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1234537369",
+    "full_name": "Gentleman-Programming/gentle-shell",
+    "canonical_full_name": "Gentleman-Programming/gentle-shell",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1270567918",
+    "full_name": "google/mantis",
+    "canonical_full_name": "google/mantis",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "134777298",
+    "full_name": "microsoft/vscode-pull-request-github",
+    "canonical_full_name": "microsoft/vscode-pull-request-github",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "15167051",
+    "full_name": "phpmetrics/PhpMetrics",
+    "canonical_full_name": "phpmetrics/PhpMetrics",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1316317581",
+    "full_name": "redhat-et/ripwire",
+    "canonical_full_name": "redhat-et/ripwire",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "31419036",
+    "full_name": "ajinabraham/nodejsscan",
+    "canonical_full_name": "ajinabraham/nodejsscan",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "663247362",
+    "full_name": "mattzcarey/shippie",
+    "canonical_full_name": "mattzcarey/shippie",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "145652047",
+    "full_name": "crev-dev/cargo-crev",
+    "canonical_full_name": "crev-dev/cargo-crev",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1122859216",
+    "full_name": "the-open-engine/zeroshot",
+    "canonical_full_name": "the-open-engine/zeroshot",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q3",
+    "repo_id": "1430513158",
+    "full_name": "morganlinton/BeautifulRust",
+    "canonical_full_name": "morganlinton/BeautifulRust",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q4",
+    "repo_id": "864708082",
+    "full_name": "Ahren09/AgentReview",
+    "canonical_full_name": "Ahren09/AgentReview",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S3-Q4",
+    "repo_id": "1154936789",
+    "full_name": "pbakaus/agent-reviews",
+    "canonical_full_name": "pbakaus/agent-reviews",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q3",
+    "repo_id": "1201476594",
+    "full_name": "career-ops-hq/career-ops",
+    "canonical_full_name": "career-ops-hq/career-ops",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q3",
+    "repo_id": "628172054",
+    "full_name": "emarco177/langchain-course",
+    "canonical_full_name": "emarco177/langchain-course",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q3",
+    "repo_id": "675952364",
+    "full_name": "AI-Citizen/SolidGPT",
+    "canonical_full_name": "AI-Citizen/SolidGPT",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q3",
+    "repo_id": "907283665",
+    "full_name": "bytedance/pasa",
+    "canonical_full_name": "bytedance/pasa",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q3",
+    "repo_id": "1039404321",
+    "full_name": "666ghj/DeepSearchAgent-Demo",
+    "canonical_full_name": "666ghj/DeepSearchAgent-Demo",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q3",
+    "repo_id": "1241152875",
+    "full_name": "pat-jj/harness-1",
+    "canonical_full_name": "pat-jj/harness-1",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q3",
+    "repo_id": "972930250",
+    "full_name": "pat-jj/s3",
+    "canonical_full_name": "pat-jj/s3",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q3",
+    "repo_id": "1177122791",
+    "full_name": "PolarSeeker/OpenSeeker",
+    "canonical_full_name": "PolarSeeker/OpenSeeker",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q3",
+    "repo_id": "935832790",
+    "full_name": "pat-jj/DeepRetrieval",
+    "canonical_full_name": "pat-jj/DeepRetrieval",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q3",
+    "repo_id": "1127013218",
+    "full_name": "facebookresearch/drzero",
+    "canonical_full_name": "facebookresearch/drzero",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q3",
+    "repo_id": "1032362388",
+    "full_name": "inclusionAI/ASearcher",
+    "canonical_full_name": "inclusionAI/ASearcher",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q3",
+    "repo_id": "730334347",
+    "full_name": "SciPhi-AI/agent-search",
+    "canonical_full_name": "SciPhi-AI/agent-search",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "600596928",
+    "full_name": "LibreChat-AI/LibreChat",
+    "canonical_full_name": "LibreChat-AI/LibreChat",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "608660982",
+    "full_name": "GaiZhenbiao/ChuanhuChatGPT",
+    "canonical_full_name": "GaiZhenbiao/ChuanhuChatGPT",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "1225178950",
+    "full_name": "anysearch-ai/anysearch-skill",
+    "canonical_full_name": "anysearch-ai/anysearch-skill",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "834688418",
+    "full_name": "InternLM/MindSearch",
+    "canonical_full_name": "InternLM/MindSearch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "625710399",
+    "full_name": "szczyglis-dev/py-gpt",
+    "canonical_full_name": "szczyglis-dev/py-gpt",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "1005553140",
+    "full_name": "Aas-ee/open-webSearch",
+    "canonical_full_name": "Aas-ee/open-webSearch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "1129245418",
+    "full_name": "nicobailon/pi-web-access",
+    "canonical_full_name": "nicobailon/pi-web-access",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "1222215394",
+    "full_name": "zhu1090093659/deepseek-pp",
+    "canonical_full_name": "zhu1090093659/deepseek-pp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "657380031",
+    "full_name": "karust/openserp",
+    "canonical_full_name": "karust/openserp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "742326880",
+    "full_name": "agents-flex/agents-flex",
+    "canonical_full_name": "agents-flex/agents-flex",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "1191930163",
+    "full_name": "1broseidon/ketch",
+    "canonical_full_name": "1broseidon/ketch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "1465801358",
+    "full_name": "SamuelZ12/research-sources",
+    "canonical_full_name": "SamuelZ12/research-sources",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "1218688296",
+    "full_name": "chainbase-labs/Agentkey",
+    "canonical_full_name": "chainbase-labs/Agentkey",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "1176838622",
+    "full_name": "ythx-101/ask-search",
+    "canonical_full_name": "ythx-101/ask-search",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "1126847916",
+    "full_name": "Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server",
+    "canonical_full_name": "Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S4-Q4",
+    "repo_id": "586233849",
+    "full_name": "Olney1/ChatGPT-OpenAI-Smart-Speaker",
+    "canonical_full_name": "Olney1/ChatGPT-OpenAI-Smart-Speaker",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q1",
+    "repo_id": "1086608189",
+    "full_name": "federicodeponte/opendraft",
+    "canonical_full_name": "federicodeponte/opendraft",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q1",
+    "repo_id": "950805672",
+    "full_name": "appautomaton/latex-arxiv-SKILL",
+    "canonical_full_name": "appautomaton/latex-arxiv-SKILL",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q1",
+    "repo_id": "1266067414",
+    "full_name": "wp-a/nature-academic-search",
+    "canonical_full_name": "wp-a/nature-academic-search",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q1",
+    "repo_id": "1245614371",
+    "full_name": "Socialpranker/deepdive",
+    "canonical_full_name": "Socialpranker/deepdive",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q1",
+    "repo_id": "1292263276",
+    "full_name": "KalarisLabs/research-agent-skills",
+    "canonical_full_name": "KalarisLabs/research-agent-skills",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q1",
+    "repo_id": "1334242984",
+    "full_name": "KaiWU5/Awesome-AI4AI",
+    "canonical_full_name": "KaiWU5/Awesome-AI4AI",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q1",
+    "repo_id": "1426246419",
+    "full_name": "junbolian/Academic-Humanizer",
+    "canonical_full_name": "junbolian/Academic-Humanizer",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "670526867",
+    "full_name": "GAIR-NLP/factool",
+    "canonical_full_name": "GAIR-NLP/factool",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1358978740",
+    "full_name": "superwesleyhys-ux/factcircuit",
+    "canonical_full_name": "superwesleyhys-ux/factcircuit",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "683066449",
+    "full_name": "IncarnaMind/IncarnaMind",
+    "canonical_full_name": "IncarnaMind/IncarnaMind",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "384448119",
+    "full_name": "Cartus/Automated-Fact-Checking-Resources",
+    "canonical_full_name": "Cartus/Automated-Fact-Checking-Resources",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1122958696",
+    "full_name": "jamditis/claude-skills-journalism",
+    "canonical_full_name": "jamditis/claude-skills-journalism",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "798041157",
+    "full_name": "ICTMCG/LLM-for-misinformation-research",
+    "canonical_full_name": "ICTMCG/LLM-for-misinformation-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1315919904",
+    "full_name": "sandbaseai/sandbase-skills",
+    "canonical_full_name": "sandbaseai/sandbase-skills",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1143280063",
+    "full_name": "MLT-OSS/FirstData",
+    "canonical_full_name": "MLT-OSS/FirstData",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1139128402",
+    "full_name": "Vladimir-Human/humanizer-ru",
+    "canonical_full_name": "Vladimir-Human/humanizer-ru",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "891570122",
+    "full_name": "paulpogoda/OSINT-for-countries-V2.0-MOVED-",
+    "canonical_full_name": "paulpogoda/OSINT-for-countries-V2.0-MOVED-",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "135692620",
+    "full_name": "paraboul/mapchecking",
+    "canonical_full_name": "paraboul/mapchecking",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1313843554",
+    "full_name": "SerhiiKorniienko/bullshit-detector",
+    "canonical_full_name": "SerhiiKorniienko/bullshit-detector",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "712501981",
+    "full_name": "talreiss/FACTOR",
+    "canonical_full_name": "talreiss/FACTOR",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "61411623",
+    "full_name": "meedan/check",
+    "canonical_full_name": "meedan/check",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "75948665",
+    "full_name": "cofacts/rumors-api",
+    "canonical_full_name": "cofacts/rumors-api",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1370574585",
+    "full_name": "MatheusBomtempo/JornAI",
+    "canonical_full_name": "MatheusBomtempo/JornAI",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "985932597",
+    "full_name": "BharathxD/ClaimeAI",
+    "canonical_full_name": "BharathxD/ClaimeAI",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1415955954",
+    "full_name": "stanGSA/ZhiMing",
+    "canonical_full_name": "stanGSA/ZhiMing",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1230579759",
+    "full_name": "Yaogui415/newsflow-oss",
+    "canonical_full_name": "Yaogui415/newsflow-oss",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1189411978",
+    "full_name": "fabio-rovai/brain-in-the-fish",
+    "canonical_full_name": "fabio-rovai/brain-in-the-fish",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1242551488",
+    "full_name": "zoharbabin/web-researcher-mcp",
+    "canonical_full_name": "zoharbabin/web-researcher-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "295778303",
+    "full_name": "nguyenvo09/EMNLP2020",
+    "canonical_full_name": "nguyenvo09/EMNLP2020",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "75942611",
+    "full_name": "cofacts/rumors-site",
+    "canonical_full_name": "cofacts/rumors-site",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "107915893",
+    "full_name": "CaptainFact/captain-fact-frontend",
+    "canonical_full_name": "CaptainFact/captain-fact-frontend",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "188158157",
+    "full_name": "utaresearch/claimbuster-spotter",
+    "canonical_full_name": "utaresearch/claimbuster-spotter",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "70071438",
+    "full_name": "cofacts/rumors-line-bot",
+    "canonical_full_name": "cofacts/rumors-line-bot",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "807782929",
+    "full_name": "DAVID-NGUYEN-S16/SemViQA",
+    "canonical_full_name": "DAVID-NGUYEN-S16/SemViQA",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1334924880",
+    "full_name": "xiehuan123/dsh-deepread",
+    "canonical_full_name": "xiehuan123/dsh-deepread",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1191564704",
+    "full_name": "buriedsignals/spotlight",
+    "canonical_full_name": "buriedsignals/spotlight",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S5-Q3",
+    "repo_id": "1255841208",
+    "full_name": "AlekseiUL/hermes-researcher-agent",
+    "canonical_full_name": "AlekseiUL/hermes-researcher-agent",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "942771284",
+    "full_name": "github/github-mcp-server",
+    "canonical_full_name": "github/github-mcp-server",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "956842312",
+    "full_name": "idosal/git-mcp",
+    "canonical_full_name": "idosal/git-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "10353211",
+    "full_name": "kucherenko/jscpd",
+    "canonical_full_name": "kucherenko/jscpd",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "1401219750",
+    "full_name": "openqodex/openqodex",
+    "canonical_full_name": "openqodex/openqodex",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "1155123554",
+    "full_name": "affaan-m/agentshield",
+    "canonical_full_name": "affaan-m/agentshield",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "1171656857",
+    "full_name": "justrach/codedb",
+    "canonical_full_name": "justrach/codedb",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "665114665",
+    "full_name": "codingstella/Lightswind-UI-Library",
+    "canonical_full_name": "codingstella/Lightswind-UI-Library",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "1467769720",
+    "full_name": "erkamyaman/safe-anything",
+    "canonical_full_name": "erkamyaman/safe-anything",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "1165625901",
+    "full_name": "mnemox-ai/idea-reality-mcp",
+    "canonical_full_name": "mnemox-ai/idea-reality-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "1299249091",
+    "full_name": "Aletheore/Aletheore",
+    "canonical_full_name": "Aletheore/Aletheore",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "1153049920",
+    "full_name": "infragate/capa",
+    "canonical_full_name": "infragate/capa",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "1410747188",
+    "full_name": "LumaryLabsLLC/muxin",
+    "canonical_full_name": "LumaryLabsLLC/muxin",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "1126847916",
+    "full_name": "Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server",
+    "canonical_full_name": "Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "945121885",
+    "full_name": "spences10/mcp-omnisearch",
+    "canonical_full_name": "spences10/mcp-omnisearch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "996866838",
+    "full_name": "proxy-intell/facebook-ads-library-mcp",
+    "canonical_full_name": "proxy-intell/facebook-ads-library-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "903643338",
+    "full_name": "adhikasp/mcp-git-ingest",
+    "canonical_full_name": "adhikasp/mcp-git-ingest",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "1016191343",
+    "full_name": "coleam00/remote-mcp-server-with-auth",
+    "canonical_full_name": "coleam00/remote-mcp-server-with-auth",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "955846315",
+    "full_name": "skills/integrate-mcp-with-copilot",
+    "canonical_full_name": "skills/integrate-mcp-with-copilot",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "1154772973",
+    "full_name": "codeofaxel/Kiln",
+    "canonical_full_name": "codeofaxel/Kiln",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "1117801875",
+    "full_name": "SCStelz/security-investigator",
+    "canonical_full_name": "SCStelz/security-investigator",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q1",
+    "repo_id": "947456242",
+    "full_name": "lostintangent/gistpad-mcp",
+    "canonical_full_name": "lostintangent/gistpad-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1284653133",
+    "full_name": "xerj-org/xerj",
+    "canonical_full_name": "xerj-org/xerj",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1171656857",
+    "full_name": "justrach/codedb",
+    "canonical_full_name": "justrach/codedb",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1019972614",
+    "full_name": "kimsungwhee/apple-docs-mcp",
+    "canonical_full_name": "kimsungwhee/apple-docs-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1375735725",
+    "full_name": "INSANE0777/Awwwards-mcp",
+    "canonical_full_name": "INSANE0777/Awwwards-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "950338765",
+    "full_name": "johnhuang316/code-index-mcp",
+    "canonical_full_name": "johnhuang316/code-index-mcp",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1151221822",
+    "full_name": "0xK3vin/MegaMemory",
+    "canonical_full_name": "0xK3vin/MegaMemory",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1358571386",
+    "full_name": "okf-memory/okf-agent-memory",
+    "canonical_full_name": "okf-memory/okf-agent-memory",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1176838622",
+    "full_name": "ythx-101/ask-search",
+    "canonical_full_name": "ythx-101/ask-search",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "994165011",
+    "full_name": "Muvon/octocode",
+    "canonical_full_name": "Muvon/octocode",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1027211793",
+    "full_name": "Piebald-AI/gemini-cli-desktop",
+    "canonical_full_name": "Piebald-AI/gemini-cli-desktop",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1222444230",
+    "full_name": "elara-labs/code-context-engine",
+    "canonical_full_name": "elara-labs/code-context-engine",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1087106485",
+    "full_name": "shinpr/mcp-local-rag",
+    "canonical_full_name": "shinpr/mcp-local-rag",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1126847916",
+    "full_name": "Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server",
+    "canonical_full_name": "Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1150645924",
+    "full_name": "lyonzin/knowledge-rag",
+    "canonical_full_name": "lyonzin/knowledge-rag",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1410331061",
+    "full_name": "ClickHouse/loom",
+    "canonical_full_name": "ClickHouse/loom",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1050113514",
+    "full_name": "Wildcard-Official/deepcontext-mcp",
+    "canonical_full_name": "Wildcard-Official/deepcontext-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1176053228",
+    "full_name": "Silung/scholar-search-mcp",
+    "canonical_full_name": "Silung/scholar-search-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1123397717",
+    "full_name": "introfini/ZotSeek",
+    "canonical_full_name": "introfini/ZotSeek",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1079782890",
+    "full_name": "apiguru-app/amazon-scraper-v2",
+    "canonical_full_name": "apiguru-app/amazon-scraper-v2",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1096945518",
+    "full_name": "RobThePCGuy/Claude-Patent-Creator",
+    "canonical_full_name": "RobThePCGuy/Claude-Patent-Creator",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1117061614",
+    "full_name": "Hmbown/aleph",
+    "canonical_full_name": "Hmbown/aleph",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1151491655",
+    "full_name": "yoloshii/ClawMem",
+    "canonical_full_name": "yoloshii/ClawMem",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1123526917",
+    "full_name": "omar-haris/smart-coding-mcp",
+    "canonical_full_name": "omar-haris/smart-coding-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "902513820",
+    "full_name": "w0h1v/mcp-shodan",
+    "canonical_full_name": "w0h1v/mcp-shodan",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1019286537",
+    "full_name": "Vvkmnn/claude-historian-mcp",
+    "canonical_full_name": "Vvkmnn/claude-historian-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1411641425",
+    "full_name": "escape9th/x-post-reader",
+    "canonical_full_name": "escape9th/x-post-reader",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1311945816",
+    "full_name": "daviddme/tradingview-indicator-search-mcp-server",
+    "canonical_full_name": "daviddme/tradingview-indicator-search-mcp-server",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1094557569",
+    "full_name": "neilberkman/ccrider",
+    "canonical_full_name": "neilberkman/ccrider",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "1052193924",
+    "full_name": "pardeike/DecompilerServer",
+    "canonical_full_name": "pardeike/DecompilerServer",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q2",
+    "repo_id": "909671113",
+    "full_name": "ChanMeng666/server-google-news",
+    "canonical_full_name": "ChanMeng666/server-google-news",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "942771284",
+    "full_name": "github/github-mcp-server",
+    "canonical_full_name": "github/github-mcp-server",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1078319457",
+    "full_name": "yusufkaraaslan/Skill_Seekers",
+    "canonical_full_name": "yusufkaraaslan/Skill_Seekers",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1453006141",
+    "full_name": "XinaTian/MROffice",
+    "canonical_full_name": "XinaTian/MROffice",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "944080744",
+    "full_name": "pipeshub-ai/pipeshub-ai",
+    "canonical_full_name": "pipeshub-ai/pipeshub-ai",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1163183284",
+    "full_name": "777genius/agent-teams-ai",
+    "canonical_full_name": "777genius/agent-teams-ai",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1415214046",
+    "full_name": "zhuyansen/new-term-radar",
+    "canonical_full_name": "zhuyansen/new-term-radar",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "665114665",
+    "full_name": "codingstella/Lightswind-UI-Library",
+    "canonical_full_name": "codingstella/Lightswind-UI-Library",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1165625901",
+    "full_name": "mnemox-ai/idea-reality-mcp",
+    "canonical_full_name": "mnemox-ai/idea-reality-mcp",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1299249091",
+    "full_name": "Aletheore/Aletheore",
+    "canonical_full_name": "Aletheore/Aletheore",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1153049920",
+    "full_name": "infragate/capa",
+    "canonical_full_name": "infragate/capa",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "929106945",
+    "full_name": "gitranks/gitranks-ui",
+    "canonical_full_name": "gitranks/gitranks-ui",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "997438135",
+    "full_name": "SPThole/CoexistAI",
+    "canonical_full_name": "SPThole/CoexistAI",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "934139122",
+    "full_name": "VikashLoomba/copilot-mcp",
+    "canonical_full_name": "VikashLoomba/copilot-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1126847916",
+    "full_name": "Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server",
+    "canonical_full_name": "Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "996866838",
+    "full_name": "proxy-intell/facebook-ads-library-mcp",
+    "canonical_full_name": "proxy-intell/facebook-ads-library-mcp",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1051546963",
+    "full_name": "bibinprathap/VeritasGraph",
+    "canonical_full_name": "bibinprathap/VeritasGraph",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1154772973",
+    "full_name": "codeofaxel/Kiln",
+    "canonical_full_name": "codeofaxel/Kiln",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "947456242",
+    "full_name": "lostintangent/gistpad-mcp",
+    "canonical_full_name": "lostintangent/gistpad-mcp",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1004637328",
+    "full_name": "trypeggy/instagram_dm_mcp",
+    "canonical_full_name": "trypeggy/instagram_dm_mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1184985376",
+    "full_name": "crisnahine/rails-ai-context",
+    "canonical_full_name": "crisnahine/rails-ai-context",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1077591800",
+    "full_name": "Intina47/context-sync",
+    "canonical_full_name": "Intina47/context-sync",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1207055417",
+    "full_name": "shashankswe2020-ux/whoop-mcp",
+    "canonical_full_name": "shashankswe2020-ux/whoop-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1292778431",
+    "full_name": "trahloff/Aldine",
+    "canonical_full_name": "trahloff/Aldine",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "181346085",
+    "full_name": "hlaueriksson/GEmojiSharp",
+    "canonical_full_name": "hlaueriksson/GEmojiSharp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "972374392",
+    "full_name": "Azure/aks-mcp",
+    "canonical_full_name": "Azure/aks-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "965584852",
+    "full_name": "ktr0731/go-mcp",
+    "canonical_full_name": "ktr0731/go-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "945395426",
+    "full_name": "puravparab/Gitingest-MCP",
+    "canonical_full_name": "puravparab/Gitingest-MCP",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1094557569",
+    "full_name": "neilberkman/ccrider",
+    "canonical_full_name": "neilberkman/ccrider",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "1438094455",
+    "full_name": "auscaster/silvertongue",
+    "canonical_full_name": "auscaster/silvertongue",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q3",
+    "repo_id": "903027325",
+    "full_name": "kunwarVivek/mcp-github-project-manager",
+    "canonical_full_name": "kunwarVivek/mcp-github-project-manager",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q4",
+    "repo_id": "942771284",
+    "full_name": "github/github-mcp-server",
+    "canonical_full_name": "github/github-mcp-server",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q4",
+    "repo_id": "1192275863",
+    "full_name": "JiaboLi-GitHub/renderdoc-mcp",
+    "canonical_full_name": "JiaboLi-GitHub/renderdoc-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q4",
+    "repo_id": "1114078059",
+    "full_name": "github/gh-aw-mcpg",
+    "canonical_full_name": "github/gh-aw-mcpg",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q4",
+    "repo_id": "903027325",
+    "full_name": "kunwarVivek/mcp-github-project-manager",
+    "canonical_full_name": "kunwarVivek/mcp-github-project-manager",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1200597263",
+    "full_name": "Graphify-Labs/graphify",
+    "canonical_full_name": "Graphify-Labs/graphify",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1284653133",
+    "full_name": "xerj-org/xerj",
+    "canonical_full_name": "xerj-org/xerj",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "997125912",
+    "full_name": "zilliztech/claude-context",
+    "canonical_full_name": "zilliztech/claude-context",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "41288708",
+    "full_name": "sourcegraph/sourcegraph-public-snapshot",
+    "canonical_full_name": "sourcegraph/sourcegraph-public-snapshot",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "653574784",
+    "full_name": "sweepai/sweep",
+    "canonical_full_name": "sweepai/sweep",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1202937420",
+    "full_name": "MinishLab/semble",
+    "canonical_full_name": "MinishLab/semble",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "895291604",
+    "full_name": "exa-labs/exa-mcp-server",
+    "canonical_full_name": "exa-labs/exa-mcp-server",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1295987763",
+    "full_name": "zvec-ai/zvec-grep",
+    "canonical_full_name": "zvec-ai/zvec-grep",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "846729675",
+    "full_name": "sourcebot-dev/sourcebot",
+    "canonical_full_name": "sourcebot-dev/sourcebot",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "263442622",
+    "full_name": "openrewrite/rewrite",
+    "canonical_full_name": "openrewrite/rewrite",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "183980799",
+    "full_name": "Genivia/ugrep",
+    "canonical_full_name": "Genivia/ugrep",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1388482474",
+    "full_name": "dzhng/jevgrep",
+    "canonical_full_name": "dzhng/jevgrep",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1146989733",
+    "full_name": "cocoindex-io/cocoindex-code",
+    "canonical_full_name": "cocoindex-io/cocoindex-code",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1316317581",
+    "full_name": "redhat-et/ripwire",
+    "canonical_full_name": "redhat-et/ripwire",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1131085323",
+    "full_name": "yoanbernabeu/grepai",
+    "canonical_full_name": "yoanbernabeu/grepai",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "13949084",
+    "full_name": "yinwang0/pysonar2",
+    "canonical_full_name": "yinwang0/pysonar2",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1099636778",
+    "full_name": "study8677/repobrain",
+    "canonical_full_name": "study8677/repobrain",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "656242004",
+    "full_name": "kantord/SeaGOAT",
+    "canonical_full_name": "kantord/SeaGOAT",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "996813130",
+    "full_name": "bgauryy/octocode",
+    "canonical_full_name": "bgauryy/octocode",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1055231617",
+    "full_name": "Jakedismo/codegraph-rust",
+    "canonical_full_name": "Jakedismo/codegraph-rust",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1343177267",
+    "full_name": "AxiomCodeAI/axiomcodegraph",
+    "canonical_full_name": "AxiomCodeAI/axiomcodegraph",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "8200155",
+    "full_name": "ruben2020/codequery",
+    "canonical_full_name": "ruben2020/codequery",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1025852881",
+    "full_name": "bartolli/codanna",
+    "canonical_full_name": "bartolli/codanna",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "943383028",
+    "full_name": "probelabs/probe",
+    "canonical_full_name": "probelabs/probe",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "680849474",
+    "full_name": "aorwall/moatless-tools",
+    "canonical_full_name": "aorwall/moatless-tools",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "116831185",
+    "full_name": "OpenGenus/quark",
+    "canonical_full_name": "OpenGenus/quark",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1418870464",
+    "full_name": "Graphicle-AI/graphicle",
+    "canonical_full_name": "Graphicle-AI/graphicle",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1127844060",
+    "full_name": "marcoaapfortes/Mantic.sh",
+    "canonical_full_name": "marcoaapfortes/Mantic.sh",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "994165011",
+    "full_name": "Muvon/octocode",
+    "canonical_full_name": "Muvon/octocode",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S6-Q5",
+    "repo_id": "1401239862",
+    "full_name": "data-goblin/claude-code-filetree",
+    "canonical_full_name": "data-goblin/claude-code-filetree",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q2",
+    "repo_id": "878243150",
+    "full_name": "inferablehq/inferable",
+    "canonical_full_name": "inferablehq/inferable",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1147094660",
+    "full_name": "HKUDS/nanobot",
+    "canonical_full_name": "HKUDS/nanobot",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "822604462",
+    "full_name": "666ghj/BettaFish",
+    "canonical_full_name": "666ghj/BettaFish",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1216785679",
+    "full_name": "esengine/DeepSeek-Reasonix",
+    "canonical_full_name": "esengine/DeepSeek-Reasonix",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "221654678",
+    "full_name": "deepset-ai/haystack",
+    "canonical_full_name": "deepset-ai/haystack",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1003143578",
+    "full_name": "NirDiamant/agents-towards-production",
+    "canonical_full_name": "NirDiamant/agents-towards-production",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "818331198",
+    "full_name": "pydantic/pydantic-ai",
+    "canonical_full_name": "pydantic/pydantic-ai",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1155576139",
+    "full_name": "rocketride-org/rocketride-server",
+    "canonical_full_name": "rocketride-org/rocketride-server",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1166139870",
+    "full_name": "RightNow-AI/openfang",
+    "canonical_full_name": "RightNow-AI/openfang",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1028492186",
+    "full_name": "eigent-ai/eigent",
+    "canonical_full_name": "eigent-ai/eigent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1266212515",
+    "full_name": "omnigent-ai/omnigent",
+    "canonical_full_name": "omnigent-ai/omnigent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1132431999",
+    "full_name": "aden-hive/hive",
+    "canonical_full_name": "aden-hive/hive",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "983715534",
+    "full_name": "strands-agents/harness-sdk",
+    "canonical_full_name": "strands-agents/harness-sdk",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1147063571",
+    "full_name": "EvoMap/evolver",
+    "canonical_full_name": "EvoMap/evolver",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1033873680",
+    "full_name": "MiroMindAI/MiroThinker",
+    "canonical_full_name": "MiroMindAI/MiroThinker",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "806192576",
+    "full_name": "Upsonic/Upsonic",
+    "canonical_full_name": "Upsonic/Upsonic",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1179959183",
+    "full_name": "BuilderIO/agent-native",
+    "canonical_full_name": "BuilderIO/agent-native",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1197656406",
+    "full_name": "open-multi-agent/open-multi-agent",
+    "canonical_full_name": "open-multi-agent/open-multi-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1171111467",
+    "full_name": "microsoft/agent-governance-toolkit",
+    "canonical_full_name": "microsoft/agent-governance-toolkit",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1062297179",
+    "full_name": "agentscope-ai/agentscope-java",
+    "canonical_full_name": "agentscope-ai/agentscope-java",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "900577388",
+    "full_name": "crestalnetwork/intentkit",
+    "canonical_full_name": "crestalnetwork/intentkit",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1144764199",
+    "full_name": "didilili/ai-agents-from-zero",
+    "canonical_full_name": "didilili/ai-agents-from-zero",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "922406522",
+    "full_name": "rllm-org/rllm",
+    "canonical_full_name": "rllm-org/rllm",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1178833585",
+    "full_name": "iflytek/skillhub",
+    "canonical_full_name": "iflytek/skillhub",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "886912514",
+    "full_name": "ag2ai/ag2",
+    "canonical_full_name": "ag2ai/ag2",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1204451436",
+    "full_name": "alchaincyf/hermes-agent-orange-book",
+    "canonical_full_name": "alchaincyf/hermes-agent-orange-book",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1329163060",
+    "full_name": "HarnessRouter/harnessrouter",
+    "canonical_full_name": "HarnessRouter/harnessrouter",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "1041920680",
+    "full_name": "TencentCloudADP/youtu-agent",
+    "canonical_full_name": "TencentCloudADP/youtu-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "110795721",
+    "full_name": "kungfu-systems/kungfu",
+    "canonical_full_name": "kungfu-systems/kungfu",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "924568745",
+    "full_name": "crmne/ruby_llm",
+    "canonical_full_name": "crmne/ruby_llm",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q3",
+    "repo_id": "918778709",
+    "full_name": "evalstate/fast-agent",
+    "canonical_full_name": "evalstate/fast-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "1183888342",
+    "full_name": "stablyai/orca",
+    "canonical_full_name": "stablyai/orca",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "1108837393",
+    "full_name": "code-yeongyu/oh-my-openagent",
+    "canonical_full_name": "code-yeongyu/oh-my-openagent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "33884891",
+    "full_name": "apache/airflow",
+    "canonical_full_name": "apache/airflow",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "552877440",
+    "full_name": "juspay/hyperswitch",
+    "canonical_full_name": "juspay/hyperswitch",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "15045751",
+    "full_name": "docker/compose",
+    "canonical_full_name": "docker/compose",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "42455934",
+    "full_name": "statelyai/xstate",
+    "canonical_full_name": "statelyai/xstate",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "204164353",
+    "full_name": "kestra-io/kestra",
+    "canonical_full_name": "kestra-io/kestra",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "957658915",
+    "full_name": "humanlayer/12-factor-agents",
+    "canonical_full_name": "humanlayer/12-factor-agents",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "1075381375",
+    "full_name": "getpaseo/paseo",
+    "canonical_full_name": "getpaseo/paseo",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "221654678",
+    "full_name": "deepset-ai/haystack",
+    "canonical_full_name": "deepset-ai/haystack",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "26337322",
+    "full_name": "rancher/rancher",
+    "canonical_full_name": "rancher/rancher",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "139199684",
+    "full_name": "PrefectHQ/prefect",
+    "canonical_full_name": "PrefectHQ/prefect",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "240315046",
+    "full_name": "jina-ai/serve",
+    "canonical_full_name": "jina-ai/serve",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "460914281",
+    "full_name": "Avaiga/taipy",
+    "canonical_full_name": "Avaiga/taipy",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "488804911",
+    "full_name": "windmill-labs/windmill",
+    "canonical_full_name": "windmill-labs/windmill",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "916009087",
+    "full_name": "rowboatlabs/rowboat",
+    "canonical_full_name": "rowboatlabs/rowboat",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "1080370450",
+    "full_name": "ParadevAI/Paradev",
+    "canonical_full_name": "ParadevAI/Paradev",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "1164832776",
+    "full_name": "cft0808/edict",
+    "canonical_full_name": "cft0808/edict",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "572570113",
+    "full_name": "triggerdotdev/trigger.dev",
+    "canonical_full_name": "triggerdotdev/trigger.dev",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "131619646",
+    "full_name": "dagster-io/dagster",
+    "canonical_full_name": "dagster-io/dagster",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "1156994049",
+    "full_name": "OrchestratorInc/agent-orchestrator",
+    "canonical_full_name": "OrchestratorInc/agent-orchestrator",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "173335706",
+    "full_name": "apache/dolphinscheduler",
+    "canonical_full_name": "apache/dolphinscheduler",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "684031003",
+    "full_name": "dataelement/bisheng",
+    "canonical_full_name": "dataelement/bisheng",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "56728437",
+    "full_name": "docker-archive-public/docker.labs",
+    "canonical_full_name": "docker-archive-public/docker.labs",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "1060001762",
+    "full_name": "iflytek/astron-agent",
+    "canonical_full_name": "iflytek/astron-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "493014338",
+    "full_name": "mage-ai/mage-ai",
+    "canonical_full_name": "mage-ai/mage-ai",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "220546758",
+    "full_name": "kubernetes-sigs/headlamp",
+    "canonical_full_name": "kubernetes-sigs/headlamp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "309820286",
+    "full_name": "fleetdm/fleet",
+    "canonical_full_name": "fleetdm/fleet",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "14160461",
+    "full_name": "infobyte/faraday",
+    "canonical_full_name": "infobyte/faraday",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q5",
+    "repo_id": "886774",
+    "full_name": "rundeck/rundeck",
+    "canonical_full_name": "rundeck/rundeck",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "1073224795",
+    "full_name": "obra/superpowers",
+    "canonical_full_name": "obra/superpowers",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "552661142",
+    "full_name": "langchain-ai/langchain",
+    "canonical_full_name": "langchain-ai/langchain",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "660551251",
+    "full_name": "FoundationAgents/MetaGPT",
+    "canonical_full_name": "FoundationAgents/MetaGPT",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "680120071",
+    "full_name": "microsoft/autogen",
+    "canonical_full_name": "microsoft/autogen",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "710601088",
+    "full_name": "crewAIInc/crewAI",
+    "canonical_full_name": "crewAIInc/crewAI",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "575865240",
+    "full_name": "AstrBotDevs/AstrBot",
+    "canonical_full_name": "AstrBotDevs/AstrBot",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "204086862",
+    "full_name": "streamlit/streamlit",
+    "canonical_full_name": "streamlit/streamlit",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "676672661",
+    "full_name": "langchain-ai/langgraph",
+    "canonical_full_name": "langchain-ai/langgraph",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "234739976",
+    "full_name": "medusajs/medusa",
+    "canonical_full_name": "medusajs/medusa",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "1166506614",
+    "full_name": "mukul975/Anthropic-Cybersecurity-Skills",
+    "canonical_full_name": "mukul975/Anthropic-Cybersecurity-Skills",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "1203558071",
+    "full_name": "TencentCloud/TencentDB-Agent-Memory",
+    "canonical_full_name": "TencentCloud/TencentDB-Agent-Memory",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "946380199",
+    "full_name": "openai/openai-agents-python",
+    "canonical_full_name": "openai/openai-agents-python",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "839037098",
+    "full_name": "mastra-ai/mastra",
+    "canonical_full_name": "mastra-ai/mastra",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "957658915",
+    "full_name": "humanlayer/12-factor-agents",
+    "canonical_full_name": "humanlayer/12-factor-agents",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "221654678",
+    "full_name": "deepset-ai/haystack",
+    "canonical_full_name": "deepset-ai/haystack",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "1112189620",
+    "full_name": "zai-org/Open-AutoGLM",
+    "canonical_full_name": "zai-org/Open-AutoGLM",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "29217054",
+    "full_name": "micro/go-micro",
+    "canonical_full_name": "micro/go-micro",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "761974775",
+    "full_name": "openai/swarm",
+    "canonical_full_name": "openai/swarm",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "1177608268",
+    "full_name": "wanshuiyin/Auto-claude-code-research-in-sleep",
+    "canonical_full_name": "wanshuiyin/Auto-claude-code-research-in-sleep",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "812975380",
+    "full_name": "agent0ai/agent-zero",
+    "canonical_full_name": "agent0ai/agent-zero",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "826170402",
+    "full_name": "elizaOS/eliza",
+    "canonical_full_name": "elizaOS/eliza",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "1063641074",
+    "full_name": "a2ui-project/a2ui",
+    "canonical_full_name": "a2ui-project/a2ui",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "1222953295",
+    "full_name": "NVIDIA/auto-ontology",
+    "canonical_full_name": "NVIDIA/auto-ontology",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "615510678",
+    "full_name": "camel-ai/camel",
+    "canonical_full_name": "camel-ai/camel",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "640182997",
+    "full_name": "TransformerOptimus/SuperAGI",
+    "canonical_full_name": "TransformerOptimus/SuperAGI",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "736272311",
+    "full_name": "pipecat-ai/pipecat",
+    "canonical_full_name": "pipecat-ai/pipecat",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "1203777920",
+    "full_name": "xbtlin/ai-berkshire",
+    "canonical_full_name": "xbtlin/ai-berkshire",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "694939378",
+    "full_name": "QwenLM/Qwen-Agent",
+    "canonical_full_name": "QwenLM/Qwen-Agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "607013954",
+    "full_name": "GreyDGL/PentestGPT",
+    "canonical_full_name": "GreyDGL/PentestGPT",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S7-Q6",
+    "repo_id": "847717439",
+    "full_name": "raga-ai-hub/RagaAI-Catalyst",
+    "canonical_full_name": "raga-ai-hub/RagaAI-Catalyst",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1174682625",
+    "full_name": "ferdinandobons/startup-skill",
+    "canonical_full_name": "ferdinandobons/startup-skill",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "7215845",
+    "full_name": "unifapi-agent/agents",
+    "canonical_full_name": "unifapi-agent/agents",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1202950316",
+    "full_name": "bcefghj/competitive-intelligence-multi-agent",
+    "canonical_full_name": "bcefghj/competitive-intelligence-multi-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1352961282",
+    "full_name": "skyf0xx/gambit",
+    "canonical_full_name": "skyf0xx/gambit",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1100678154",
+    "full_name": "hajdu-patrik/MIGT2025-BME-Competition_JAVA",
+    "canonical_full_name": "hajdu-patrik/MIGT2025-BME-Competition_JAVA",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1085366027",
+    "full_name": "Viabled-Edge/ai-citation-agent",
+    "canonical_full_name": "Viabled-Edge/ai-citation-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1133584889",
+    "full_name": "Datakult0r/competitive-intelligence-agent",
+    "canonical_full_name": "Datakult0r/competitive-intelligence-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1233291252",
+    "full_name": "thethclup/ReplyRoyal",
+    "canonical_full_name": "thethclup/ReplyRoyal",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "417054032",
+    "full_name": "alecfilios/Training-Intelligent-game-Agents-through-Competitive-Reinforcement-Learning",
+    "canonical_full_name": "alecfilios/Training-Intelligent-game-Agents-through-Competitive-Reinforcement-Learning",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1342172926",
+    "full_name": "ejfxgit2025/AURA-ARENA",
+    "canonical_full_name": "ejfxgit2025/AURA-ARENA",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1293805057",
+    "full_name": "warpdotdev/competitive-intelligence-agent-oss",
+    "canonical_full_name": "warpdotdev/competitive-intelligence-agent-oss",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1322284839",
+    "full_name": "vetrns/Kestrel",
+    "canonical_full_name": "vetrns/Kestrel",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1303854941",
+    "full_name": "lu90/industry-research-skill",
+    "canonical_full_name": "lu90/industry-research-skill",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1437961234",
+    "full_name": "Paraschamoli/RivalRadar",
+    "canonical_full_name": "Paraschamoli/RivalRadar",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1049693391",
+    "full_name": "ahmedabdulghany7/Competitive-Intelligence-Multi-Agent-System",
+    "canonical_full_name": "ahmedabdulghany7/Competitive-Intelligence-Multi-Agent-System",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1186143110",
+    "full_name": "WwaitW/competitor-intel",
+    "canonical_full_name": "WwaitW/competitor-intel",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1296909385",
+    "full_name": "aws-samples/sample-agentic-retail-dynamic-pricing-demo",
+    "canonical_full_name": "aws-samples/sample-agentic-retail-dynamic-pricing-demo",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1170583058",
+    "full_name": "serpapi/competitive-intelligence-agent",
+    "canonical_full_name": "serpapi/competitive-intelligence-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1271161711",
+    "full_name": "dungnotnull/market-intelligence-agent",
+    "canonical_full_name": "dungnotnull/market-intelligence-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1271558114",
+    "full_name": "sabahudin-web/competitive-intelligence-radar",
+    "canonical_full_name": "sabahudin-web/competitive-intelligence-radar",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1103401253",
+    "full_name": "ajeetraina/competitive-repricing-agent-mcp",
+    "canonical_full_name": "ajeetraina/competitive-repricing-agent-mcp",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1177130516",
+    "full_name": "ferdinandobons/startup-skill-examples",
+    "canonical_full_name": "ferdinandobons/startup-skill-examples",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1199460393",
+    "full_name": "djwesterfield/digital-marketing-agents1.0",
+    "canonical_full_name": "djwesterfield/digital-marketing-agents1.0",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1118212297",
+    "full_name": "Sayan-CtrlZ/PharmaPilot",
+    "canonical_full_name": "Sayan-CtrlZ/PharmaPilot",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1327545483",
+    "full_name": "abhinavharbola/competitive-intelligence-agent",
+    "canonical_full_name": "abhinavharbola/competitive-intelligence-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1258608379",
+    "full_name": "gokborayilmaz/competitor-analysis-agent",
+    "canonical_full_name": "gokborayilmaz/competitor-analysis-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1219186676",
+    "full_name": "adologyai/content-intelligence-plugin",
+    "canonical_full_name": "adologyai/content-intelligence-plugin",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1159972225",
+    "full_name": "Superlines/aeo-agent",
+    "canonical_full_name": "Superlines/aeo-agent",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1249327522",
+    "full_name": "X32Studio/Argus",
+    "canonical_full_name": "X32Studio/Argus",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q3",
+    "repo_id": "1191738003",
+    "full_name": "Ewanjohndennis/RealTimeMarketIntelli",
+    "canonical_full_name": "Ewanjohndennis/RealTimeMarketIntelli",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1177608268",
+    "full_name": "wanshuiyin/Auto-claude-code-research-in-sleep",
+    "canonical_full_name": "wanshuiyin/Auto-claude-code-research-in-sleep",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1237570742",
+    "full_name": "OpenNSWM-Lab/FAROS",
+    "canonical_full_name": "OpenNSWM-Lab/FAROS",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1149807548",
+    "full_name": "llmsresearch/paperbanana",
+    "canonical_full_name": "llmsresearch/paperbanana",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1204520409",
+    "full_name": "Xiangyue-Zhang/auto-deep-researcher-24x7",
+    "canonical_full_name": "Xiangyue-Zhang/auto-deep-researcher-24x7",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1079543263",
+    "full_name": "ltjed/freephdlabor",
+    "canonical_full_name": "ltjed/freephdlabor",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1215774013",
+    "full_name": "gaotiexinqu/OneResearchClaw",
+    "canonical_full_name": "gaotiexinqu/OneResearchClaw",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1203882884",
+    "full_name": "cporter202/agentic-ai-starters",
+    "canonical_full_name": "cporter202/agentic-ai-starters",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1176132782",
+    "full_name": "Sibyl-Research-Team/AutoResearch-SibylSystem",
+    "canonical_full_name": "Sibyl-Research-Team/AutoResearch-SibylSystem",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1251648241",
+    "full_name": "brycewang-stanford/Free-Research-Crew",
+    "canonical_full_name": "brycewang-stanford/Free-Research-Crew",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1188833811",
+    "full_name": "krzysztofdudek/ResearcherSkill",
+    "canonical_full_name": "krzysztofdudek/ResearcherSkill",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1245614371",
+    "full_name": "Socialpranker/deepdive",
+    "canonical_full_name": "Socialpranker/deepdive",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1449993524",
+    "full_name": "wanshuiyin/SuperARIS",
+    "canonical_full_name": "wanshuiyin/SuperARIS",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1196568696",
+    "full_name": "ProjectDXAI/labrat",
+    "canonical_full_name": "ProjectDXAI/labrat",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1315919904",
+    "full_name": "sandbaseai/sandbase-skills",
+    "canonical_full_name": "sandbaseai/sandbase-skills",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1356960006",
+    "full_name": "Sreehari05055/thesys-core",
+    "canonical_full_name": "Sreehari05055/thesys-core",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1215961599",
+    "full_name": "zjunlp/SciAtlas",
+    "canonical_full_name": "zjunlp/SciAtlas",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1150816920",
+    "full_name": "htlin222/meta-pipe",
+    "canonical_full_name": "htlin222/meta-pipe",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1270774253",
+    "full_name": "YihongT/CoAutoResearch",
+    "canonical_full_name": "YihongT/CoAutoResearch",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1270094853",
+    "full_name": "csmar432/finai-research",
+    "canonical_full_name": "csmar432/finai-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1199490299",
+    "full_name": "bozarnr/AI-Research-Lab",
+    "canonical_full_name": "bozarnr/AI-Research-Lab",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1129152377",
+    "full_name": "Agent-Field/af-deep-research",
+    "canonical_full_name": "Agent-Field/af-deep-research",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1269899136",
+    "full_name": "Usaid22/swarm-factory",
+    "canonical_full_name": "Usaid22/swarm-factory",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1001456268",
+    "full_name": "scitex-ai/scitex-python",
+    "canonical_full_name": "scitex-ai/scitex-python",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1212788703",
+    "full_name": "keinsaasforever/gtm-pipeline-skills",
+    "canonical_full_name": "keinsaasforever/gtm-pipeline-skills",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1202446100",
+    "full_name": "WenyuChiou/research-hub",
+    "canonical_full_name": "WenyuChiou/research-hub",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1442529147",
+    "full_name": "lisresearchgroup/math-rsi",
+    "canonical_full_name": "lisresearchgroup/math-rsi",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1197629713",
+    "full_name": "sunnnybala/Rstack",
+    "canonical_full_name": "sunnnybala/Rstack",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1190878819",
+    "full_name": "htlin222/robust-lit-review",
+    "canonical_full_name": "htlin222/robust-lit-review",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1205150808",
+    "full_name": "RipeMangoBox/BITE",
+    "canonical_full_name": "RipeMangoBox/BITE",
+    "is_first": true,
+    "is_duplicate": false,
+    "is_alias": false
+   },
+   {
+    "qid": "S8-Q4",
+    "repo_id": "1465208119",
+    "full_name": "CYFARE/Mariana-Studio",
+    "canonical_full_name": "CYFARE/Mariana-Studio",
+    "is_first": false,
+    "is_duplicate": true,
+    "is_alias": false
+   }
+  ]
+ },
+ "pool_output": "候选项目池_修正.json"
+}

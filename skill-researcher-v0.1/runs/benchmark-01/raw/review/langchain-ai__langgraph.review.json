@@ -1,0 +1,83 @@
+{
+  "repo": "langchain-ai/langgraph",
+  "commit": "1947e3b58703d9a1f62db6a29af3376c44ad0c25",
+  "slug": "langchain-ai__langgraph",
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "Pregel 是图执行核心",
+      "verdict": "Confirmed",
+      "evidence": [
+        "libs/langgraph/langgraph/pregel/main.py:457"
+      ]
+    },
+    {
+      "id": "C2",
+      "statement": "get_state / get_state_history 从 checkpointer 恢复线程状态与历史",
+      "verdict": "Confirmed",
+      "evidence": [
+        "libs/langgraph/langgraph/pregel/main.py:1480-1503",
+        "libs/langgraph/langgraph/pregel/main.py:1530"
+      ]
+    },
+    {
+      "id": "C3",
+      "statement": "update_state 支持人工修改状态后继续",
+      "verdict": "Confirmed",
+      "evidence": [
+        "libs/langgraph/langgraph/pregel/main.py:2637"
+      ]
+    },
+    {
+      "id": "C4",
+      "statement": "BaseCheckpointSaver 定义 put/put_writes/get_tuple/list 持久化契约",
+      "verdict": "Confirmed",
+      "evidence": [
+        "libs/checkpoint/langgraph/checkpoint/base/__init__.py:200-343"
+      ]
+    },
+    {
+      "id": "C5",
+      "statement": "durability 支持 exit/async 等落盘时机",
+      "verdict": "Confirmed",
+      "evidence": [
+        "libs/langgraph/langgraph/pregel/main.py:2839-2849"
+      ]
+    },
+    {
+      "id": "C6",
+      "statement": "是否包含检索/评审模块未核验（本次只读 pregel 与 checkpoint 基类）",
+      "verdict": "Unverified",
+      "evidence": []
+    }
+  ],
+  "files_read": [
+    {
+      "path": "libs/langgraph/langgraph/pregel/main.py",
+      "what": "图执行、状态读取、历史、人工更新"
+    },
+    {
+      "path": "libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+      "what": "checkpoint 持久化契约"
+    }
+  ],
+  "unverified": [
+    "未运行任何 graph/checkpoint 示例",
+    "checkpoint-postgres/sqlite 实现未读"
+  ],
+  "verification": [
+    {
+      "what": "静态审查：git rev-parse HEAD 核对固定 commit",
+      "command": "git -C clones/langchain-ai__langgraph rev-parse HEAD",
+      "exit": 0,
+      "output": "1947e3b58703d9a1f62db6a29af3376c44ad0c25"
+    },
+    {
+      "what": "静态审查：audit_repo.py --local 生成 facts（不含目标项目执行）",
+      "command": "python skill-researcher/scripts/audit_repo.py --local ...",
+      "exit": 0,
+      "output": "facts.json generated"
+    }
+  ],
+  "review_mode": "A 静态审查（未执行目标项目；B/C 均未做）"
+}

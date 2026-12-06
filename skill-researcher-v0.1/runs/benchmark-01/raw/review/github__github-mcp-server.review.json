@@ -1,0 +1,102 @@
+{
+  "repo": "github/github-mcp-server",
+  "commit": "0f01201313c2858dd127010aa04262747054463c",
+  "slug": "github__github-mcp-server",
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "以工具注册表方式暴露 GitHub 搜索：search_repositories / search_code / search_users / search_orgs / search_commits",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pkg/github/search.go:23",
+        "pkg/github/search.go:260",
+        "pkg/github/search.go:487",
+        "pkg/github/search.go:530",
+        "pkg/github/search.go:573"
+      ]
+    },
+    {
+      "id": "C2",
+      "statement": "search_repositories 支持 query/sort/order/minimal_output 与分页参数",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pkg/github/search.go:24-49"
+      ]
+    },
+    {
+      "id": "C3",
+      "statement": "搜索工具标注只读，并只申请 public repo 读权限",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pkg/github/search.go:54-63"
+      ]
+    },
+    {
+      "id": "C4",
+      "statement": "对空 query、GitHub API 错误与非 200 响应有显式分支",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pkg/github/search.go:66-99"
+      ]
+    },
+    {
+      "id": "C5",
+      "statement": "返回 total_count / incomplete_results / items，上层可判断召回完整性",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pkg/github/search.go:103-107"
+      ]
+    },
+    {
+      "id": "C6",
+      "statement": "不包含候选评分、去重、证据台账或调研循环；一次调用只发一次 GitHub 搜索请求",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pkg/github/search.go:70-107"
+      ]
+    },
+    {
+      "id": "C7",
+      "statement": "minimal_output 默认开启，压缩返回体积",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pkg/github/search.go:41-44"
+      ]
+    },
+    {
+      "id": "C8",
+      "statement": "是否提供 get_file_contents 等仓库文件读取工具未核验",
+      "verdict": "Unverified",
+      "evidence": []
+    }
+  ],
+  "files_read": [
+    {
+      "path": "pkg/github/search.go",
+      "what": "搜索工具注册、参数、错误分支、输出结构"
+    },
+    {
+      "path": "go.mod",
+      "what": "Go 模块与依赖入口（仅定位，未逐行读）"
+    }
+  ],
+  "unverified": [
+    "repositories.go / issues.go 未读，文件读取与 Issue 工具能力未验证",
+    "未构建二进制，未在 WorkBuddy 挂载 MCP server"
+  ],
+  "verification": [
+    {
+      "what": "静态审查：git rev-parse HEAD 核对固定 commit",
+      "command": "git -C clones/github__github-mcp-server rev-parse HEAD",
+      "exit": 0,
+      "output": "0f01201313c2858dd127010aa04262747054463c"
+    },
+    {
+      "what": "静态审查：audit_repo.py --local 生成 facts（不含目标项目执行）",
+      "command": "python skill-researcher/scripts/audit_repo.py --local ...",
+      "exit": 0,
+      "output": "facts.json generated"
+    }
+  ],
+  "review_mode": "A 静态审查（未执行目标项目；B/C 均未做）"
+}

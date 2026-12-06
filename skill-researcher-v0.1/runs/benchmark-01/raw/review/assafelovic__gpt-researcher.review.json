@@ -1,0 +1,101 @@
+{
+  "repo": "assafelovic/gpt-researcher",
+  "commit": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "slug": "assafelovic__gpt-researcher",
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "GPTResearcher 是统一入口，conduct_research 委托 ResearchConductor",
+      "verdict": "Confirmed",
+      "evidence": [
+        "gpt_researcher/agent.py:42",
+        "gpt_researcher/agent.py:364"
+      ]
+    },
+    {
+      "id": "C2",
+      "statement": "web 路径先取 initial results，再 plan_research 生成子查询，并追加原 query",
+      "verdict": "Confirmed",
+      "evidence": [
+        "gpt_researcher/skills/researcher.py:395-402"
+      ]
+    },
+    {
+      "id": "C3",
+      "statement": "子查询用 asyncio.gather 并发处理，空结果过滤后拼接上下文",
+      "verdict": "Confirmed",
+      "evidence": [
+        "gpt_researcher/skills/researcher.py:423-431"
+      ]
+    },
+    {
+      "id": "C4",
+      "statement": "MCP 检索有 disabled/fast/deep 三档策略与缓存锁，避免并发重复执行",
+      "verdict": "Confirmed",
+      "evidence": [
+        "gpt_researcher/skills/researcher.py:342-393"
+      ]
+    },
+    {
+      "id": "C5",
+      "statement": "visited_urls 跨子研究者共享，避免重复抓取",
+      "verdict": "Confirmed",
+      "evidence": [
+        "gpt_researcher/skills/researcher.py:132-135"
+      ]
+    },
+    {
+      "id": "C6",
+      "statement": "引用是 URL 级来源列表，不提供 claim→文件行号 的证据映射",
+      "verdict": "Partial",
+      "evidence": [
+        "gpt_researcher/agent.py:705-721"
+      ]
+    },
+    {
+      "id": "C7",
+      "statement": "不提供 GitHub 仓库 clone、符号定位或提交/Issue 综合分析",
+      "verdict": "Confirmed",
+      "evidence": [
+        "gpt_researcher/skills/researcher.py:169-195"
+      ]
+    },
+    {
+      "id": "C8",
+      "statement": "测试目录存在，但本轮未执行",
+      "verdict": "Unverified",
+      "evidence": [
+        "facts.tests.present=true"
+      ]
+    }
+  ],
+  "files_read": [
+    {
+      "path": "gpt_researcher/agent.py",
+      "what": "入口类、conduct_research、引用获取"
+    },
+    {
+      "path": "gpt_researcher/skills/researcher.py",
+      "what": "规划、并发检索、MCP 策略、去重"
+    }
+  ],
+  "unverified": [
+    "Tavily/其他 retriever 的真实返回质量未验证",
+    "未配置 API key，未跑端到端报告"
+  ],
+  "verification": [
+    {
+      "what": "静态审查：git rev-parse HEAD 核对固定 commit",
+      "command": "git -C clones/assafelovic__gpt-researcher rev-parse HEAD",
+      "exit": 0,
+      "output": "38bfe6814ef48dd9b8787b5f851a3c18236848ef"
+    },
+    {
+      "what": "静态审查：audit_repo.py --local 生成 facts（不含目标项目执行）",
+      "command": "python skill-researcher/scripts/audit_repo.py --local ...",
+      "exit": 0,
+      "output": "facts.json generated"
+    }
+  ],
+  "review_mode": "A 静态审查（未执行目标项目；B/C 均未做）"
+}

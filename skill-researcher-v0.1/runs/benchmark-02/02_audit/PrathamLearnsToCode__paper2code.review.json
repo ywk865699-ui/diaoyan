@@ -1,0 +1,106 @@
+{
+  "repo": "PrathamLearnsToCode/paper2code",
+  "commit": "96ba0796f558627d91471b88ffd9901ba0ef4e83",
+  "files_read": [
+    {
+      "path": "skills/paper2code/SKILL.md",
+      "lines": "25-76",
+      "purpose": "五阶段流程与依赖"
+    },
+    {
+      "path": "skills/paper2code/scripts/fetch_paper.py",
+      "lines": "274-336, 405-414",
+      "purpose": "官方代码发现"
+    },
+    {
+      "path": "skills/paper2code/scripts/extract_structure.py",
+      "lines": "21-195",
+      "purpose": "章节/算法/公式/表格抽取"
+    },
+    {
+      "path": "skills/paper2code/pipeline/03_ambiguity_audit.md",
+      "lines": "28-212",
+      "purpose": "歧义审计协议"
+    },
+    {
+      "path": "skills/paper2code/pipeline/04_code_generation.md",
+      "lines": "47-314",
+      "purpose": "引用锚定代码生成"
+    },
+    {
+      "path": "skills/paper2code/worked/ddpm/review.md",
+      "lines": "1-100",
+      "purpose": "worked example 的复核格式"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "SKILL 规定 5 阶段：论文获取/解析、贡献识别、歧义审计、代码生成、walkthrough notebook；阶段不可跳过。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "skills/paper2code/SKILL.md:49-76"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C2",
+      "claim": "fetch_paper.py 从论文文本和 arXiv 页面匹配 GitHub/GitLab/Bitbucket 链接，写入 official_code。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "skills/paper2code/scripts/fetch_paper.py:274-336",
+        "skills/paper2code/scripts/fetch_paper.py:405-414"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C3",
+      "claim": "extract_structure.py 可抽章节、Algorithm、编号公式和表格；本轮用合成论文实际运行成功（2 sections/1 algorithm/1 equation/1 table）。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "skills/paper2code/scripts/extract_structure.py:21-195"
+      ],
+      "note": "脚本 E3；整条 LLM 流水线未跑。"
+    },
+    {
+      "id": "C4",
+      "claim": "歧义审计要求逐项标 SPECIFIED/PARTIALLY_SPECIFIED/UNSPECIFIED，并允许用官方代码解决歧义。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "skills/paper2code/pipeline/03_ambiguity_audit.md:28-212"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C5",
+      "claim": "代码生成要求每个类/函数/关键选择带 § 引用、shape 注释和 [UNSPECIFIED]/[FROM_OFFICIAL_CODE] 标记。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "skills/paper2code/pipeline/04_code_generation.md:47-314"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C6",
+      "claim": "仓库无 tests；实现阶段依赖 LLM 执行 prompt，SKILL 还要求 Bash/pip；Windows/WorkBuddy 兼容未验证。",
+      "verdict": "Partial",
+      "evidence": [
+        "skills/paper2code/SKILL.md:25-30"
+      ],
+      "note": "结构性限制。"
+    }
+  ],
+  "verification": [
+    {
+      "what": "python extract_structure.py sample.md out2",
+      "command": "python skills/paper2code/scripts/extract_structure.py sample.md out2",
+      "exit": 0,
+      "output": "Sections: 2; Algorithms: 1; Equations: 1; Tables: 1"
+    }
+  ],
+  "unverified": [
+    "未运行完整五阶段（没有配置 LLM 与真实论文）。",
+    "未验证生成代码可训练/可复现。",
+    "未验证 Bash/pip 路径在 WorkBuddy Windows 上可用。"
+  ]
+}

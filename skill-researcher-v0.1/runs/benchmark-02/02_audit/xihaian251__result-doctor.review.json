@@ -1,0 +1,98 @@
+{
+  "repo": "xihaian251/result-doctor",
+  "commit": "1a7bc184d02f4a630fe9b52ba8a35e143f3a11b0",
+  "files_read": [
+    {
+      "path": "README.md",
+      "lines": "1-147",
+      "purpose": "RD001–RD008 与用法"
+    },
+    {
+      "path": "src/result_doctor/rules.py",
+      "lines": "26-80, 825-828",
+      "purpose": "规则问题/名称/评估"
+    },
+    {
+      "path": "src/result_doctor/manifest.py",
+      "lines": "135-247, 412-430, 1308-1315",
+      "purpose": "artifact 绑定与 manifest"
+    },
+    {
+      "path": "pyproject.toml",
+      "lines": "1-40",
+      "purpose": "Python/依赖"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "lines": "1-100",
+      "purpose": "CLI 测试"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Result Doctor 定义 RD001–RD008 共 8 条规则。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/result_doctor/rules.py:825-828",
+        "src/result_doctor/rules.py:26-80"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C2",
+      "claim": "manifest 把 report/table/log 等 claim 绑定到 root 下 artifact，缺失即 E_ARTIFACT_MISSING。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/result_doctor/manifest.py:135-247"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C3",
+      "claim": "bundle_from_manifest 从 YAML manifest 构建 Bundle 并执行规则。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/result_doctor/manifest.py:412-430",
+        "src/result_doctor/manifest.py:1308-1315"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C4",
+      "claim": "本机 generic fixture 审计 exit 0：PASS 4, FAIL 0, INCONCLUSIVE 1, NOT_APPLICABLE 1, NOT_RUN 2。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "README.md:1-147"
+      ],
+      "note": "运行记录见 04_verification/result_doctor_fixture.txt。"
+    },
+    {
+      "id": "C5",
+      "claim": "完整测试 117 passed, 3 failed, 50 skipped；3 个失败是 pilot fixture 缺 README.md 的 E_ARTIFACT_MISSING，不是规则断言失败。",
+      "verdict": "Partial",
+      "evidence": [
+        "tests/test_cli.py:1-100"
+      ],
+      "note": "运行记录见 04_verification/result_doctor_pytest.txt。"
+    }
+  ],
+  "verification": [
+    {
+      "what": "pytest -q (result-doctor)",
+      "command": "python -m pytest -q",
+      "exit": 1,
+      "output": "3 failed, 117 passed, 50 skipped (pilot fixture missing README.md)"
+    },
+    {
+      "what": "result_doctor audit generic fixture",
+      "command": "python -c 'from result_doctor.cli import main; main()' audit tests/generic_fixtures/g1/result-doctor.yml",
+      "exit": 0,
+      "output": "PASS 4; FAIL 0"
+    }
+  ],
+  "unverified": [
+    "未在真实论文表格/医学分割结果上运行。",
+    "未验证其他项目 manifest 的覆盖度。"
+  ]
+}

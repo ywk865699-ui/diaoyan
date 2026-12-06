@@ -1,0 +1,95 @@
+{
+  "repo": "trapoom555/claude-paperloom",
+  "commit": "b94a8931134294eae69aff7619991e732613f326",
+  "files_read": [
+    {
+      "path": "README.md",
+      "lines": "1-92",
+      "purpose": "产品定位与限制"
+    },
+    {
+      "path": "docs/architecture.md",
+      "lines": "3-72",
+      "purpose": "agent pipeline"
+    },
+    {
+      "path": "templates/finding.md",
+      "lines": "1-60",
+      "purpose": "atomic finding schema"
+    },
+    {
+      "path": "scripts/lint.py",
+      "lines": "1-140",
+      "purpose": "finding/link lint"
+    },
+    {
+      "path": "scripts/assemble_finding.py",
+      "lines": "1-160",
+      "purpose": "finding 组装"
+    },
+    {
+      "path": "agents/finding-linker.md",
+      "lines": "1-72",
+      "purpose": "edge/link 规则"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "架构把论文拆成 metadata、findings、links，并由多个 agent 生成/连接。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "docs/architecture.md:3-72"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C2",
+      "claim": "finding 模板包含 id/type/confidence/evidence/links 等原子字段。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "templates/finding.md:1-60"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C3",
+      "claim": "lint 检查 finding/link 的结构与悬空引用；assemble_finding 生成标准 finding。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "scripts/lint.py:1-140",
+        "scripts/assemble_finding.py:1-160"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C4",
+      "claim": "项目是 Claude Code plugin，输出 Obsidian vault；无 tests，未提供 WorkBuddy Skill/MCP。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "README.md:1-92"
+      ],
+      "note": "集成边界。"
+    },
+    {
+      "id": "C5",
+      "claim": "本轮未运行 Claude Code agent 流程，也未运行 lint。",
+      "verdict": "Unverified",
+      "evidence": [],
+      "note": "只做源码审查。"
+    }
+  ],
+  "verification": [
+    {
+      "what": "git rev-parse HEAD (trapoom555/claude-paperloom)",
+      "command": "git rev-parse HEAD",
+      "exit": 0,
+      "output": "b94a893113..."
+    }
+  ],
+  "unverified": [
+    "未运行 agent pipeline。",
+    "未运行 lint/assemble_finding。",
+    "未验证 Obsidian 输出在 WorkBuddy 中的可用性。"
+  ]
+}

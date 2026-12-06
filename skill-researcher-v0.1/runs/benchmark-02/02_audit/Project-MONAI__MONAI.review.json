@@ -1,0 +1,98 @@
+{
+  "repo": "Project-MONAI/MONAI",
+  "commit": "f300d3def29bfd2de1717b3a46881ba92d5cda17",
+  "files_read": [
+    {
+      "path": "monai/bundle/__init__.py",
+      "lines": "14-46",
+      "purpose": "bundle 导出"
+    },
+    {
+      "path": "monai/bundle/config_parser.py",
+      "lines": "14-240",
+      "purpose": "配置解析与组件实例化"
+    },
+    {
+      "path": "monai/bundle/workflows.py",
+      "lines": "578-712",
+      "purpose": "ConfigWorkflow 的 initialize/run/finalize 与 tracking"
+    },
+    {
+      "path": "monai/bundle/scripts.py",
+      "lines": "938-1068",
+      "purpose": "run/verify_metadata 入口"
+    },
+    {
+      "path": "monai/networks/nets/__init__.py",
+      "lines": "14-160",
+      "purpose": "医学网络导出"
+    },
+    {
+      "path": "pyproject.toml",
+      "lines": "16-47",
+      "purpose": "Python/torch 依赖"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "monai.bundle 导出 ConfigParser、BundleWorkflow、ConfigWorkflow、PythonicWorkflow 与 bundle 脚本。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "monai/bundle/__init__.py:14-46"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C2",
+      "claim": "ConfigParser 支持配置解析、引用解析、组件实例化配置。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "monai/bundle/config_parser.py:14-240"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C3",
+      "claim": "ConfigWorkflow 在 initialization 时可 patch MLflow tracking handler，并接受 tracking 配置。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "monai/bundle/workflows.py:604-610",
+        "monai/bundle/workflows.py:679-685",
+        "monai/bundle/workflows.py:852-883"
+      ],
+      "note": "静态源码；未运行。"
+    },
+    {
+      "id": "C4",
+      "claim": "MONAI 导出 UNet、BasicUNet、DynUNet、SwinUNETR、SegResNet、MedNeXt 等医学网络。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "monai/networks/nets/__init__.py:14-160"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C5",
+      "claim": "仓库有 959 个测试文件；本轮未执行。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pyproject.toml:16-47"
+      ],
+      "note": "facts 统计，未运行。"
+    }
+  ],
+  "verification": [
+    {
+      "what": "git rev-parse HEAD (Project-MONAI/MONAI)",
+      "command": "git rev-parse HEAD",
+      "exit": 0,
+      "output": "f300d3def2..."
+    }
+  ],
+  "unverified": [
+    "未安装 torch/monai，未运行 bundle workflow 或 MLflow tracking。",
+    "未验证具体医学数据集上的训练/推理。",
+    "未验证 6GB 显存下 3D bundle 的可行性。"
+  ]
+}

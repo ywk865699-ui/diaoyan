@@ -1,0 +1,216 @@
+{
+  "repo": "hydra-ecosystem/hydra",
+  "commit": "975652a79285905487bff29137d531c52548a130",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "name": "论文→结构化方法拆解",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M2",
+      "name": "模块池",
+      "weight": 3,
+      "met": true,
+      "evidence": "hydra/_internal/defaults_list.py:891-914",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "M3",
+      "name": "医学分割基线工程",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M4",
+      "name": "实验验证与结果管理",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M5",
+      "name": "科研流程编排",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S1",
+      "name": "WorkBuddy/CLI/MCP 入口",
+      "weight": 1,
+      "met": true,
+      "evidence": "hydra/main.py:16-52",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S2",
+      "name": "论文—代码—数据—实验关联",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S3",
+      "name": "多 Agent 独立审查",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S4",
+      "name": "模块兼容性/组合搜索",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S5",
+      "name": "医学图像专用能力",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "name": "自主调研",
+      "max": 15,
+      "raw": 11,
+      "level": "E2",
+      "evidence": [
+        "hydra/_internal/config_loader_impl.py:406-440"
+      ],
+      "reason": "默认列表/覆盖机制完整，实际 multirun 已跑。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 4,
+          "reason": "默认列表/覆盖机制完整，实际 multirun 已跑。"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "源码深审",
+      "max": 15,
+      "raw": 12,
+      "level": "E2",
+      "evidence": [
+        "hydra/_internal/defaults_list.py:891-914",
+        "hydra/compose.py:9-45"
+      ],
+      "reason": "组合核心是真实代码。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "组合核心是真实代码。"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "证据可核",
+      "max": 15,
+      "raw": 11,
+      "level": "E2",
+      "evidence": [
+        "hydra/main.py:16-52"
+      ],
+      "reason": "每个 run 保存 .hydra 配置；不保存实验结果。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 4,
+          "reason": "每个 run 保存 .hydra 配置；不保存实验结果。"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "name": "执行验证",
+      "max": 15,
+      "raw": 13,
+      "level": "E3",
+      "evidence": [
+        "hydra/main.py:16-52"
+      ],
+      "reason": "4 个组合实跑成功；未接真实训练。",
+      "confidence": "high",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "4 个组合实跑成功；未接真实训练。"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "name": "持续迭代",
+      "max": 10,
+      "raw": 9,
+      "level": "E2",
+      "evidence": [
+        "README.md:1-80"
+      ],
+      "reason": "2026-12-06 仍有提交，维护活跃。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "2026-12-06 仍有提交，维护活跃。"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "name": "WorkBuddy 适配",
+      "max": 10,
+      "raw": 8,
+      "level": "E3",
+      "evidence": [
+        "pyproject.toml:1-100"
+      ],
+      "reason": "Windows pip 安装并实跑成功。",
+      "confidence": "high",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "Windows pip 安装并实跑成功。"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "name": "安全与维护",
+      "max": 5,
+      "raw": 4,
+      "level": "E2",
+      "evidence": [
+        "LICENSE"
+      ],
+      "reason": "MIT；配置注入需要限制不可信 config。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "MIT；配置注入需要限制不可信 config。"
+        }
+      ]
+    }
+  ],
+  "notes": "配置层直接采用；不是模块池。"
+}

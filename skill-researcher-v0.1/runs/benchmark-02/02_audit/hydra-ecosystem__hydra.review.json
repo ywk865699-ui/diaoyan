@@ -1,0 +1,92 @@
+{
+  "repo": "hydra-ecosystem/hydra",
+  "commit": "975652a79285905487bff29137d531c52548a130",
+  "files_read": [
+    {
+      "path": "hydra/_internal/config_loader_impl.py",
+      "lines": "406-440",
+      "purpose": "配置加载与 defaults list 合成"
+    },
+    {
+      "path": "hydra/_internal/defaults_list.py",
+      "lines": "891-914",
+      "purpose": "defaults list 创建"
+    },
+    {
+      "path": "hydra/compose.py",
+      "lines": "9-45",
+      "purpose": "compose API"
+    },
+    {
+      "path": "hydra/main.py",
+      "lines": "16-52",
+      "purpose": "hydra.main 装饰器"
+    },
+    {
+      "path": "pyproject.toml",
+      "lines": "1-100",
+      "purpose": "依赖与 Python 版本"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Hydra 通过 defaults list 组合 config group，并支持 CLI overrides。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "hydra/_internal/defaults_list.py:891-914",
+        "hydra/_internal/config_loader_impl.py:406-440"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C2",
+      "claim": "compose API 与 hydra.main 提供配置目录/名称注入。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "hydra/compose.py:9-45",
+        "hydra/main.py:16-52"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C3",
+      "claim": "仓库有 596 个测试文件。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pyproject.toml:1-100"
+      ],
+      "note": "facts 统计。"
+    },
+    {
+      "id": "C4",
+      "claim": "本轮实际运行 2 个 model × 2 个 seed 的 multirun，4 个组合均生成输出目录。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "hydra/main.py:16-52"
+      ],
+      "note": "运行记录见 04_verification/hydra_multirun.txt。"
+    },
+    {
+      "id": "C5",
+      "claim": "Hydra 只解决配置组合，不提供实验追踪、模块语义或结果审计。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "hydra/compose.py:9-45"
+      ],
+      "note": "能力边界。"
+    }
+  ],
+  "verification": [
+    {
+      "what": "python my_app.py --multirun model=unet,swinunetr seed=1,2",
+      "command": "python my_app.py --multirun model=unet,swinunetr seed=1,2",
+      "exit": 0,
+      "output": "4 个组合输出；见 04_verification/hydra_multirun.txt"
+    }
+  ],
+  "unverified": [
+    "未在真实 nnU-Net/MONAI 训练中集成。",
+    "未验证 Windows 下 pickle/launcher 的边界情况。"
+  ]
+}

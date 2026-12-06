@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-06T15:46:44+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "official-repo:facebookresearch/hydra",
+      "at": "2026-12-06T15:46:44+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1,
+      "note": "机制缺口定点核验：直接读取 GitHub 官方仓库元数据，不依赖关键词召回"
+    }
+  ],
+  "total_candidates": 161,
+  "added_this_run": 1
+}

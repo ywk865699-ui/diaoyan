@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-06T15:45:28+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "mlflow in:name stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:45:28+08:00",
+      "status": 200,
+      "total_count": 45,
+      "returned": 15,
+      "taken": 15
+    },
+    {
+      "query": "hydra in:name stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:45:28+08:00",
+      "status": 200,
+      "total_count": 219,
+      "returned": 15,
+      "taken": 15
+    },
+    {
+      "query": "PyMIC in:name stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:45:28+08:00",
+      "status": 200,
+      "total_count": 7,
+      "returned": 7,
+      "taken": 7
+    }
+  ],
+  "total_candidates": 160,
+  "added_this_run": 37
+}

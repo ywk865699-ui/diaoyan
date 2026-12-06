@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-06T15:46:12+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "hydra facebookresearch stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:46:12+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    }
+  ],
+  "total_candidates": 160,
+  "added_this_run": 0
+}

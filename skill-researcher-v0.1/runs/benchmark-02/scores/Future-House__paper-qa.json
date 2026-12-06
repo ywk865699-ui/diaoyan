@@ -1,0 +1,216 @@
+{
+  "repo": "Future-House/paper-qa",
+  "commit": "c692d0dfeac4a0296599f7fe21a253a58b7ac12a",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "name": "论文→结构化方法拆解",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M2",
+      "name": "模块池",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M3",
+      "name": "医学分割基线工程",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M4",
+      "name": "实验验证与结果管理",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M5",
+      "name": "科研流程编排",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S1",
+      "name": "WorkBuddy/CLI/MCP 入口",
+      "weight": 1,
+      "met": true,
+      "evidence": "src/paperqa/agents/tools.py:109-314",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S2",
+      "name": "论文—代码—数据—实验关联",
+      "weight": 1,
+      "met": true,
+      "evidence": "src/paperqa/types.py:238-286",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S3",
+      "name": "多 Agent 独立审查",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S4",
+      "name": "模块兼容性/组合搜索",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S5",
+      "name": "医学图像专用能力",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "name": "自主调研",
+      "max": 15,
+      "raw": 11,
+      "level": "E2",
+      "evidence": [
+        "src/paperqa/agents/tools.py:109-314"
+      ],
+      "reason": "agent tool 接口完整；依赖外部 LLM。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 4,
+          "reason": "agent tool 接口完整；依赖外部 LLM。"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "源码深审",
+      "max": 15,
+      "raw": 12,
+      "level": "E2",
+      "evidence": [
+        "src/paperqa/types.py:238-286",
+        "src/paperqa/core.py:178-260"
+      ],
+      "reason": "Context/score/citation 有真实实现。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "Context/score/citation 有真实实现。"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "证据可核",
+      "max": 15,
+      "raw": 12,
+      "level": "E2",
+      "evidence": [
+        "src/paperqa/agents/tools.py:279-311"
+      ],
+      "reason": "证据对象可追溯；不生成方法模块。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "证据对象可追溯；不生成方法模块。"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "name": "执行验证",
+      "max": 15,
+      "raw": 9,
+      "level": "E2",
+      "evidence": [
+        "tests/test_agents.py:1-80"
+      ],
+      "reason": "90 个测试文件，未执行。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 6,
+          "reason": "90 个测试文件，未执行。"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "name": "持续迭代",
+      "max": 10,
+      "raw": 8,
+      "level": "E2",
+      "evidence": [
+        "README.md:1-60"
+      ],
+      "reason": "2026-11-30 仍有提交，活跃。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "2026-11-30 仍有提交，活跃。"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "name": "WorkBuddy 适配",
+      "max": 10,
+      "raw": 6,
+      "level": "E2",
+      "evidence": [
+        "pyproject.toml:1-100"
+      ],
+      "reason": "需要 LLM key 与网络；WorkBuddy 需代理/密钥管理。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 4,
+          "reason": "需要 LLM key 与网络；WorkBuddy 需代理/密钥管理。"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "name": "安全与维护",
+      "max": 5,
+      "raw": 3,
+      "level": "E2",
+      "evidence": [
+        "LICENSE"
+      ],
+      "reason": "Apache-2.0；外部 API 数据外发是主要风险。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "Apache-2.0；外部 API 数据外发是主要风险。"
+        }
+      ]
+    }
+  ],
+  "notes": "Context 证据模型可参考；不作为主路径。"
+}

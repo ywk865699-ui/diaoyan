@@ -1,0 +1,99 @@
+{
+  "repo": "xihaian251/experiment-doctor",
+  "commit": "3d1adc2ed5dce4c82d67a2bb4c4db9c51d3e3254",
+  "files_read": [
+    {
+      "path": "README.md",
+      "lines": "1-180",
+      "purpose": "捕获/审计/验证边界"
+    },
+    {
+      "path": "src/experiment_doctor/v1/run/runner.py",
+      "lines": "1-7, 43-165, 168-240",
+      "purpose": "capture-only runner"
+    },
+    {
+      "path": "src/experiment_doctor/v1/verify/checks.py",
+      "lines": "1-6, 35-180",
+      "purpose": "V001–V006"
+    },
+    {
+      "path": "pyproject.toml",
+      "lines": "1-40",
+      "purpose": "Python>=3.11 与依赖"
+    },
+    {
+      "path": "tests/test_rules.py",
+      "lines": "1-80",
+      "purpose": "规则测试"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "run 是 capture-only wrapper：记录环境、运行时、退出状态和 artifact，不把 exit 0 解释成训练成功。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/experiment_doctor/v1/run/runner.py:1-7",
+        "src/experiment_doctor/v1/run/runner.py:164"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C2",
+      "claim": "run 生成 experiment.run.json，并对 lock/run 做 canonical hash seal；V002 检查 run→lock 链。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/experiment_doctor/v1/run/runner.py:43-165",
+        "src/experiment_doctor/v1/verify/checks.py:119-150"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C3",
+      "claim": "V001–V006 检查 lock/run 封印、bundle 成员、artifact digest、路径越界。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/experiment_doctor/v1/verify/checks.py:1-6",
+        "src/experiment_doctor/v1/verify/checks.py:35-180"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C4",
+      "claim": "本机 pytest 结果为 212 passed, 1 skipped；并用 toy train.py 实跑 verify，V001–V006 全 PASS。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "README.md:1-180"
+      ],
+      "note": "运行记录见 04_verification/。"
+    },
+    {
+      "id": "C5",
+      "claim": "README 明确限制：不检查统计方法、不证明科学正确性、不替代训练框架。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "README.md:1-180"
+      ],
+      "note": "能力边界。"
+    }
+  ],
+  "verification": [
+    {
+      "what": "pytest -q (experiment-doctor)",
+      "command": "python -m pytest -q",
+      "exit": 0,
+      "output": "212 passed, 1 skipped"
+    },
+    {
+      "what": "experiment_doctor verify ed_demo",
+      "command": "python -m experiment_doctor verify D:\\Temp\\bench02\\ed_demo",
+      "exit": 0,
+      "output": "V001–V006 PASS"
+    }
+  ],
+  "unverified": [
+    "未在真实 nnU-Net 训练上包裹。",
+    "未验证 6GB 显存/长任务的 bundle 体积与超时策略。"
+  ]
+}

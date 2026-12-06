@@ -1,0 +1,217 @@
+{
+  "repo": "Project-MONAI/MONAI",
+  "commit": "f300d3def29bfd2de1717b3a46881ba92d5cda17",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "name": "论文→结构化方法拆解",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M2",
+      "name": "模块池",
+      "weight": 3,
+      "met": true,
+      "evidence": "monai/bundle/config_parser.py:14-240",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "M3",
+      "name": "医学分割基线工程",
+      "weight": 3,
+      "met": true,
+      "evidence": "monai/networks/nets/__init__.py:14-160",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "M4",
+      "name": "实验验证与结果管理",
+      "weight": 3,
+      "met": true,
+      "evidence": "monai/bundle/workflows.py:679-685",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "M5",
+      "name": "科研流程编排",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S1",
+      "name": "WorkBuddy/CLI/MCP 入口",
+      "weight": 1,
+      "met": true,
+      "evidence": "monai/bundle/scripts.py:938-1068",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S2",
+      "name": "论文—代码—数据—实验关联",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S3",
+      "name": "多 Agent 独立审查",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S4",
+      "name": "模块兼容性/组合搜索",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S5",
+      "name": "医学图像专用能力",
+      "weight": 1,
+      "met": true,
+      "evidence": "monai/networks/nets/__init__.py:14-160",
+      "note": "源码/运行证据"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "name": "自主调研",
+      "max": 15,
+      "raw": 12,
+      "level": "E2",
+      "evidence": [
+        "monai/bundle/__init__.py:14-46"
+      ],
+      "reason": "Bundle/ConfigParser/网络注册形成可组合结构；未执行。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "Bundle/ConfigParser/网络注册形成可组合结构；未执行。"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "源码深审",
+      "max": 15,
+      "raw": 14,
+      "level": "E2",
+      "evidence": [
+        "monai/bundle/config_parser.py:14-240",
+        "monai/bundle/workflows.py:578-712"
+      ],
+      "reason": "配置解析和 workflow 生命周期是真实实现，不是 README。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "配置解析和 workflow 生命周期是真实实现，不是 README。"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "证据可核",
+      "max": 15,
+      "raw": 12,
+      "level": "E2",
+      "evidence": [
+        "monai/bundle/scripts.py:938-1068"
+      ],
+      "reason": "bundle 有配置与元数据校验入口；本轮未跑。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "bundle 有配置与元数据校验入口；本轮未跑。"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "name": "执行验证",
+      "max": 15,
+      "raw": 12,
+      "level": "E2",
+      "evidence": [
+        "monai/bundle/scripts.py:1068-1100",
+        "tests/__init__.py"
+      ],
+      "reason": "959 个测试文件，未执行；无本机 torch。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "959 个测试文件，未执行；无本机 torch。"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "name": "持续迭代",
+      "max": 10,
+      "raw": 9,
+      "level": "E2",
+      "evidence": [
+        "README.md:20-104"
+      ],
+      "reason": "2026-12-01 仍有提交，生态活跃。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "2026-12-01 仍有提交，生态活跃。"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "name": "WorkBuddy 适配",
+      "max": 10,
+      "raw": 7,
+      "level": "E2",
+      "evidence": [
+        "pyproject.toml:16-47"
+      ],
+      "reason": "Windows 可用但依赖 torch>=2.12.1；本机未装。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "Windows 可用但依赖 torch>=2.12.1；本机未装。"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "name": "安全与维护",
+      "max": 5,
+      "raw": 3,
+      "level": "E2",
+      "evidence": [
+        "LICENSE"
+      ],
+      "reason": "Apache-2.0；大依赖与供应链需锁定版本。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "Apache-2.0；大依赖与供应链需锁定版本。"
+        }
+      ]
+    }
+  ],
+  "notes": "模块运行时/配置组合的最强候选；需要 torch 环境才能落地。"
+}

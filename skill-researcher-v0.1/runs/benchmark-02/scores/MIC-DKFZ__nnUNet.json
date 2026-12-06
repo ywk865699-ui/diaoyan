@@ -1,0 +1,218 @@
+{
+  "repo": "MIC-DKFZ/nnUNet",
+  "commit": "fa7502514fa1a400ffc139648ddcc4763b08a257",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "name": "论文→结构化方法拆解",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M2",
+      "name": "模块池",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M3",
+      "name": "医学分割基线工程",
+      "weight": 3,
+      "met": true,
+      "evidence": "pyproject.toml:63-91",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "M4",
+      "name": "实验验证与结果管理",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M5",
+      "name": "科研流程编排",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S1",
+      "name": "WorkBuddy/CLI/MCP 入口",
+      "weight": 1,
+      "met": true,
+      "evidence": "pyproject.toml:63-91",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S2",
+      "name": "论文—代码—数据—实验关联",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S3",
+      "name": "多 Agent 独立审查",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S4",
+      "name": "模块兼容性/组合搜索",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S5",
+      "name": "医学图像专用能力",
+      "weight": 1,
+      "met": true,
+      "evidence": "nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py:712-747",
+      "note": "源码/运行证据"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "name": "自主调研",
+      "max": 15,
+      "raw": 12,
+      "level": "E2",
+      "evidence": [
+        "pyproject.toml:63-91"
+      ],
+      "reason": "入口多且覆盖完整训练生命周期；未实际执行。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "入口多且覆盖完整训练生命周期；未实际执行。"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "源码深审",
+      "max": 15,
+      "raw": 13,
+      "level": "E2",
+      "evidence": [
+        "nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py:355-376",
+        "nnunetv2/evaluation/evaluate_predictions.py:177-198"
+      ],
+      "reason": "核心训练/评估逻辑可读，Windows 分支有明确处理。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "核心训练/评估逻辑可读，Windows 分支有明确处理。"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "证据可核",
+      "max": 15,
+      "raw": 10,
+      "level": "E2",
+      "evidence": [
+        "nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py:712-747"
+      ],
+      "reason": "固定 split 与评估指标可核；实验记录/失败管理不足。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 5,
+          "reason": "固定 split 与评估指标可核；实验记录/失败管理不足。"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "name": "执行验证",
+      "max": 15,
+      "raw": 11,
+      "level": "E2",
+      "evidence": [
+        "nnunetv2/tests/test_do_split.py",
+        "nnunetv2/tests/test_evaluate_predictions.py"
+      ],
+      "reason": "有 65 个测试文件，但本机未安装依赖、未执行。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 4,
+          "reason": "有 65 个测试文件，但本机未安装依赖、未执行。"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "name": "持续迭代",
+      "max": 10,
+      "raw": 9,
+      "level": "E2",
+      "evidence": [
+        "README.md:1-88"
+      ],
+      "reason": "2026-12-04 仍有提交，维护活跃；无正式 release 说明。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "2026-12-04 仍有提交，维护活跃；无正式 release 说明。"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "name": "WorkBuddy 适配",
+      "max": 10,
+      "raw": 7,
+      "level": "E2",
+      "evidence": [
+        "documentation/getting-started/installation-and-setup.md:8-10",
+        "documentation/getting-started/installation-and-setup.md:98-104"
+      ],
+      "reason": "Windows 文档明确，但 torch/3D 训练对 6GB 显存压力大。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "Windows 文档明确，但 torch/3D 训练对 6GB 显存压力大。"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "name": "安全与维护",
+      "max": 5,
+      "raw": 3,
+      "level": "E2",
+      "evidence": [
+        "SECURITY.md:1-20"
+      ],
+      "reason": "Apache-2.0；风险扫描有 subprocess/eval 命中，需限定在可信数据与命令。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "Apache-2.0；风险扫描有 subprocess/eval 命中，需限定在可信数据与命令。"
+        }
+      ]
+    }
+  ],
+  "notes": "基线引擎首选；不把安装文档当成实机跑通。"
+}

@@ -1,0 +1,357 @@
+{
+  "repo": "MIC-DKFZ/nnUNet",
+  "url": "https://github.com/MIC-DKFZ/nnUNet",
+  "slug": "MIC-DKFZ__nnUNet",
+  "acquired_at": "2026-12-06T15:46:52+08:00",
+  "method": "git clone --depth 1",
+  "local_path": "D:\\Temp\\bench02\\clones\\MIC-DKFZ__nnUNet",
+  "commit": "fa7502514fa1a400ffc139648ddcc4763b08a257",
+  "commit_date": "2026-12-04T08:35:27+01:00",
+  "branch": "master",
+  "repo_meta": {
+    "stars": 9100,
+    "forks": 2535,
+    "license": "Apache-2.0",
+    "pushed_at": "2026-12-04T10:09:47Z",
+    "archived": false,
+    "desc": "",
+    "type_guess": "unknown"
+  },
+  "tree": {
+    "file_count": 369,
+    "dir_count": 70,
+    "total_kb": 7359.2,
+    "top_level": [
+      ".github",
+      ".gitignore",
+      ".pre-commit-config.yaml",
+      "CLAUDE.md",
+      "CONTRIBUTING.md",
+      "DEFERRED_CLEANUPS.md",
+      "LICENSE",
+      "SECURITY.md",
+      "documentation",
+      "nnunetv2",
+      "pyproject.toml",
+      "readme.md",
+      "setup.py"
+    ],
+    "loc_total": 49494,
+    "loc_by_ext": {
+      ".py": 41522,
+      ".md": 6645,
+      ".yml": 1004,
+      ".sh": 183,
+      ".toml": 117,
+      ".yaml": 23
+    }
+  },
+  "entry_points": [
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "setup.py",
+      "kind": "manifest"
+    },
+    {
+      "path": "documentation/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "nnunetv2/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "nnunetv2/configuration.py",
+      "kind": "script"
+    },
+    {
+      "path": "nnunetv2/paths.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml",
+      "setup.py"
+    ],
+    "python": [
+      "SimpleITK",
+      "acvl-utils",
+      "batchgenerators",
+      "batchgeneratorsv2",
+      "blosc2",
+      "dynamic-network-architectures",
+      "einops",
+      "graphviz",
+      "imagecodecs",
+      "matplotlib",
+      "nibabel",
+      "numpy",
+      "pandas",
+      "requests",
+      "safetensors",
+      "scikit-image",
+      "scikit-learn",
+      "scipy",
+      "seaborn",
+      "tifffile",
+      "timm",
+      "torch",
+      "tqdm",
+      "yacs"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "nnunetv2/tests/test_argmax_first_axis.py",
+      "nnunetv2/tests/test_blosc2_read_ahead.py",
+      "nnunetv2/tests/test_blosc2_save_case.py",
+      "nnunetv2/tests/test_checkpoints.py",
+      "nnunetv2/tests/test_checkpoint_best_hook.py",
+      "nnunetv2/tests/test_chunked_losses.py",
+      "nnunetv2/tests/test_compile_helpers.py",
+      "nnunetv2/tests/test_compute_gaussian.py",
+      "nnunetv2/tests/test_copy_file_if_newer.py",
+      "nnunetv2/tests/test_cropping_bbox.py",
+      "nnunetv2/tests/test_dataset_fingerprint.py",
+      "nnunetv2/tests/test_data_loader_bbox.py",
+      "nnunetv2/tests/test_data_loader_threads.py",
+      "nnunetv2/tests/test_ddp_batch_dice.py",
+      "nnunetv2/tests/test_ddp_external_loggers.py",
+      "nnunetv2/tests/test_ddp_oversampling.py",
+      "nnunetv2/tests/test_do_split.py",
+      "nnunetv2/tests/test_evaluate_predictions.py",
+      "nnunetv2/tests/test_find_best_configuration.py",
+      "nnunetv2/tests/test_find_objects.py",
+      "nnunetv2/tests/test_foreground_locations.py",
+      "nnunetv2/tests/test_model_download.py",
+      "nnunetv2/tests/test_model_export.py",
+      "nnunetv2/tests/test_model_identifiers.py",
+      "nnunetv2/tests/test_natural_image_tiff_compression.py"
+    ],
+    "count": 65,
+    "ci": [
+      ".github/workflows/bug-fix-pr.yml",
+      ".github/workflows/issue-agent.yml",
+      ".github/workflows/pr-agent.yml",
+      ".github/workflows/publish.yml",
+      ".github/workflows/run_tests_nnunet.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": "                                 Apache License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "documentation/competitions/FLARE24/Task_2/inference_flare_task2.py",
+        "line": 130,
+        "snippet": "self.network.eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "documentation/competitions/FLARE24/Task_2/inference_flare_task2.py",
+        "line": 306,
+        "snippet": "self.network.eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "documentation/competitions/Toothfairy2/inference_script_semseg_only_customInf2.py",
+        "line": 32,
+        "snippet": "self.network.eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "nnunetv2/inference/predict_from_raw_data.py",
+        "line": 701,
+        "snippet": "self.network.eval()"
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "nnunetv2/tests/integration_tests/run_nnunet_inference.py",
+        "line": 31,
+        "snippet": "subprocess.call(\"nnUNetv2_predict -i nnunetv2/tests/github_actions_output -o nnunetv2/tests/github_actions_output -d 300 -tr nnUNetTrainer -c 3d_fullres -f 0 -d"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "nnunetv2/tests/test_foreground_locations.py",
+        "line": 136,
+        "snippet": "revived = pickle.loads(pickle.dumps(store))"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "nnunetv2/tests/test_serialization.py",
+        "line": 354,
+        "snippet": "'    os.system(command)\\n')"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "nnunetv2/utilities/serialization.py",
+        "line": 239,
+        "snippet": "return pickle.load(f)"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "DEFERRED_CLEANUPS.md",
+        "line": 123,
+        "snippet": "`torch.load(weights_only=True)`. Before 2.6 that can be tricked into running code (CVE-2025-32434), so"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "SECURITY.md",
+        "line": 27,
+        "snippet": "anything else (`UntrustedPickleError`). `.pth` files are loaded with `torch.load(weights_only=True)` from torch 2.6"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "documentation/changelog.md",
+        "line": 36,
+        "snippet": "`.pth` checkpoints are loaded with `torch.load(weights_only=True)` from torch 2.6 on. Before 2.6 torch's restricted"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "documentation/changelog.md",
+        "line": 274,
+        "snippet": "`.pth` is a pickle, and `torch.load(..., weights_only=False)` runs any code the file contains; a safetensors file is a"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/bug-fix-pr.yml",
+        "line": 68,
+        "snippet": "sudo apt-get update -qq"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/bug-fix-pr.yml",
+        "line": 69,
+        "snippet": "sudo apt-get install -y --no-install-recommends bubblewrap socat"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/bug-fix-pr.yml",
+        "line": 71,
+        "snippet": "sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/issue-agent.yml",
+        "line": 213,
+        "snippet": "sudo apt-get update -qq"
+      }
+    ],
+    "scanned_files": 355,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-12-04|Add nnUNetTrainer_onlyMirror01_SV"
+  ],
+  "key_files": [
+    "documentation/__init__.py",
+    "nnunetv2/__init__.py",
+    "nnunetv2/configuration.py",
+    "nnunetv2/paths.py",
+    "pyproject.toml",
+    "setup.py",
+    "LICENSE",
+    "nnunetv2/inference/predict_streaming.py",
+    "nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py",
+    "nnunetv2/inference/predict_from_raw_data.py",
+    "nnunetv2/tests/test_resampling.py",
+    "nnunetv2/dataset_conversion/Dataset237_LIDC.py"
+  ],
+  "read_priority": [
+    {
+      "path": "documentation/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "nnunetv2/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "nnunetv2/configuration.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "nnunetv2/paths.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "nnunetv2/inference/predict_streaming.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "nnunetv2/inference/predict_from_raw_data.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "setup.py",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "nnunetv2/tests/test_argmax_first_axis.py",
+      "why": "测试样例"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "repo": "MIC-DKFZ/nnUNet",
+  "commit": "fa7502514fa1a400ffc139648ddcc4763b08a257",
+  "files_read": [
+    {
+      "path": "pyproject.toml",
+      "lines": "1-107",
+      "purpose": "依赖、Python 版本、console scripts"
+    },
+    {
+      "path": "nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py",
+      "lines": "110-376, 712-793",
+      "purpose": "训练器、Windows compile 分支、5-fold split"
+    },
+    {
+      "path": "nnunetv2/evaluation/evaluate_predictions.py",
+      "lines": "177-208",
+      "purpose": "Dice/IoU 评估"
+    },
+    {
+      "path": "documentation/getting-started/installation-and-setup.md",
+      "lines": "1-162",
+      "purpose": "Windows/macOS 安装与环境变量"
+    },
+    {
+      "path": "nnunetv2/run/run_training.py",
+      "lines": "180-405",
+      "purpose": "训练入口与 fold/配置参数"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "pyproject 暴露 plan/preprocess/train/predict/evaluate/ensemble/postprocessing 等 20+ 个 console scripts。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pyproject.toml:63-91"
+      ],
+      "note": "源码清单，未执行。"
+    },
+    {
+      "id": "C2",
+      "claim": "5-fold split 使用固定 seed 12345，并在 do_split 中生成。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py:712-747"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C3",
+      "claim": "Windows 上 torch.compile 被显式关闭，避免无 triton wheel 的崩溃。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py:355-376"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C4",
+      "claim": "评估入口计算每个类别的 Dice 与 IoU，并支持 NaN。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "nnunetv2/evaluation/evaluate_predictions.py:177-198"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C5",
+      "claim": "官方安装文档给出 Windows/macOS 路径与 PowerShell 环境变量示例。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "documentation/getting-started/installation-and-setup.md:8-10",
+        "documentation/getting-started/installation-and-setup.md:98-104"
+      ],
+      "note": "文档证据 E1；未执行安装。"
+    }
+  ],
+  "verification": [
+    {
+      "what": "git rev-parse HEAD (MIC-DKFZ/nnUNet)",
+      "command": "git rev-parse HEAD",
+      "exit": 0,
+      "output": "fa7502514fa1a400ffc139648ddcc4763b08a257"
+    }
+  ],
+  "unverified": [
+    "未安装 torch/nnunetv2，未运行 plan/preprocess/train/predict/evaluate。",
+    "未验证 6GB RTX 3060 能否完成任何 3D 配置。",
+    "未核对论文—代码差异（需要具体论文与数据集）。"
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "repo": "xihaian251/experiment-doctor",
+  "commit": "3d1adc2ed5dce4c82d67a2bb4c4db9c51d3e3254",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "name": "论文→结构化方法拆解",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M2",
+      "name": "模块池",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M3",
+      "name": "医学分割基线工程",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M4",
+      "name": "实验验证与结果管理",
+      "weight": 3,
+      "met": true,
+      "evidence": "src/experiment_doctor/v1/run/runner.py:168-240",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "M5",
+      "name": "科研流程编排",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S1",
+      "name": "WorkBuddy/CLI/MCP 入口",
+      "weight": 1,
+      "met": true,
+      "evidence": "pyproject.toml:1-40",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S2",
+      "name": "论文—代码—数据—实验关联",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S3",
+      "name": "多 Agent 独立审查",
+      "weight": 1,
+      "met": true,
+      "evidence": "src/experiment_doctor/v1/verify/checks.py:1-6",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S4",
+      "name": "模块兼容性/组合搜索",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S5",
+      "name": "医学图像专用能力",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "name": "自主调研",
+      "max": 15,
+      "raw": 13,
+      "level": "E2",
+      "evidence": [
+        "src/experiment_doctor/v1/run/runner.py:168-240"
+      ],
+      "reason": "捕获/审计闭环清楚；未接真实训练。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "捕获/审计闭环清楚；未接真实训练。"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "源码深审",
+      "max": 15,
+      "raw": 14,
+      "level": "E2",
+      "evidence": [
+        "src/experiment_doctor/v1/run/runner.py:1-7",
+        "src/experiment_doctor/v1/verify/checks.py:119-180"
+      ],
+      "reason": "核心是实际代码与确定性检查。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "核心是实际代码与确定性检查。"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "证据可核",
+      "max": 15,
+      "raw": 13,
+      "level": "E2",
+      "evidence": [
+        "src/experiment_doctor/v1/verify/checks.py:35-180"
+      ],
+      "reason": "hash/路径/artifact 证据可复核。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "hash/路径/artifact 证据可复核。"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "name": "执行验证",
+      "max": 15,
+      "raw": 15,
+      "level": "E3",
+      "evidence": [
+        "README.md:1-180"
+      ],
+      "reason": "212 tests + 本机 demo V001–V006 全 PASS。",
+      "confidence": "high"
+    },
+    {
+      "id": "D6",
+      "name": "持续迭代",
+      "max": 10,
+      "raw": 7,
+      "level": "E2",
+      "evidence": [
+        "README.md:1-180"
+      ],
+      "reason": "2026-09-27 提交，仍新；版本迭代需观察。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "2026-09-27 提交，仍新；版本迭代需观察。"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "name": "WorkBuddy 适配",
+      "max": 10,
+      "raw": 8,
+      "level": "E3",
+      "evidence": [
+        "pyproject.toml:1-40"
+      ],
+      "reason": "Windows Python 3.13 下安装依赖并实跑成功。",
+      "confidence": "high",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "Windows Python 3.13 下安装依赖并实跑成功。"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "name": "安全与维护",
+      "max": 5,
+      "raw": 4,
+      "level": "E2",
+      "evidence": [
+        "LICENSE"
+      ],
+      "reason": "Apache-2.0；capture wrapper 本身攻击面小。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "Apache-2.0；capture wrapper 本身攻击面小。"
+        }
+      ]
+    }
+  ],
+  "notes": "实验证据层核心；与 MLflow 互补。"
+}

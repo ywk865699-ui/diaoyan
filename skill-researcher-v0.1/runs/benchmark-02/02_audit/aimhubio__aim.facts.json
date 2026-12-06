@@ -1,0 +1,437 @@
+{
+  "repo": "aimhubio/aim",
+  "url": "https://github.com/aimhubio/aim",
+  "slug": "aimhubio__aim",
+  "acquired_at": "2026-12-06T15:53:49+08:00",
+  "method": "git clone --depth 1",
+  "local_path": "D:\\Temp\\bench02\\clones\\aimhubio__aim",
+  "commit": "6e098e38065364c76b2bb7c028f266e53b647642",
+  "commit_date": "2025-12-31T17:24:10Z",
+  "branch": "main",
+  "repo_meta": {
+    "stars": 6305,
+    "forks": 416,
+    "license": "Apache-2.0",
+    "pushed_at": "2026-11-07T03:07:01Z",
+    "archived": false,
+    "desc": "Aim 💫 — An easy-to-use & supercharged open-source experiment tracker.",
+    "type_guess": "unknown"
+  },
+  "tree": {
+    "file_count": 2092,
+    "dir_count": 625,
+    "total_kb": 42518.2,
+    "top_level": [
+      ".coveragerc",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".readthedocs.yaml",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "MANIFEST.in",
+      "README.md",
+      "aim",
+      "docker",
+      "docs",
+      "examples",
+      "main.py",
+      "package-lock.json",
+      "performance_tests",
+      "pyproject.toml",
+      "pytest.ini",
+      "requirements.dev.txt",
+      "requirements.txt",
+      "ruff.toml",
+      "setup.py",
+      "tests",
+      "troubleshooting"
+    ],
+    "loc_total": 148747,
+    "loc_by_ext": {
+      ".tsx": 53848,
+      ".ts": 50076,
+      ".py": 34493,
+      ".md": 7451,
+      ".js": 601,
+      ".css": 462,
+      ".yml": 412,
+      ".jsx": 348,
+      ".html": 283,
+      ".ini": 275
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "setup.py",
+      "kind": "manifest"
+    },
+    {
+      "path": "main.py",
+      "kind": "cli"
+    },
+    {
+      "path": "aim/__about__.py",
+      "kind": "script"
+    },
+    {
+      "path": "aim/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "aim/__version__.py",
+      "kind": "script"
+    },
+    {
+      "path": "aim/acme.py",
+      "kind": "script"
+    },
+    {
+      "path": "aim/catboost.py",
+      "kind": "script"
+    },
+    {
+      "path": "aim/distributed_hugging_face.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml",
+      "requirements.txt",
+      "setup.py",
+      "docs/requirements.txt",
+      "examples/requirements.txt",
+      "performance_tests/requirements.txt",
+      "tests/requirements.txt"
+    ],
+    "python": [
+      "-e .",
+      "-e ./aim/web/ui",
+      "-r ../requirements.txt",
+      "Cython",
+      "Keras",
+      "Keras-Applications",
+      "Keras-Preprocessing",
+      "Pillow",
+      "aim",
+      "azure-storage-blob # for deeplake",
+      "boto3",
+      "deeplake<4.0.0 # update when proper documentation is available",
+      "fastapi",
+      "flake8",
+      "httpx",
+      "m2r2",
+      "mistune",
+      "numpy",
+      "pandas",
+      "parameterized",
+      "pytest",
+      "pytest-cov",
+      "scikit-learn",
+      "scipy",
+      "sphinx",
+      "sphinx-copybutton",
+      "sphinx_rtd_theme",
+      "tensorboard",
+      "tensorflow",
+      "tensorflow-estimator",
+      "termcolor",
+      "torch",
+      "torchvision",
+      "wandb"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "aim/web/ui/src/App.test.tsx",
+      "aim/web/ui/src/components/kit/Input/Input.test.tsx",
+      "aim/web/ui/src/components/kit/Switcher/Switcher.test.tsx",
+      "aim/web/ui/src/components/kit/Test/Test.test.tsx",
+      "aim/web/ui/src/components/kit_v2/Button/Button.test.tsx",
+      "aim/web/ui/src/components/kit_v2/Dialog/Dialog.test.tsx",
+      "aim/web/ui/src/components/kit_v2/Icon/Icon.test.tsx",
+      "aim/web/ui/src/components/kit_v2/IconButton/IconButton.test.tsx",
+      "aim/web/ui/src/components/kit_v2/Select/Select.test.tsx",
+      "aim/web/ui/src/components/kit_v2/Separator/Separator.test.tsx",
+      "aim/web/ui/src/components/kit_v2/Slider/Slider.test.tsx",
+      "aim/web/ui/src/components/kit_v2/Tabs/Tabs.test.tsx",
+      "aim/web/ui/src/components/kit_v2/Toast/Toast.test.tsx",
+      "aim/web/ui/src/components/kit_v2/Tooltip/Tooltip.test.tsx",
+      "aim/web/ui/src/services/models/runs/util.test.ts",
+      "aim/web/ui/src/tests/hooks/model/createModel.test.ts",
+      "aim/web/ui/src/tests/hooks/model/useModel.test.ts",
+      "aim/web/ui/src/tests/utils/index.ts",
+      "aim/web/ui/src/tests/utils/app/getFilteredSystemMetrics.test.ts",
+      "aim/web/ui/src/tests/utils/app/getSystemMetricsFromColumns.test.ts",
+      "aim/web/ui/src/utils/helper/getPathSegments/getPathSegments.test.ts",
+      "aim/web/ui/src/utils/helper/getSVGString/getSVGString.test.ts",
+      "aim/web/ui/src/utils/helper/getValue/getValue.test.ts",
+      "aim/web/ui/src/utils/helper/measureTextWidth/measureTextWidth.test.ts",
+      "aim/web/ui/src/utils/helper/toTextEllipsis/toTextEllipsis.test.ts"
+    ],
+    "count": 67,
+    "ci": [
+      ".github/workflows/create-docker-image.yml",
+      ".github/workflows/nightly-release.yml",
+      ".github/workflows/pull-request.yml",
+      ".github/workflows/python-package.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": "                                 Apache License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "aim/ext/transport/config.py",
+        "line": 7,
+        "snippet": "AIM_RT_BEARER_TOKEN = '__AIM_RT_BEARER_TOKEN__'"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "aim/storage/query.py",
+        "line": 159,
+        "snippet": "return eval(self._checker, restricted_globals, namespace)"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "aim/web/ui/src/pages/Report/Report.tsx",
+        "line": 35,
+        "snippet": "const match = /language-(\\w+)/.exec(className || '');"
+      },
+      {
+        "pattern": "node_exec",
+        "severity": "high",
+        "why": "Node 命令执行",
+        "file": "aim/web/ui/tasks/cli/commands/createComponent.js",
+        "line": 77,
+        "snippet": "// execSync(`eslint ${path}/*.{ts,tsx} --quiet --fix`);"
+      },
+      {
+        "pattern": "node_exec",
+        "severity": "high",
+        "why": "Node 命令执行",
+        "file": "aim/web/ui/tasks/cli/commands/createComponent.js",
+        "line": 78,
+        "snippet": "execSync(cmd, {"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "docs/source/using/remote_tracking.md",
+        "line": 190,
+        "snippet": "model.eval()"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "setup.py",
+        "line": 115,
+        "snippet": "os.system('{} setup.py clean --all'.format(sys.executable))"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "setup.py",
+        "line": 118,
+        "snippet": "os.system(f'{sys.executable} setup.py sdist bdist_wheel --universal')"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "setup.py",
+        "line": 121,
+        "snippet": "os.system('twine upload dist/*')"
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "setup.py",
+        "line": 125,
+        "snippet": "os.system('git tag v{0}'.format(VERSION))"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "aim/ext/notifier/slack_notifier.py",
+        "line": 18,
+        "snippet": "requests.post(self.url, json={'text': msg})"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "aim/ext/notifier/workplace_notifier.py",
+        "line": 20,
+        "snippet": "requests.post(self.url, json={'message': msg}, params=params)"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "aim/ext/transport/client.py",
+        "line": 210,
+        "snippet": "response = requests.post(endpoint, json=request_data, headers=self.request_headers, verify=self.ssl_certfile)"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "aim/ext/transport/client.py",
+        "line": 267,
+        "snippet": "response = requests.post("
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "aim/ext/transport/tracking.py",
+        "line": 119,
+        "snippet": "kwargs = decode_tree(unpack_args(base64.b64decode(args)))"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "aim/ext/transport/tracking.py",
+        "line": 178,
+        "snippet": "args = decode_tree(unpack_args(base64.b64decode(args)))"
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "aim/sdk/repo.py",
+        "line": 14,
+        "snippet": "from aim.ext.sshfs.utils import mount_remote_repo, unmount_remote_repo"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/create-docker-image.yml",
+        "line": 23,
+        "snippet": "sudo systemctl enable --now docker"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/python-package.yml",
+        "line": 73,
+        "snippet": "sudo systemctl enable --now docker"
+      }
+    ],
+    "scanned_files": 1769,
+    "skipped_binary_or_large": 1
+  },
+  "recent_commits": [
+    "2025-12-31|add build permissions (#3381)"
+  ],
+  "key_files": [
+    "README.md",
+    "main.py",
+    "aim/__about__.py",
+    "aim/__init__.py",
+    "aim/__version__.py",
+    "aim/acme.py",
+    "aim/catboost.py",
+    "aim/distributed_hugging_face.py",
+    "pyproject.toml",
+    "requirements.txt",
+    "setup.py",
+    "LICENSE"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "main.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "aim/__about__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "aim/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "aim/__version__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "aim/acme.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "aim/catboost.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "aim/distributed_hugging_face.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "aim/ext/pynvml.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "aim/web/ui/src/services/models/imagesExplore/imagesExploreAppModel.ts",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "aim/web/ui/src/services/models/explorer/metricsModelMethods.ts",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "requirements.txt",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "aim/web/ui/src/App.test.tsx",
+      "why": "测试样例"
+    }
+  ]
+}

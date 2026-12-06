@@ -1,0 +1,140 @@
+{
+  "repo": "PrathamLearnsToCode/paper2code",
+  "url": "https://github.com/PrathamLearnsToCode/paper2code",
+  "slug": "PrathamLearnsToCode__paper2code",
+  "acquired_at": "2026-12-06T15:46:52+08:00",
+  "method": "git clone --depth 1",
+  "local_path": "D:\\Temp\\bench02\\clones\\PrathamLearnsToCode__paper2code",
+  "commit": "96ba0796f558627d91471b88ffd9901ba0ef4e83",
+  "commit_date": "2026-11-10T04:55:52+05:30",
+  "branch": "main",
+  "repo_meta": {
+    "stars": 1554,
+    "forks": 180,
+    "license": "MIT",
+    "pushed_at": "2026-11-09T23:25:54Z",
+    "archived": false,
+    "desc": "Agent skill to turn any arxiv paper into a working implementation",
+    "type_guess": "skill"
+  },
+  "tree": {
+    "file_count": 49,
+    "dir_count": 16,
+    "total_kb": 344.2,
+    "top_level": [
+      "LICENSE",
+      "README.md",
+      "skills"
+    ],
+    "loc_total": 7772,
+    "loc_by_ext": {
+      ".md": 3949,
+      ".py": 3627,
+      ".yaml": 190,
+      ".txt": 6
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    }
+  ],
+  "deps": {
+    "files": [],
+    "python": [],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": false,
+    "files": [],
+    "count": 0,
+    "ci": []
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "skills/paper2code/knowledge/paper_to_code_mistakes.md",
+        "line": 298,
+        "snippet": "### model.eval() vs model.train()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "skills/paper2code/knowledge/paper_to_code_mistakes.md",
+        "line": 301,
+        "snippet": "model.eval()   # Disables dropout and uses running stats for batch norm"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "skills/paper2code/knowledge/paper_to_code_mistakes.md",
+        "line": 304,
+        "snippet": "# CRITICAL: Always call model.eval() before evaluation/inference"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "skills/paper2code/worked/ddpm/src/evaluate.py",
+        "line": 123,
+        "snippet": "model.eval()"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "skills/paper2code/worked/ddpm/src/evaluate.py",
+        "line": 59,
+        "snippet": "checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)"
+      }
+    ],
+    "scanned_files": 46,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-11-10|Link to TensorTonic research problems"
+  ],
+  "key_files": [
+    "README.md",
+    "LICENSE",
+    "skills/paper2code/worked/attention_is_all_you_need/src/model.py",
+    "skills/paper2code/scripts/fetch_paper.py",
+    "skills/paper2code/worked/ddpm/src/model.py",
+    "skills/paper2code/scripts/extract_structure.py",
+    "skills/paper2code/worked/ddpm/src/utils.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "skills/paper2code/worked/attention_is_all_you_need/src/model.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "skills/paper2code/scripts/fetch_paper.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "skills/paper2code/worked/ddpm/src/model.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    }
+  ]
+}

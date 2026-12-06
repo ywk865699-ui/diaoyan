@@ -1,0 +1,220 @@
+{
+  "repo": "xihaian251/paper-doctor",
+  "url": "https://github.com/xihaian251/paper-doctor",
+  "slug": "xihaian251__paper-doctor",
+  "acquired_at": "2026-12-06T16:30:12+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor",
+  "commit": "ad73389372b739606fa3f56bd1253bce11e812da",
+  "commit_date": "2026-09-29T18:50:06+08:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 108,
+    "dir_count": 26,
+    "total_kb": 2057.9,
+    "top_level": [
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      "CHANGELOG.md",
+      "LICENSE",
+      "MANIFEST.in",
+      "README.md",
+      "examples",
+      "phase0",
+      "phase1",
+      "phase2",
+      "phase3",
+      "pyproject.toml",
+      "release",
+      "scripts",
+      "src",
+      "tests"
+    ],
+    "loc_total": 31312,
+    "loc_by_ext": {
+      ".py": 12466,
+      ".json": 9560,
+      ".md": 8354,
+      ".yml": 650,
+      ".txt": 230,
+      ".toml": 52
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "scripts/build_onboarding_kit.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/fetch_acceptance_inputs.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/support.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/test_acceptance_gmmvi.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/test_acceptance_input_fetcher.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/test_acceptance_rtdl.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml"
+    ],
+    "python": [
+      "PyYAML"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "tests/support.py",
+      "tests/test_acceptance_gmmvi.py",
+      "tests/test_acceptance_input_fetcher.py",
+      "tests/test_acceptance_rtdl.py",
+      "tests/test_acceptance_tabm.py",
+      "tests/test_adversarial_matrix.py",
+      "tests/test_audit_end_to_end.py",
+      "tests/test_block_oracle.py",
+      "tests/test_block_rules.py",
+      "tests/test_canonical_bytes.py",
+      "tests/test_cli.py",
+      "tests/test_latex_index_oracle.py",
+      "tests/test_manifest_validation.py",
+      "tests/test_pd_firewall.py",
+      "tests/test_phase2_firewalls.py",
+      "tests/test_phase3_firewalls.py",
+      "tests/test_rd_findings_contract.py",
+      "tests/test_readme_example.py",
+      "tests/test_rules_unit.py",
+      "tests/test_tabular_grammar.py",
+      "tests/fixtures/rd_findings_gmmvi_0.1.0.json",
+      "tests/fixtures/rd_findings_rtdl_0.1.0.json",
+      "tests/fixtures/RD_SNAPSHOTS.md",
+      "tests/fixtures/rtdl_pilot_README.md"
+    ],
+    "count": 24,
+    "ci": [
+      ".github/workflows/gates.yml",
+      ".github/workflows/publish-pypi.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": ""
+  },
+  "risk": {
+    "hits": [],
+    "scanned_files": 100,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-09-29|docs(release): freeze the 0.1.0 identity and the program final state"
+  ],
+  "key_files": [
+    "README.md",
+    "scripts/build_onboarding_kit.py",
+    "scripts/fetch_acceptance_inputs.py",
+    "tests/support.py",
+    "tests/test_acceptance_gmmvi.py",
+    "tests/test_acceptance_input_fetcher.py",
+    "tests/test_acceptance_rtdl.py",
+    "pyproject.toml",
+    "LICENSE",
+    "src/paper_doctor/rules.py",
+    "src/paper_doctor/latex_index.py",
+    "tests/test_pd_firewall.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "scripts/build_onboarding_kit.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/fetch_acceptance_inputs.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/support.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_acceptance_gmmvi.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_acceptance_input_fetcher.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_acceptance_rtdl.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "src/paper_doctor/rules.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/paper_doctor/latex_index.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "tests/test_pd_firewall.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "tests/support.py",
+      "why": "测试样例"
+    }
+  ]
+}

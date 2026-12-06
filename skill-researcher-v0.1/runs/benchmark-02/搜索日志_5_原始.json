@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-06T15:44:15+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "monai in:name stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:44:15+08:00",
+      "status": 200,
+      "total_count": 19,
+      "returned": 15,
+      "taken": 13
+    },
+    {
+      "query": "PyMIC medical segmentation stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:44:15+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    },
+    {
+      "query": "mlflow experiment tracking stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:44:15+08:00",
+      "status": 200,
+      "total_count": 6,
+      "returned": 6,
+      "taken": 5
+    },
+    {
+      "query": "facebookresearch hydra stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:44:15+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    },
+    {
+      "query": "medical segmentation pytorch toolkit stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:44:15+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    }
+  ],
+  "total_candidates": 123,
+  "added_this_run": 18
+}

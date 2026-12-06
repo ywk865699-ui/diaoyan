@@ -1,0 +1,223 @@
+{
+  "repo": "xihaian251/experiment-doctor",
+  "url": "https://github.com/xihaian251/experiment-doctor",
+  "slug": "xihaian251__experiment-doctor",
+  "acquired_at": "2026-12-06T16:30:09+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\bench02\\clones\\xihaian251__experiment-doctor",
+  "commit": "3d1adc2ed5dce4c82d67a2bb4c4db9c51d3e3254",
+  "commit_date": "2026-09-27T22:32:19+08:00",
+  "branch": "master",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 158,
+    "dir_count": 55,
+    "total_kb": 1078.9,
+    "top_level": [
+      ".github",
+      ".gitignore",
+      "CHANGELOG.md",
+      "EXPERIMENT_DOCTOR_SCHEMA_REFINEMENT_REPORT.md",
+      "EXPERIMENT_DOCTOR_V0_1_MVP_REPORT.md",
+      "EXPERIMENT_DOCTOR_V0_1_RULESET_REPORT.md",
+      "LICENSE",
+      "README.md",
+      "docs",
+      "examples",
+      "pyproject.toml",
+      "release",
+      "rule_acceptance.json",
+      "scripts",
+      "src",
+      "tests"
+    ],
+    "loc_total": 22650,
+    "loc_by_ext": {
+      ".py": 16669,
+      ".md": 4972,
+      ".json": 658,
+      ".yml": 237,
+      ".toml": 55,
+      ".txt": 40,
+      ".yaml": 19
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "scripts/make_mini_fixture.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/run_crda_acceptance.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/run_gmmvi_acceptance.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/run_rule_acceptance.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/run_torchssl_acceptance.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/run_v1_full_pipeline_check.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml"
+    ],
+    "python": [
+      "PyYAML",
+      "pydantic",
+      "typer"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "tests/builders.py",
+      "tests/conftest.py",
+      "tests/test_aggregation.py",
+      "tests/test_audit_checks.py",
+      "tests/test_crda_adapter.py",
+      "tests/test_gmmvi_adapter.py",
+      "tests/test_packaging.py",
+      "tests/test_provenance.py",
+      "tests/test_rules.py",
+      "tests/test_scanner.py",
+      "tests/test_torchssl_adapter.py",
+      "tests/test_v1_audit_integration.py",
+      "tests/test_v1_lock_capture.py",
+      "tests/test_v1_run_capture.py",
+      "tests/test_v1_verify.py",
+      "tests/__init__.py",
+      "tests/fixtures/mini_gmmvi/reported_matched.json",
+      "tests/fixtures/mini_gmmvi/reported_mismatch.json",
+      "tests/fixtures/mini_gmmvi/extracted/evaluations/results/GMM20_EVAL/samtrux_gmm20/run_0.csv",
+      "tests/fixtures/mini_gmmvi/extracted/evaluations/results/GMM20_EVAL/samtrux_gmm20/run_0_config.yml",
+      "tests/fixtures/mini_gmmvi/extracted/evaluations/results/GMM20_EVAL/samtrux_gmm20/run_1.csv",
+      "tests/fixtures/mini_gmmvi/extracted/evaluations/results/GMM20_EVAL/samtrux_gmm20/run_1_config.yml",
+      "tests/fixtures/mini_gmmvi/extracted/evaluations/results/Planar4_EVAL/samtrux_planar_4/run_0.csv",
+      "tests/fixtures/mini_gmmvi/extracted/evaluations/results/Planar4_EVAL/samtrux_planar_4/run_0_config.yml",
+      "tests/fixtures/mini_gmmvi/extracted/evaluations/results/Planar4_EVAL/samtrux_planar_4/run_1.csv"
+    ],
+    "count": 65,
+    "ci": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/publish-pypi.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": ""
+  },
+  "risk": {
+    "hits": [],
+    "scanned_files": 144,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-09-27|docs: index the v1.0.0 reports by git-blob hash instead of working-file hash"
+  ],
+  "key_files": [
+    "README.md",
+    "scripts/make_mini_fixture.py",
+    "scripts/run_crda_acceptance.py",
+    "scripts/run_gmmvi_acceptance.py",
+    "scripts/run_rule_acceptance.py",
+    "scripts/run_torchssl_acceptance.py",
+    "scripts/run_v1_full_pipeline_check.py",
+    "pyproject.toml",
+    "LICENSE",
+    "src/experiment_doctor/adapters/gmmvi.py",
+    "src/experiment_doctor/adapters/torchssl.py",
+    "tests/test_rules.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "scripts/make_mini_fixture.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/run_crda_acceptance.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/run_gmmvi_acceptance.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/run_rule_acceptance.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/run_torchssl_acceptance.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/run_v1_full_pipeline_check.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "src/experiment_doctor/adapters/gmmvi.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/experiment_doctor/adapters/torchssl.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "tests/test_rules.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "tests/builders.py",
+      "why": "测试样例"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "repo": "xihaian251/paper-doctor",
+  "commit": "ad73389372b739606fa3f56bd1253bce11e812da",
+  "files_read": [
+    {
+      "path": "README.md",
+      "lines": "1-160",
+      "purpose": "PD001–PD007 与工作流"
+    },
+    {
+      "path": "src/paper_doctor/rules.py",
+      "lines": "43-70, 1661-1667",
+      "purpose": "规则定义/评估"
+    },
+    {
+      "path": "src/paper_doctor/audit.py",
+      "lines": "1-120",
+      "purpose": "bundle 审计入口"
+    },
+    {
+      "path": "src/paper_doctor/latex_index.py",
+      "lines": "1-100",
+      "purpose": "LaTeX 文档顺序/ref 解析"
+    },
+    {
+      "path": "pyproject.toml",
+      "lines": "1-40",
+      "purpose": "Python/依赖"
+    },
+    {
+      "path": "tests/test_pd_firewall.py",
+      "lines": "1-100",
+      "purpose": "防火墙测试"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Paper Doctor 定义 PD001–PD007 共 7 条 claim 证据规则。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/paper_doctor/rules.py:43-70"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C2",
+      "claim": "audit 从 bundle 读取 claim/evidence/links，并输出 PASS/FAIL/INCONCLUSIVE/NOT_APPLICABLE/NOT_RUN。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/paper_doctor/audit.py:1-120"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C3",
+      "claim": "latex_index 处理文档顺序、ref 解析和表格/图定位，避免只看字符串。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/paper_doctor/latex_index.py:1-100"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C4",
+      "claim": "quickstart 本机实跑 exit 0：PASS 4, FAIL 1, INCONCLUSIVE 2, NOT_APPLICABLE 4, NOT_RUN 2。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "README.md:1-160"
+      ],
+      "note": "运行记录见 04_verification/paper_doctor_quickstart.txt。"
+    },
+    {
+      "id": "C5",
+      "claim": "完整测试 210 passed, 18 failed, 70 errors；失败集中在缺失 acceptance corpus/pilot 输入，不是全部规则逻辑失败。",
+      "verdict": "Partial",
+      "evidence": [
+        "tests/test_pd_firewall.py:1-100"
+      ],
+      "note": "运行记录见 04_verification/paper_doctor_pytest.txt。"
+    }
+  ],
+  "verification": [
+    {
+      "what": "pytest -q (paper-doctor)",
+      "command": "python -m pytest -q",
+      "exit": 1,
+      "output": "18 failed, 210 passed, 70 errors (missing acceptance corpus)"
+    },
+    {
+      "what": "paper_doctor audit examples/quickstart",
+      "command": "python -c 'from paper_doctor.cli import main; main()' audit examples/quickstart",
+      "exit": 0,
+      "output": "PASS 4; FAIL 1; INCONCLUSIVE 2"
+    }
+  ],
+  "unverified": [
+    "未在真实医学论文上运行。",
+    "未补齐 acceptance corpus，完整测试未全绿。",
+    "未验证 PDF→LaTeX 的解析质量。"
+  ]
+}

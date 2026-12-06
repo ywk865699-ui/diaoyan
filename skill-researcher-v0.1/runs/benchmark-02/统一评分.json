@@ -1,0 +1,3046 @@
+{
+  "generated_at": "2026-12-06T16:56:25+08:00",
+  "rubric": "skill-researcher/references/scoring-rubric.md v1",
+  "formula": {
+    "D1": "15 * sum(met weights) / 20",
+    "D2_D8": "min(raw, max*cap[level])",
+    "cap": {
+      "E0": 0.2,
+      "E1": 0.5,
+      "E2": 0.9,
+      "E3": 1.0
+    }
+  },
+  "candidate_count": 12,
+  "candidates": [
+    {
+      "repo": "xihaian251/experiment-doctor",
+      "slug": "xihaian251__experiment-doctor",
+      "commit": "3d1adc2ed5dce4c82d67a2bb4c4db9c51d3e3254",
+      "d1": 3.75,
+      "scores": {
+        "D1": 3.75,
+        "D2": 13.0,
+        "D3": 13.5,
+        "D4": 13.0,
+        "D5": 15.0,
+        "D6": 7.0,
+        "D7": 8.0,
+        "D8": 4.0
+      },
+      "raw_total": 77.25,
+      "normalized": 77.2,
+      "dimensions": [
+        {
+          "id": "D2",
+          "name": "自主调研能力",
+          "max": 15,
+          "raw": 13.0,
+          "level": "E2",
+          "capped": 13.0,
+          "reason": "捕获/审计闭环清楚；未接真实训练。",
+          "evidence": [
+            "src/experiment_doctor/v1/run/runner.py:168-240"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "捕获/审计闭环清楚；未接真实训练。"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "name": "源码审查能力",
+          "max": 15,
+          "raw": 14.0,
+          "level": "E2",
+          "capped": 13.5,
+          "reason": "核心是实际代码与确定性检查。",
+          "evidence": [
+            "src/experiment_doctor/v1/run/runner.py:1-7",
+            "src/experiment_doctor/v1/verify/checks.py:119-180"
+          ],
+          "deductions": [
+            {
+              "points": 1,
+              "reason": "核心是实际代码与确定性检查。"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "name": "证据可靠性",
+          "max": 15,
+          "raw": 13.0,
+          "level": "E2",
+          "capped": 13.0,
+          "reason": "hash/路径/artifact 证据可复核。",
+          "evidence": [
+            "src/experiment_doctor/v1/verify/checks.py:35-180"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "hash/路径/artifact 证据可复核。"
+            }
+          ]
+        },
+        {
+          "id": "D5",
+          "name": "实际执行与验证能力",
+          "max": 15,
+          "raw": 15.0,
+          "level": "E3",
+          "capped": 15.0,
+          "reason": "212 tests + 本机 demo V001–V006 全 PASS。",
+          "evidence": [
+            "README.md:1-180"
+          ],
+          "deductions": []
+        },
+        {
+          "id": "D6",
+          "name": "持续迭代能力",
+          "max": 10,
+          "raw": 7.0,
+          "level": "E2",
+          "capped": 7.0,
+          "reason": "2026-09-27 提交，仍新；版本迭代需观察。",
+          "evidence": [
+            "README.md:1-180"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "2026-09-27 提交，仍新；版本迭代需观察。"
+            }
+          ]
+        },
+        {
+          "id": "D7",
+          "name": "WorkBuddy 适配性",
+          "max": 10,
+          "raw": 8.0,
+          "level": "E3",
+          "capped": 8.0,
+          "reason": "Windows Python 3.13 下安装依赖并实跑成功。",
+          "evidence": [
+            "pyproject.toml:1-40"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "Windows Python 3.13 下安装依赖并实跑成功。"
+            }
+          ]
+        },
+        {
+          "id": "D8",
+          "name": "安全性与维护性",
+          "max": 5,
+          "raw": 4.0,
+          "level": "E2",
+          "capped": 4.0,
+          "reason": "Apache-2.0；capture wrapper 本身攻击面小。",
+          "evidence": [
+            "LICENSE"
+          ],
+          "deductions": [
+            {
+              "points": 1,
+              "reason": "Apache-2.0；capture wrapper 本身攻击面小。"
+            }
+          ]
+        }
+      ],
+      "criteria_hits": [
+        {
+          "id": "M1",
+          "name": "论文→结构化方法拆解",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M2",
+          "name": "模块池",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M3",
+          "name": "医学分割基线工程",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M4",
+          "name": "实验验证与结果管理",
+          "weight": 3,
+          "met": true,
+          "evidence": "src/experiment_doctor/v1/run/runner.py:168-240",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "M5",
+          "name": "科研流程编排",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S1",
+          "name": "WorkBuddy/CLI/MCP 入口",
+          "weight": 1,
+          "met": true,
+          "evidence": "pyproject.toml:1-40",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S2",
+          "name": "论文—代码—数据—实验关联",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S3",
+          "name": "多 Agent 独立审查",
+          "weight": 1,
+          "met": true,
+          "evidence": "src/experiment_doctor/v1/verify/checks.py:1-6",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S4",
+          "name": "模块兼容性/组合搜索",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S5",
+          "name": "医学图像专用能力",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        }
+      ],
+      "coverage": {
+        "claims_total": 5,
+        "claims_evidenced": 5,
+        "unverified_claims": 0,
+        "unverified_items": 2,
+        "evidence_coverage": 1.0,
+        "static_coverage": 0.25,
+        "key_files_read": 3,
+        "key_files_total": 12,
+        "runtime_coverage": 0.0,
+        "runnable_entries": 7,
+        "entries_run": 0,
+        "successful_runs": 2,
+        "verified_dimensions": 7
+      },
+      "license": "Apache-2.0",
+      "archived": null,
+      "stars": null,
+      "pushed_at": "2026-09-27T22:32:19+08:00",
+      "notes": "实验证据层核心；与 MLflow 互补。",
+      "portfolio_decision": "B",
+      "single_repo_verdict": "D",
+      "single_repo_reason": "D1=3.8/15 < 8，核心需求对不上"
+    },
+    {
+      "repo": "Project-MONAI/MONAI",
+      "slug": "Project-MONAI__MONAI",
+      "commit": "f300d3def29bfd2de1717b3a46881ba92d5cda17",
+      "d1": 8.25,
+      "scores": {
+        "D1": 8.25,
+        "D2": 12.0,
+        "D3": 13.5,
+        "D4": 12.0,
+        "D5": 12.0,
+        "D6": 9.0,
+        "D7": 7.0,
+        "D8": 3.0
+      },
+      "raw_total": 76.75,
+      "normalized": 76.8,
+      "dimensions": [
+        {
+          "id": "D2",
+          "name": "自主调研能力",
+          "max": 15,
+          "raw": 12.0,
+          "level": "E2",
+          "capped": 12.0,
+          "reason": "Bundle/ConfigParser/网络注册形成可组合结构；未执行。",
+          "evidence": [
+            "monai/bundle/__init__.py:14-46"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "Bundle/ConfigParser/网络注册形成可组合结构；未执行。"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "name": "源码审查能力",
+          "max": 15,
+          "raw": 14.0,
+          "level": "E2",
+          "capped": 13.5,
+          "reason": "配置解析和 workflow 生命周期是真实实现，不是 README。",
+          "evidence": [
+            "monai/bundle/config_parser.py:14-240",
+            "monai/bundle/workflows.py:578-712"
+          ],
+          "deductions": [
+            {
+              "points": 1,
+              "reason": "配置解析和 workflow 生命周期是真实实现，不是 README。"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "name": "证据可靠性",
+          "max": 15,
+          "raw": 12.0,
+          "level": "E2",
+          "capped": 12.0,
+          "reason": "bundle 有配置与元数据校验入口；本轮未跑。",
+          "evidence": [
+            "monai/bundle/scripts.py:938-1068"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "bundle 有配置与元数据校验入口；本轮未跑。"
+            }
+          ]
+        },
+        {
+          "id": "D5",
+          "name": "实际执行与验证能力",
+          "max": 15,
+          "raw": 12.0,
+          "level": "E2",
+          "capped": 12.0,
+          "reason": "959 个测试文件，未执行；无本机 torch。",
+          "evidence": [
+            "monai/bundle/scripts.py:1068-1100",
+            "tests/__init__.py"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "959 个测试文件，未执行；无本机 torch。"
+            }
+          ]
+        },
+        {
+          "id": "D6",
+          "name": "持续迭代能力",
+          "max": 10,
+          "raw": 9.0,
+          "level": "E2",
+          "capped": 9.0,
+          "reason": "2026-12-01 仍有提交，生态活跃。",
+          "evidence": [
+            "README.md:20-104"
+          ],
+          "deductions": [
+            {
+              "points": 1,
+              "reason": "2026-12-01 仍有提交，生态活跃。"
+            }
+          ]
+        },
+        {
+          "id": "D7",
+          "name": "WorkBuddy 适配性",
+          "max": 10,
+          "raw": 7.0,
+          "level": "E2",
+          "capped": 7.0,
+          "reason": "Windows 可用但依赖 torch>=2.12.1；本机未装。",
+          "evidence": [
+            "pyproject.toml:16-47"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "Windows 可用但依赖 torch>=2.12.1；本机未装。"
+            }
+          ]
+        },
+        {
+          "id": "D8",
+          "name": "安全性与维护性",
+          "max": 5,
+          "raw": 3.0,
+          "level": "E2",
+          "capped": 3.0,
+          "reason": "Apache-2.0；大依赖与供应链需锁定版本。",
+          "evidence": [
+            "LICENSE"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "Apache-2.0；大依赖与供应链需锁定版本。"
+            }
+          ]
+        }
+      ],
+      "criteria_hits": [
+        {
+          "id": "M1",
+          "name": "论文→结构化方法拆解",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M2",
+          "name": "模块池",
+          "weight": 3,
+          "met": true,
+          "evidence": "monai/bundle/config_parser.py:14-240",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "M3",
+          "name": "医学分割基线工程",
+          "weight": 3,
+          "met": true,
+          "evidence": "monai/networks/nets/__init__.py:14-160",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "M4",
+          "name": "实验验证与结果管理",
+          "weight": 3,
+          "met": true,
+          "evidence": "monai/bundle/workflows.py:679-685",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "M5",
+          "name": "科研流程编排",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S1",
+          "name": "WorkBuddy/CLI/MCP 入口",
+          "weight": 1,
+          "met": true,
+          "evidence": "monai/bundle/scripts.py:938-1068",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S2",
+          "name": "论文—代码—数据—实验关联",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S3",
+          "name": "多 Agent 独立审查",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S4",
+          "name": "模块兼容性/组合搜索",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S5",
+          "name": "医学图像专用能力",
+          "weight": 1,
+          "met": true,
+          "evidence": "monai/networks/nets/__init__.py:14-160",
+          "note": "源码/运行证据"
+        }
+      ],
+      "coverage": {
+        "claims_total": 5,
+        "claims_evidenced": 5,
+        "unverified_claims": 0,
+        "unverified_items": 3,
+        "evidence_coverage": 1.0,
+        "static_coverage": 0.083,
+        "key_files_read": 1,
+        "key_files_total": 12,
+        "runtime_coverage": 0.0,
+        "runnable_entries": 5,
+        "entries_run": 0,
+        "successful_runs": 1,
+        "verified_dimensions": 7
+      },
+      "license": "Apache-2.0",
+      "archived": false,
+      "stars": 8901,
+      "pushed_at": "2026-12-05T11:07:53Z",
+      "notes": "模块运行时/配置组合的最强候选；需要 torch 环境才能落地。",
+      "portfolio_decision": "B",
+      "single_repo_verdict": "C",
+      "single_repo_reason": "未达 A 的全部门槛，按改造处理"
+    },
+    {
+      "repo": "xihaian251/result-doctor",
+      "slug": "xihaian251__result-doctor",
+      "commit": "1a7bc184d02f4a630fe9b52ba8a35e143f3a11b0",
+      "d1": 3.75,
+      "scores": {
+        "D1": 3.75,
+        "D2": 12.0,
+        "D3": 13.0,
+        "D4": 13.0,
+        "D5": 13.0,
+        "D6": 6.0,
+        "D7": 8.0,
+        "D8": 4.0
+      },
+      "raw_total": 72.75,
+      "normalized": 72.8,
+      "dimensions": [
+        {
+          "id": "D2",
+          "name": "自主调研能力",
+          "max": 15,
+          "raw": 12.0,
+          "level": "E2",
+          "capped": 12.0,
+          "reason": "规则/CLI 清楚；未接真实结果。",
+          "evidence": [
+            "src/result_doctor/rules.py:825-828"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "规则/CLI 清楚；未接真实结果。"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "name": "源码审查能力",
+          "max": 15,
+          "raw": 13.0,
+          "level": "E2",
+          "capped": 13.0,
+          "reason": "manifest→bundle→rule 是真实数据流。",
+          "evidence": [
+            "src/result_doctor/manifest.py:135-247"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "manifest→bundle→rule 是真实数据流。"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "name": "证据可靠性",
+          "max": 15,
+          "raw": 13.0,
+          "level": "E2",
+          "capped": 13.0,
+          "reason": "artifact 存在性与逐规则 finding 可核。",
+          "evidence": [
+            "src/result_doctor/manifest.py:135-247"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "artifact 存在性与逐规则 finding 可核。"
+            }
+          ]
+        },
+        {
+          "id": "D5",
+          "name": "实际执行与验证能力",
+          "max": 15,
+          "raw": 13.0,
+          "level": "E3",
+          "capped": 13.0,
+          "reason": "fixture CLI exit 0；完整测试有 3 个 fixture 失败已定位。",
+          "evidence": [
+            "README.md:1-147"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "fixture CLI exit 0；完整测试有 3 个 fixture 失败已定位。"
+            }
+          ]
+        },
+        {
+          "id": "D6",
+          "name": "持续迭代能力",
+          "max": 10,
+          "raw": 6.0,
+          "level": "E2",
+          "capped": 6.0,
+          "reason": "2026-09-28 提交，较新但项目小。",
+          "evidence": [
+            "README.md:1-147"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "2026-09-28 提交，较新但项目小。"
+            }
+          ]
+        },
+        {
+          "id": "D7",
+          "name": "WorkBuddy 适配性",
+          "max": 10,
+          "raw": 8.0,
+          "level": "E3",
+          "capped": 8.0,
+          "reason": "Windows 下 fixture 实跑成功。",
+          "evidence": [
+            "pyproject.toml:1-40"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "Windows 下 fixture 实跑成功。"
+            }
+          ]
+        },
+        {
+          "id": "D8",
+          "name": "安全性与维护性",
+          "max": 5,
+          "raw": 4.0,
+          "level": "E2",
+          "capped": 4.0,
+          "reason": "Apache-2.0；只读审计，风险低。",
+          "evidence": [
+            "LICENSE"
+          ],
+          "deductions": [
+            {
+              "points": 1,
+              "reason": "Apache-2.0；只读审计，风险低。"
+            }
+          ]
+        }
+      ],
+      "criteria_hits": [
+        {
+          "id": "M1",
+          "name": "论文→结构化方法拆解",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M2",
+          "name": "模块池",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M3",
+          "name": "医学分割基线工程",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M4",
+          "name": "实验验证与结果管理",
+          "weight": 3,
+          "met": true,
+          "evidence": "src/result_doctor/rules.py:825-828",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "M5",
+          "name": "科研流程编排",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S1",
+          "name": "WorkBuddy/CLI/MCP 入口",
+          "weight": 1,
+          "met": true,
+          "evidence": "pyproject.toml:1-40",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S2",
+          "name": "论文—代码—数据—实验关联",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S3",
+          "name": "多 Agent 独立审查",
+          "weight": 1,
+          "met": true,
+          "evidence": "src/result_doctor/manifest.py:135-247",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S4",
+          "name": "模块兼容性/组合搜索",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S5",
+          "name": "医学图像专用能力",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        }
+      ],
+      "coverage": {
+        "claims_total": 5,
+        "claims_evidenced": 5,
+        "unverified_claims": 0,
+        "unverified_items": 2,
+        "evidence_coverage": 1.0,
+        "static_coverage": 0.417,
+        "key_files_read": 5,
+        "key_files_total": 12,
+        "runtime_coverage": 0.0,
+        "runnable_entries": 7,
+        "entries_run": 0,
+        "successful_runs": 1,
+        "verified_dimensions": 7
+      },
+      "license": "Apache-2.0",
+      "archived": null,
+      "stars": null,
+      "pushed_at": "2026-09-28T21:54:01+08:00",
+      "notes": "结果审计层；与 Experiment Doctor 的 bundle 对接。",
+      "portfolio_decision": "B",
+      "single_repo_verdict": "D",
+      "single_repo_reason": "D1=3.8/15 < 8，核心需求对不上"
+    },
+    {
+      "repo": "hydra-ecosystem/hydra",
+      "slug": "hydra-ecosystem__hydra",
+      "commit": "975652a79285905487bff29137d531c52548a130",
+      "d1": 3.0,
+      "scores": {
+        "D1": 3.0,
+        "D2": 11.0,
+        "D3": 12.0,
+        "D4": 11.0,
+        "D5": 13.0,
+        "D6": 9.0,
+        "D7": 8.0,
+        "D8": 4.0
+      },
+      "raw_total": 71.0,
+      "normalized": 71.0,
+      "dimensions": [
+        {
+          "id": "D2",
+          "name": "自主调研能力",
+          "max": 15,
+          "raw": 11.0,
+          "level": "E2",
+          "capped": 11.0,
+          "reason": "默认列表/覆盖机制完整，实际 multirun 已跑。",
+          "evidence": [
+            "hydra/_internal/config_loader_impl.py:406-440"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "默认列表/覆盖机制完整，实际 multirun 已跑。"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "name": "源码审查能力",
+          "max": 15,
+          "raw": 12.0,
+          "level": "E2",
+          "capped": 12.0,
+          "reason": "组合核心是真实代码。",
+          "evidence": [
+            "hydra/_internal/defaults_list.py:891-914",
+            "hydra/compose.py:9-45"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "组合核心是真实代码。"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "name": "证据可靠性",
+          "max": 15,
+          "raw": 11.0,
+          "level": "E2",
+          "capped": 11.0,
+          "reason": "每个 run 保存 .hydra 配置；不保存实验结果。",
+          "evidence": [
+            "hydra/main.py:16-52"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "每个 run 保存 .hydra 配置；不保存实验结果。"
+            }
+          ]
+        },
+        {
+          "id": "D5",
+          "name": "实际执行与验证能力",
+          "max": 15,
+          "raw": 13.0,
+          "level": "E3",
+          "capped": 13.0,
+          "reason": "4 个组合实跑成功；未接真实训练。",
+          "evidence": [
+            "hydra/main.py:16-52"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "4 个组合实跑成功；未接真实训练。"
+            }
+          ]
+        },
+        {
+          "id": "D6",
+          "name": "持续迭代能力",
+          "max": 10,
+          "raw": 9.0,
+          "level": "E2",
+          "capped": 9.0,
+          "reason": "2026-12-06 仍有提交，维护活跃。",
+          "evidence": [
+            "README.md:1-80"
+          ],
+          "deductions": [
+            {
+              "points": 1,
+              "reason": "2026-12-06 仍有提交，维护活跃。"
+            }
+          ]
+        },
+        {
+          "id": "D7",
+          "name": "WorkBuddy 适配性",
+          "max": 10,
+          "raw": 8.0,
+          "level": "E3",
+          "capped": 8.0,
+          "reason": "Windows pip 安装并实跑成功。",
+          "evidence": [
+            "pyproject.toml:1-100"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "Windows pip 安装并实跑成功。"
+            }
+          ]
+        },
+        {
+          "id": "D8",
+          "name": "安全性与维护性",
+          "max": 5,
+          "raw": 4.0,
+          "level": "E2",
+          "capped": 4.0,
+          "reason": "MIT；配置注入需要限制不可信 config。",
+          "evidence": [
+            "LICENSE"
+          ],
+          "deductions": [
+            {
+              "points": 1,
+              "reason": "MIT；配置注入需要限制不可信 config。"
+            }
+          ]
+        }
+      ],
+      "criteria_hits": [
+        {
+          "id": "M1",
+          "name": "论文→结构化方法拆解",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M2",
+          "name": "模块池",
+          "weight": 3,
+          "met": true,
+          "evidence": "hydra/_internal/defaults_list.py:891-914",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "M3",
+          "name": "医学分割基线工程",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M4",
+          "name": "实验验证与结果管理",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M5",
+          "name": "科研流程编排",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S1",
+          "name": "WorkBuddy/CLI/MCP 入口",
+          "weight": 1,
+          "met": true,
+          "evidence": "hydra/main.py:16-52",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S2",
+          "name": "论文—代码—数据—实验关联",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S3",
+          "name": "多 Agent 独立审查",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S4",
+          "name": "模块兼容性/组合搜索",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S5",
+          "name": "医学图像专用能力",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        }
+      ],
+      "coverage": {
+        "claims_total": 5,
+        "claims_evidenced": 5,
+        "unverified_claims": 0,
+        "unverified_items": 2,
+        "evidence_coverage": 1.0,
+        "static_coverage": 0.167,
+        "key_files_read": 2,
+        "key_files_total": 12,
+        "runtime_coverage": 0.0,
+        "runnable_entries": 6,
+        "entries_run": 0,
+        "successful_runs": 1,
+        "verified_dimensions": 7
+      },
+      "license": "MIT",
+      "archived": false,
+      "stars": 10791,
+      "pushed_at": "2026-12-06T07:08:44Z",
+      "notes": "配置层直接采用；不是模块池。",
+      "portfolio_decision": "B",
+      "single_repo_verdict": "D",
+      "single_repo_reason": "D1=3.0/15 < 8，核心需求对不上"
+    },
+    {
+      "repo": "MIC-DKFZ/nnUNet",
+      "slug": "MIC-DKFZ__nnUNet",
+      "commit": "fa7502514fa1a400ffc139648ddcc4763b08a257",
+      "d1": 3.75,
+      "scores": {
+        "D1": 3.75,
+        "D2": 12.0,
+        "D3": 13.0,
+        "D4": 10.0,
+        "D5": 11.0,
+        "D6": 9.0,
+        "D7": 7.0,
+        "D8": 3.0
+      },
+      "raw_total": 68.75,
+      "normalized": 68.8,
+      "dimensions": [
+        {
+          "id": "D2",
+          "name": "自主调研能力",
+          "max": 15,
+          "raw": 12.0,
+          "level": "E2",
+          "capped": 12.0,
+          "reason": "入口多且覆盖完整训练生命周期；未实际执行。",
+          "evidence": [
+            "pyproject.toml:63-91"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "入口多且覆盖完整训练生命周期；未实际执行。"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "name": "源码审查能力",
+          "max": 15,
+          "raw": 13.0,
+          "level": "E2",
+          "capped": 13.0,
+          "reason": "核心训练/评估逻辑可读，Windows 分支有明确处理。",
+          "evidence": [
+            "nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py:355-376",
+            "nnunetv2/evaluation/evaluate_predictions.py:177-198"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "核心训练/评估逻辑可读，Windows 分支有明确处理。"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "name": "证据可靠性",
+          "max": 15,
+          "raw": 10.0,
+          "level": "E2",
+          "capped": 10.0,
+          "reason": "固定 split 与评估指标可核；实验记录/失败管理不足。",
+          "evidence": [
+            "nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py:712-747"
+          ],
+          "deductions": [
+            {
+              "points": 5,
+              "reason": "固定 split 与评估指标可核；实验记录/失败管理不足。"
+            }
+          ]
+        },
+        {
+          "id": "D5",
+          "name": "实际执行与验证能力",
+          "max": 15,
+          "raw": 11.0,
+          "level": "E2",
+          "capped": 11.0,
+          "reason": "有 65 个测试文件，但本机未安装依赖、未执行。",
+          "evidence": [
+            "nnunetv2/tests/test_do_split.py",
+            "nnunetv2/tests/test_evaluate_predictions.py"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "有 65 个测试文件，但本机未安装依赖、未执行。"
+            }
+          ]
+        },
+        {
+          "id": "D6",
+          "name": "持续迭代能力",
+          "max": 10,
+          "raw": 9.0,
+          "level": "E2",
+          "capped": 9.0,
+          "reason": "2026-12-04 仍有提交，维护活跃；无正式 release 说明。",
+          "evidence": [
+            "README.md:1-88"
+          ],
+          "deductions": [
+            {
+              "points": 1,
+              "reason": "2026-12-04 仍有提交，维护活跃；无正式 release 说明。"
+            }
+          ]
+        },
+        {
+          "id": "D7",
+          "name": "WorkBuddy 适配性",
+          "max": 10,
+          "raw": 7.0,
+          "level": "E2",
+          "capped": 7.0,
+          "reason": "Windows 文档明确，但 torch/3D 训练对 6GB 显存压力大。",
+          "evidence": [
+            "documentation/getting-started/installation-and-setup.md:8-10",
+            "documentation/getting-started/installation-and-setup.md:98-104"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "Windows 文档明确，但 torch/3D 训练对 6GB 显存压力大。"
+            }
+          ]
+        },
+        {
+          "id": "D8",
+          "name": "安全性与维护性",
+          "max": 5,
+          "raw": 3.0,
+          "level": "E2",
+          "capped": 3.0,
+          "reason": "Apache-2.0；风险扫描有 subprocess/eval 命中，需限定在可信数据与命令。",
+          "evidence": [
+            "SECURITY.md:1-20"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "Apache-2.0；风险扫描有 subprocess/eval 命中，需限定在可信数据与命令。"
+            }
+          ]
+        }
+      ],
+      "criteria_hits": [
+        {
+          "id": "M1",
+          "name": "论文→结构化方法拆解",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M2",
+          "name": "模块池",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M3",
+          "name": "医学分割基线工程",
+          "weight": 3,
+          "met": true,
+          "evidence": "pyproject.toml:63-91",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "M4",
+          "name": "实验验证与结果管理",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M5",
+          "name": "科研流程编排",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S1",
+          "name": "WorkBuddy/CLI/MCP 入口",
+          "weight": 1,
+          "met": true,
+          "evidence": "pyproject.toml:63-91",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S2",
+          "name": "论文—代码—数据—实验关联",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S3",
+          "name": "多 Agent 独立审查",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S4",
+          "name": "模块兼容性/组合搜索",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S5",
+          "name": "医学图像专用能力",
+          "weight": 1,
+          "met": true,
+          "evidence": "nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py:712-747",
+          "note": "源码/运行证据"
+        }
+      ],
+      "coverage": {
+        "claims_total": 5,
+        "claims_evidenced": 5,
+        "unverified_claims": 0,
+        "unverified_items": 3,
+        "evidence_coverage": 1.0,
+        "static_coverage": 0.167,
+        "key_files_read": 2,
+        "key_files_total": 12,
+        "runtime_coverage": 0.0,
+        "runnable_entries": 5,
+        "entries_run": 0,
+        "successful_runs": 1,
+        "verified_dimensions": 7
+      },
+      "license": "Apache-2.0",
+      "archived": false,
+      "stars": 9100,
+      "pushed_at": "2026-12-04T10:09:47Z",
+      "notes": "基线引擎首选；不把安装文档当成实机跑通。",
+      "portfolio_decision": "B",
+      "single_repo_verdict": "D",
+      "single_repo_reason": "D1=3.8/15 < 8，核心需求对不上"
+    },
+    {
+      "repo": "xihaian251/paper-doctor",
+      "slug": "xihaian251__paper-doctor",
+      "commit": "ad73389372b739606fa3f56bd1253bce11e812da",
+      "d1": 1.5,
+      "scores": {
+        "D1": 1.5,
+        "D2": 11.0,
+        "D3": 13.0,
+        "D4": 13.0,
+        "D5": 12.0,
+        "D6": 6.0,
+        "D7": 8.0,
+        "D8": 4.0
+      },
+      "raw_total": 68.5,
+      "normalized": 68.5,
+      "dimensions": [
+        {
+          "id": "D2",
+          "name": "自主调研能力",
+          "max": 15,
+          "raw": 11.0,
+          "level": "E2",
+          "capped": 11.0,
+          "reason": "claim/evidence/verdict 结构完整；未接真实论文。",
+          "evidence": [
+            "src/paper_doctor/rules.py:43-70"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "claim/evidence/verdict 结构完整；未接真实论文。"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "name": "源码审查能力",
+          "max": 15,
+          "raw": 13.0,
+          "level": "E2",
+          "capped": 13.0,
+          "reason": "规则与 LaTeX 索引是实际代码。",
+          "evidence": [
+            "src/paper_doctor/audit.py:1-120",
+            "src/paper_doctor/latex_index.py:1-100"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "规则与 LaTeX 索引是实际代码。"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "name": "证据可靠性",
+          "max": 15,
+          "raw": 13.0,
+          "level": "E2",
+          "capped": 13.0,
+          "reason": "claim 到证据的 finding 可复核。",
+          "evidence": [
+            "src/paper_doctor/rules.py:43-70"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "claim 到证据的 finding 可复核。"
+            }
+          ]
+        },
+        {
+          "id": "D5",
+          "name": "实际执行与验证能力",
+          "max": 15,
+          "raw": 12.0,
+          "level": "E3",
+          "capped": 12.0,
+          "reason": "quickstart 实跑 exit 0；完整测试受 corpus 缺失影响。",
+          "evidence": [
+            "README.md:1-160"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "quickstart 实跑 exit 0；完整测试受 corpus 缺失影响。"
+            }
+          ]
+        },
+        {
+          "id": "D6",
+          "name": "持续迭代能力",
+          "max": 10,
+          "raw": 6.0,
+          "level": "E2",
+          "capped": 6.0,
+          "reason": "2026-09-29 提交，较新。",
+          "evidence": [
+            "README.md:1-160"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "2026-09-29 提交，较新。"
+            }
+          ]
+        },
+        {
+          "id": "D7",
+          "name": "WorkBuddy 适配性",
+          "max": 10,
+          "raw": 8.0,
+          "level": "E3",
+          "capped": 8.0,
+          "reason": "Windows 下 quickstart 实跑成功。",
+          "evidence": [
+            "pyproject.toml:1-40"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "Windows 下 quickstart 实跑成功。"
+            }
+          ]
+        },
+        {
+          "id": "D8",
+          "name": "安全性与维护性",
+          "max": 5,
+          "raw": 4.0,
+          "level": "E2",
+          "capped": 4.0,
+          "reason": "Apache-2.0；只读审计。",
+          "evidence": [
+            "LICENSE"
+          ],
+          "deductions": [
+            {
+              "points": 1,
+              "reason": "Apache-2.0；只读审计。"
+            }
+          ]
+        }
+      ],
+      "criteria_hits": [
+        {
+          "id": "M1",
+          "name": "论文→结构化方法拆解",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M2",
+          "name": "模块池",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M3",
+          "name": "医学分割基线工程",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M4",
+          "name": "实验验证与结果管理",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M5",
+          "name": "科研流程编排",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S1",
+          "name": "WorkBuddy/CLI/MCP 入口",
+          "weight": 1,
+          "met": true,
+          "evidence": "pyproject.toml:1-40",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S2",
+          "name": "论文—代码—数据—实验关联",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S3",
+          "name": "多 Agent 独立审查",
+          "weight": 1,
+          "met": true,
+          "evidence": "src/paper_doctor/rules.py:43-70",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S4",
+          "name": "模块兼容性/组合搜索",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S5",
+          "name": "医学图像专用能力",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        }
+      ],
+      "coverage": {
+        "claims_total": 5,
+        "claims_evidenced": 5,
+        "unverified_claims": 0,
+        "unverified_items": 3,
+        "evidence_coverage": 1.0,
+        "static_coverage": 0.417,
+        "key_files_read": 5,
+        "key_files_total": 12,
+        "runtime_coverage": 0.0,
+        "runnable_entries": 7,
+        "entries_run": 0,
+        "successful_runs": 1,
+        "verified_dimensions": 7
+      },
+      "license": "Apache-2.0",
+      "archived": null,
+      "stars": null,
+      "pushed_at": "2026-09-29T18:50:06+08:00",
+      "notes": "论文 claim 审计层；与 Result Doctor 共享 evidence-first 思路。",
+      "portfolio_decision": "B",
+      "single_repo_verdict": "D",
+      "single_repo_reason": "D1=1.5/15 < 8，核心需求对不上"
+    },
+    {
+      "repo": "mlflow/mlflow",
+      "slug": "mlflow__mlflow",
+      "commit": "e79419042304998a5dc9732cd7597b40d94b48f6",
+      "d1": 3.75,
+      "scores": {
+        "D1": 3.75,
+        "D2": 12.0,
+        "D3": 13.0,
+        "D4": 11.0,
+        "D5": 8.0,
+        "D6": 9.0,
+        "D7": 7.0,
+        "D8": 3.0
+      },
+      "raw_total": 66.75,
+      "normalized": 66.8,
+      "dimensions": [
+        {
+          "id": "D2",
+          "name": "自主调研能力",
+          "max": 15,
+          "raw": 12.0,
+          "level": "E2",
+          "capped": 12.0,
+          "reason": "tracking API 完整；本机未跑通。",
+          "evidence": [
+            "mlflow/tracking/client.py:609-690"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "tracking API 完整；本机未跑通。"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "name": "源码审查能力",
+          "max": 15,
+          "raw": 13.0,
+          "level": "E2",
+          "capped": 13.0,
+          "reason": "run/metric/artifact/search 都是实际实现。",
+          "evidence": [
+            "mlflow/tracking/fluent.py:449-530",
+            "mlflow/tracking/client.py:3996-4060"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "run/metric/artifact/search 都是实际实现。"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "name": "证据可靠性",
+          "max": 15,
+          "raw": 11.0,
+          "level": "E2",
+          "capped": 11.0,
+          "reason": "run 元数据可检索；实验证据仍需外部审计。",
+          "evidence": [
+            "mlflow/tracking/client.py:3996-4060"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "run 元数据可检索；实验证据仍需外部审计。"
+            }
+          ]
+        },
+        {
+          "id": "D5",
+          "name": "实际执行与验证能力",
+          "max": 15,
+          "raw": 8.0,
+          "level": "E2",
+          "capped": 8.0,
+          "reason": "本机 SQLite model registry 失败；未完成 E3。",
+          "evidence": [
+            "mlflow/tracking/fluent.py:1144-1190"
+          ],
+          "deductions": [
+            {
+              "points": 7,
+              "reason": "本机 SQLite model registry 失败；未完成 E3。"
+            }
+          ]
+        },
+        {
+          "id": "D6",
+          "name": "持续迭代能力",
+          "max": 10,
+          "raw": 9.0,
+          "level": "E2",
+          "capped": 9.0,
+          "reason": "2026-12-06 仍有提交，活跃。",
+          "evidence": [
+            "README.md:1-80"
+          ],
+          "deductions": [
+            {
+              "points": 1,
+              "reason": "2026-12-06 仍有提交，活跃。"
+            }
+          ]
+        },
+        {
+          "id": "D7",
+          "name": "WorkBuddy 适配性",
+          "max": 10,
+          "raw": 7.0,
+          "level": "E2",
+          "capped": 7.0,
+          "reason": "OS Independent，但本机需要 server/registry 配置。",
+          "evidence": [
+            "pyproject.toml:9-40"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "OS Independent，但本机需要 server/registry 配置。"
+            }
+          ]
+        },
+        {
+          "id": "D8",
+          "name": "安全性与维护性",
+          "max": 5,
+          "raw": 3.0,
+          "level": "E2",
+          "capped": 3.0,
+          "reason": "Apache-2.0；server 暴露面与认证需配置。",
+          "evidence": [
+            "LICENSE"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "Apache-2.0；server 暴露面与认证需配置。"
+            }
+          ]
+        }
+      ],
+      "criteria_hits": [
+        {
+          "id": "M1",
+          "name": "论文→结构化方法拆解",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M2",
+          "name": "模块池",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M3",
+          "name": "医学分割基线工程",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M4",
+          "name": "实验验证与结果管理",
+          "weight": 3,
+          "met": true,
+          "evidence": "mlflow/tracking/fluent.py:449-530",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "M5",
+          "name": "科研流程编排",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S1",
+          "name": "WorkBuddy/CLI/MCP 入口",
+          "weight": 1,
+          "met": true,
+          "evidence": "pyproject.toml:9-40",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S2",
+          "name": "论文—代码—数据—实验关联",
+          "weight": 1,
+          "met": true,
+          "evidence": "mlflow/tracking/client.py:3996-4060",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S3",
+          "name": "多 Agent 独立审查",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S4",
+          "name": "模块兼容性/组合搜索",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S5",
+          "name": "医学图像专用能力",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        }
+      ],
+      "coverage": {
+        "claims_total": 4,
+        "claims_evidenced": 4,
+        "unverified_claims": 0,
+        "unverified_items": 3,
+        "evidence_coverage": 1.0,
+        "static_coverage": 0.5,
+        "key_files_read": 2,
+        "key_files_total": 4,
+        "runtime_coverage": 0.0,
+        "runnable_entries": 1,
+        "entries_run": 0,
+        "successful_runs": 0,
+        "verified_dimensions": 7
+      },
+      "license": "Apache-2.0",
+      "archived": null,
+      "stars": null,
+      "pushed_at": "2026-12-06T01:50:59Z",
+      "notes": "追踪层选型；不把本机失败写成源码不可用。",
+      "portfolio_decision": "B",
+      "single_repo_verdict": "D",
+      "single_repo_reason": "D1=3.8/15 < 8，核心需求对不上"
+    },
+    {
+      "repo": "Future-House/paper-qa",
+      "slug": "Future-House__paper-qa",
+      "commit": "c692d0dfeac4a0296599f7fe21a253a58b7ac12a",
+      "d1": 1.5,
+      "scores": {
+        "D1": 1.5,
+        "D2": 11.0,
+        "D3": 12.0,
+        "D4": 12.0,
+        "D5": 9.0,
+        "D6": 8.0,
+        "D7": 6.0,
+        "D8": 3.0
+      },
+      "raw_total": 62.5,
+      "normalized": 62.5,
+      "dimensions": [
+        {
+          "id": "D2",
+          "name": "自主调研能力",
+          "max": 15,
+          "raw": 11.0,
+          "level": "E2",
+          "capped": 11.0,
+          "reason": "agent tool 接口完整；依赖外部 LLM。",
+          "evidence": [
+            "src/paperqa/agents/tools.py:109-314"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "agent tool 接口完整；依赖外部 LLM。"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "name": "源码审查能力",
+          "max": 15,
+          "raw": 12.0,
+          "level": "E2",
+          "capped": 12.0,
+          "reason": "Context/score/citation 有真实实现。",
+          "evidence": [
+            "src/paperqa/types.py:238-286",
+            "src/paperqa/core.py:178-260"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "Context/score/citation 有真实实现。"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "name": "证据可靠性",
+          "max": 15,
+          "raw": 12.0,
+          "level": "E2",
+          "capped": 12.0,
+          "reason": "证据对象可追溯；不生成方法模块。",
+          "evidence": [
+            "src/paperqa/agents/tools.py:279-311"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "证据对象可追溯；不生成方法模块。"
+            }
+          ]
+        },
+        {
+          "id": "D5",
+          "name": "实际执行与验证能力",
+          "max": 15,
+          "raw": 9.0,
+          "level": "E2",
+          "capped": 9.0,
+          "reason": "90 个测试文件，未执行。",
+          "evidence": [
+            "tests/test_agents.py:1-80"
+          ],
+          "deductions": [
+            {
+              "points": 6,
+              "reason": "90 个测试文件，未执行。"
+            }
+          ]
+        },
+        {
+          "id": "D6",
+          "name": "持续迭代能力",
+          "max": 10,
+          "raw": 8.0,
+          "level": "E2",
+          "capped": 8.0,
+          "reason": "2026-11-30 仍有提交，活跃。",
+          "evidence": [
+            "README.md:1-60"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "2026-11-30 仍有提交，活跃。"
+            }
+          ]
+        },
+        {
+          "id": "D7",
+          "name": "WorkBuddy 适配性",
+          "max": 10,
+          "raw": 6.0,
+          "level": "E2",
+          "capped": 6.0,
+          "reason": "需要 LLM key 与网络；WorkBuddy 需代理/密钥管理。",
+          "evidence": [
+            "pyproject.toml:1-100"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "需要 LLM key 与网络；WorkBuddy 需代理/密钥管理。"
+            }
+          ]
+        },
+        {
+          "id": "D8",
+          "name": "安全性与维护性",
+          "max": 5,
+          "raw": 3.0,
+          "level": "E2",
+          "capped": 3.0,
+          "reason": "Apache-2.0；外部 API 数据外发是主要风险。",
+          "evidence": [
+            "LICENSE"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "Apache-2.0；外部 API 数据外发是主要风险。"
+            }
+          ]
+        }
+      ],
+      "criteria_hits": [
+        {
+          "id": "M1",
+          "name": "论文→结构化方法拆解",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M2",
+          "name": "模块池",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M3",
+          "name": "医学分割基线工程",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M4",
+          "name": "实验验证与结果管理",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M5",
+          "name": "科研流程编排",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S1",
+          "name": "WorkBuddy/CLI/MCP 入口",
+          "weight": 1,
+          "met": true,
+          "evidence": "src/paperqa/agents/tools.py:109-314",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S2",
+          "name": "论文—代码—数据—实验关联",
+          "weight": 1,
+          "met": true,
+          "evidence": "src/paperqa/types.py:238-286",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S3",
+          "name": "多 Agent 独立审查",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S4",
+          "name": "模块兼容性/组合搜索",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S5",
+          "name": "医学图像专用能力",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        }
+      ],
+      "coverage": {
+        "claims_total": 5,
+        "claims_evidenced": 5,
+        "unverified_claims": 0,
+        "unverified_items": 3,
+        "evidence_coverage": 1.0,
+        "static_coverage": 0.25,
+        "key_files_read": 3,
+        "key_files_total": 12,
+        "runtime_coverage": 0.0,
+        "runnable_entries": 7,
+        "entries_run": 0,
+        "successful_runs": 1,
+        "verified_dimensions": 7
+      },
+      "license": "Apache-2.0",
+      "archived": false,
+      "stars": 9740,
+      "pushed_at": "2026-11-30T12:39:33Z",
+      "notes": "Context 证据模型可参考；不作为主路径。",
+      "portfolio_decision": "D",
+      "single_repo_verdict": "D",
+      "single_repo_reason": "D1=1.5/15 < 8，核心需求对不上"
+    },
+    {
+      "repo": "HiLab-git/PyMIC",
+      "slug": "HiLab-git__PyMIC",
+      "commit": "aa3ef62c8ed8dcbce57be78fc30d1142e64e5dd4",
+      "d1": 3.75,
+      "scores": {
+        "D1": 3.75,
+        "D2": 10.0,
+        "D3": 12.0,
+        "D4": 9.0,
+        "D5": 9.0,
+        "D6": 5.0,
+        "D7": 6.0,
+        "D8": 3.0
+      },
+      "raw_total": 57.75,
+      "normalized": 57.8,
+      "dimensions": [
+        {
+          "id": "D2",
+          "name": "自主调研能力",
+          "max": 15,
+          "raw": 10.0,
+          "level": "E2",
+          "capped": 10.0,
+          "reason": "配置驱动训练/推理链路清楚；未执行。",
+          "evidence": [
+            "pymic/net_run/train.py:47-80"
+          ],
+          "deductions": [
+            {
+              "points": 5,
+              "reason": "配置驱动训练/推理链路清楚；未执行。"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "name": "源码审查能力",
+          "max": 15,
+          "raw": 12.0,
+          "level": "E2",
+          "capped": 12.0,
+          "reason": "网络/损失/变换/seed 都是实际代码。",
+          "evidence": [
+            "pymic/net_run/agent_seg.py:35-143",
+            "pymic/net_run/agent_abstract.py:13-74"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "网络/损失/变换/seed 都是实际代码。"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "name": "证据可靠性",
+          "max": 15,
+          "raw": 9.0,
+          "level": "E2",
+          "capped": 9.0,
+          "reason": "配置回写与日志可核；实验级证据不足。",
+          "evidence": [
+            "pymic/net_run/predict.py:41-66"
+          ],
+          "deductions": [
+            {
+              "points": 6,
+              "reason": "配置回写与日志可核；实验级证据不足。"
+            }
+          ]
+        },
+        {
+          "id": "D5",
+          "name": "实际执行与验证能力",
+          "max": 15,
+          "raw": 9.0,
+          "level": "E2",
+          "capped": 9.0,
+          "reason": "24 个测试文件，未执行；依赖未装。",
+          "evidence": [
+            "tests/__init__.py"
+          ],
+          "deductions": [
+            {
+              "points": 6,
+              "reason": "24 个测试文件，未执行；依赖未装。"
+            }
+          ]
+        },
+        {
+          "id": "D6",
+          "name": "持续迭代能力",
+          "max": 10,
+          "raw": 5.0,
+          "level": "E2",
+          "capped": 5.0,
+          "reason": "2026-04-30 后无新提交，维护节奏偏慢。",
+          "evidence": [
+            "README.md:1-40"
+          ],
+          "deductions": [
+            {
+              "points": 5,
+              "reason": "2026-04-30 后无新提交，维护节奏偏慢。"
+            }
+          ]
+        },
+        {
+          "id": "D7",
+          "name": "WorkBuddy 适配性",
+          "max": 10,
+          "raw": 6.0,
+          "level": "E2",
+          "capped": 6.0,
+          "reason": "Windows 可 pip 但 Python 2 classifier/旧依赖存在兼容风险。",
+          "evidence": [
+            "setup.py:35-41"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "Windows 可 pip 但 Python 2 classifier/旧依赖存在兼容风险。"
+            }
+          ]
+        },
+        {
+          "id": "D8",
+          "name": "安全性与维护性",
+          "max": 5,
+          "raw": 3.0,
+          "level": "E2",
+          "capped": 3.0,
+          "reason": "Apache-2.0；旧依赖需要安全扫描。",
+          "evidence": [
+            "LICENSE"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "Apache-2.0；旧依赖需要安全扫描。"
+            }
+          ]
+        }
+      ],
+      "criteria_hits": [
+        {
+          "id": "M1",
+          "name": "论文→结构化方法拆解",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M2",
+          "name": "模块池",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M3",
+          "name": "医学分割基线工程",
+          "weight": 3,
+          "met": true,
+          "evidence": "pymic/net_run/agent_seg.py:35-143",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "M4",
+          "name": "实验验证与结果管理",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M5",
+          "name": "科研流程编排",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S1",
+          "name": "WorkBuddy/CLI/MCP 入口",
+          "weight": 1,
+          "met": true,
+          "evidence": "setup.py:42-49",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S2",
+          "name": "论文—代码—数据—实验关联",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S3",
+          "name": "多 Agent 独立审查",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S4",
+          "name": "模块兼容性/组合搜索",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S5",
+          "name": "医学图像专用能力",
+          "weight": 1,
+          "met": true,
+          "evidence": "pymic/net_run/agent_seg.py:35-143",
+          "note": "源码/运行证据"
+        }
+      ],
+      "coverage": {
+        "claims_total": 5,
+        "claims_evidenced": 5,
+        "unverified_claims": 0,
+        "unverified_items": 3,
+        "evidence_coverage": 1.0,
+        "static_coverage": 0.091,
+        "key_files_read": 1,
+        "key_files_total": 11,
+        "runtime_coverage": 0.0,
+        "runnable_entries": 1,
+        "entries_run": 0,
+        "successful_runs": 1,
+        "verified_dimensions": 7
+      },
+      "license": "Apache-2.0",
+      "archived": false,
+      "stars": 360,
+      "pushed_at": "2026-04-30T03:09:27Z",
+      "notes": "适合借配置字典映射；不建议直接替换 nnU-Net。",
+      "portfolio_decision": "C",
+      "single_repo_verdict": "D",
+      "single_repo_reason": "D1=3.8/15 < 8，核心需求对不上"
+    },
+    {
+      "repo": "PrathamLearnsToCode/paper2code",
+      "slug": "PrathamLearnsToCode__paper2code",
+      "commit": "96ba0796f558627d91471b88ffd9901ba0ef4e83",
+      "d1": 3.0,
+      "scores": {
+        "D1": 3.0,
+        "D2": 8.0,
+        "D3": 10.0,
+        "D4": 11.0,
+        "D5": 8.0,
+        "D6": 7.0,
+        "D7": 6.0,
+        "D8": 3.0
+      },
+      "raw_total": 56.0,
+      "normalized": 56.0,
+      "dimensions": [
+        {
+          "id": "D2",
+          "name": "自主调研能力",
+          "max": 15,
+          "raw": 8.0,
+          "level": "E2",
+          "capped": 8.0,
+          "reason": "阶段编排是 prompt/文档驱动，脚本只覆盖前两步。",
+          "evidence": [
+            "skills/paper2code/SKILL.md:49-76"
+          ],
+          "deductions": [
+            {
+              "points": 7,
+              "reason": "阶段编排是 prompt/文档驱动，脚本只覆盖前两步。"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "name": "源码审查能力",
+          "max": 15,
+          "raw": 10.0,
+          "level": "E2",
+          "capped": 10.0,
+          "reason": "抽取脚本真实；贡献识别/生成仍靠 LLM。",
+          "evidence": [
+            "skills/paper2code/scripts/fetch_paper.py:274-336",
+            "skills/paper2code/scripts/extract_structure.py:21-195"
+          ],
+          "deductions": [
+            {
+              "points": 5,
+              "reason": "抽取脚本真实；贡献识别/生成仍靠 LLM。"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "name": "证据可靠性",
+          "max": 15,
+          "raw": 11.0,
+          "level": "E2",
+          "capped": 11.0,
+          "reason": "引用锚定与未指定标记设计强；无自动核验。",
+          "evidence": [
+            "skills/paper2code/pipeline/04_code_generation.md:47-314"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "引用锚定与未指定标记设计强；无自动核验。"
+            }
+          ]
+        },
+        {
+          "id": "D5",
+          "name": "实际执行与验证能力",
+          "max": 15,
+          "raw": 8.0,
+          "level": "E2",
+          "capped": 8.0,
+          "reason": "抽取脚本 E3；完整 pipeline 未跑。",
+          "evidence": [
+            "skills/paper2code/scripts/extract_structure.py:21-195"
+          ],
+          "deductions": [
+            {
+              "points": 7,
+              "reason": "抽取脚本 E3；完整 pipeline 未跑。"
+            }
+          ]
+        },
+        {
+          "id": "D6",
+          "name": "持续迭代能力",
+          "max": 10,
+          "raw": 7.0,
+          "level": "E2",
+          "capped": 7.0,
+          "reason": "2026-11-10 有提交，但无 tests。",
+          "evidence": [
+            "README.md:1-80"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "2026-11-10 有提交，但无 tests。"
+            }
+          ]
+        },
+        {
+          "id": "D7",
+          "name": "WorkBuddy 适配性",
+          "max": 10,
+          "raw": 6.0,
+          "level": "E2",
+          "capped": 6.0,
+          "reason": "需要 Bash/pip 与 LLM；WorkBuddy 适配需包装。",
+          "evidence": [
+            "skills/paper2code/SKILL.md:25-30"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "需要 Bash/pip 与 LLM；WorkBuddy 适配需包装。"
+            }
+          ]
+        },
+        {
+          "id": "D8",
+          "name": "安全性与维护性",
+          "max": 5,
+          "raw": 3.0,
+          "level": "E2",
+          "capped": 3.0,
+          "reason": "MIT；LLM 生成代码有安全/正确性风险。",
+          "evidence": [
+            "LICENSE"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "MIT；LLM 生成代码有安全/正确性风险。"
+            }
+          ]
+        }
+      ],
+      "criteria_hits": [
+        {
+          "id": "M1",
+          "name": "论文→结构化方法拆解",
+          "weight": 3,
+          "met": true,
+          "evidence": "skills/paper2code/SKILL.md:49-76",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "M2",
+          "name": "模块池",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M3",
+          "name": "医学分割基线工程",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M4",
+          "name": "实验验证与结果管理",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M5",
+          "name": "科研流程编排",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S1",
+          "name": "WorkBuddy/CLI/MCP 入口",
+          "weight": 1,
+          "met": true,
+          "evidence": "skills/paper2code/scripts/extract_structure.py:21-195",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S2",
+          "name": "论文—代码—数据—实验关联",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S3",
+          "name": "多 Agent 独立审查",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S4",
+          "name": "模块兼容性/组合搜索",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S5",
+          "name": "医学图像专用能力",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        }
+      ],
+      "coverage": {
+        "claims_total": 6,
+        "claims_evidenced": 6,
+        "unverified_claims": 0,
+        "unverified_items": 3,
+        "evidence_coverage": 1.0,
+        "static_coverage": 0.286,
+        "key_files_read": 2,
+        "key_files_total": 7,
+        "runtime_coverage": 1.0,
+        "runnable_entries": 0,
+        "entries_run": 0,
+        "successful_runs": 1,
+        "verified_dimensions": 7
+      },
+      "license": "MIT",
+      "archived": false,
+      "stars": 1554,
+      "pushed_at": "2026-11-09T23:25:54Z",
+      "notes": "借五阶段与歧义/引用协议，不直接执行生成代码。",
+      "portfolio_decision": "C",
+      "single_repo_verdict": "D",
+      "single_repo_reason": "D1=3.0/15 < 8，核心需求对不上"
+    },
+    {
+      "repo": "trapoom555/claude-paperloom",
+      "slug": "trapoom555__claude-paperloom",
+      "commit": "b94a8931134294eae69aff7619991e732613f326",
+      "d1": 3.0,
+      "scores": {
+        "D1": 3.0,
+        "D2": 8.0,
+        "D3": 10.0,
+        "D4": 11.0,
+        "D5": 6.0,
+        "D6": 6.0,
+        "D7": 5.0,
+        "D8": 3.0
+      },
+      "raw_total": 52.0,
+      "normalized": 52.0,
+      "dimensions": [
+        {
+          "id": "D2",
+          "name": "自主调研能力",
+          "max": 15,
+          "raw": 8.0,
+          "level": "E2",
+          "capped": 8.0,
+          "reason": "agent 流水线清楚，但依赖 Claude Code。",
+          "evidence": [
+            "docs/architecture.md:3-72"
+          ],
+          "deductions": [
+            {
+              "points": 7,
+              "reason": "agent 流水线清楚，但依赖 Claude Code。"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "name": "源码审查能力",
+          "max": 15,
+          "raw": 10.0,
+          "level": "E2",
+          "capped": 10.0,
+          "reason": "脚本是真实实现；核心抽取仍靠 LLM。",
+          "evidence": [
+            "scripts/lint.py:1-140",
+            "scripts/assemble_finding.py:1-160"
+          ],
+          "deductions": [
+            {
+              "points": 5,
+              "reason": "脚本是真实实现；核心抽取仍靠 LLM。"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "name": "证据可靠性",
+          "max": 15,
+          "raw": 11.0,
+          "level": "E2",
+          "capped": 11.0,
+          "reason": "atomic finding + evidence 字段可追溯。",
+          "evidence": [
+            "templates/finding.md:1-60"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "atomic finding + evidence 字段可追溯。"
+            }
+          ]
+        },
+        {
+          "id": "D5",
+          "name": "实际执行与验证能力",
+          "max": 15,
+          "raw": 6.0,
+          "level": "E2",
+          "capped": 6.0,
+          "reason": "无 tests，未运行。",
+          "evidence": [
+            "README.md:1-92"
+          ],
+          "deductions": [
+            {
+              "points": 9,
+              "reason": "无 tests，未运行。"
+            }
+          ]
+        },
+        {
+          "id": "D6",
+          "name": "持续迭代能力",
+          "max": 10,
+          "raw": 6.0,
+          "level": "E2",
+          "capped": 6.0,
+          "reason": "2026-04-28 提交，维护一般。",
+          "evidence": [
+            "README.md:1-92"
+          ],
+          "deductions": [
+            {
+              "points": 4,
+              "reason": "2026-04-28 提交，维护一般。"
+            }
+          ]
+        },
+        {
+          "id": "D7",
+          "name": "WorkBuddy 适配性",
+          "max": 10,
+          "raw": 5.0,
+          "level": "E2",
+          "capped": 5.0,
+          "reason": "Claude Code plugin，不是 WorkBuddy 入口。",
+          "evidence": [
+            "README.md:1-92"
+          ],
+          "deductions": [
+            {
+              "points": 5,
+              "reason": "Claude Code plugin，不是 WorkBuddy 入口。"
+            }
+          ]
+        },
+        {
+          "id": "D8",
+          "name": "安全性与维护性",
+          "max": 5,
+          "raw": 3.0,
+          "level": "E2",
+          "capped": 3.0,
+          "reason": "Apache-2.0；LLM 输出仍需人工核。",
+          "evidence": [
+            "LICENSE.txt"
+          ],
+          "deductions": [
+            {
+              "points": 2,
+              "reason": "Apache-2.0；LLM 输出仍需人工核。"
+            }
+          ]
+        }
+      ],
+      "criteria_hits": [
+        {
+          "id": "M1",
+          "name": "论文→结构化方法拆解",
+          "weight": 3,
+          "met": true,
+          "evidence": "docs/architecture.md:3-72",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "M2",
+          "name": "模块池",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M3",
+          "name": "医学分割基线工程",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M4",
+          "name": "实验验证与结果管理",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M5",
+          "name": "科研流程编排",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S1",
+          "name": "WorkBuddy/CLI/MCP 入口",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S2",
+          "name": "论文—代码—数据—实验关联",
+          "weight": 1,
+          "met": true,
+          "evidence": "templates/finding.md:1-60",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S3",
+          "name": "多 Agent 独立审查",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S4",
+          "name": "模块兼容性/组合搜索",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S5",
+          "name": "医学图像专用能力",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        }
+      ],
+      "coverage": {
+        "claims_total": 5,
+        "claims_evidenced": 4,
+        "unverified_claims": 1,
+        "unverified_items": 3,
+        "evidence_coverage": 0.8,
+        "static_coverage": 0.25,
+        "key_files_read": 3,
+        "key_files_total": 12,
+        "runtime_coverage": 0.0,
+        "runnable_entries": 6,
+        "entries_run": 0,
+        "successful_runs": 1,
+        "verified_dimensions": 7
+      },
+      "license": "Apache-2.0",
+      "archived": null,
+      "stars": null,
+      "pushed_at": "2026-04-28T16:38:36+07:00",
+      "notes": "只借 finding/edge 模型；不直接安装。",
+      "portfolio_decision": "C",
+      "single_repo_verdict": "D",
+      "single_repo_reason": "D1=3.0/15 < 8，核心需求对不上"
+    },
+    {
+      "repo": "SamuelSchmidgall/AgentLaboratory",
+      "slug": "SamuelSchmidgall__AgentLaboratory",
+      "commit": "d9017d90e329112d2a80b7712f37ee9094d2cd27",
+      "d1": 3.75,
+      "scores": {
+        "D1": 3.75,
+        "D2": 8.0,
+        "D3": 9.0,
+        "D4": 7.0,
+        "D5": 4.0,
+        "D6": 3.0,
+        "D7": 5.0,
+        "D8": 2.0
+      },
+      "raw_total": 41.75,
+      "normalized": 41.8,
+      "dimensions": [
+        {
+          "id": "D2",
+          "name": "自主调研能力",
+          "max": 15,
+          "raw": 8.0,
+          "level": "E2",
+          "capped": 8.0,
+          "reason": "阶段编排存在，但依赖强 LLM 与自动执行。",
+          "evidence": [
+            "ai_lab_repo.py:60-65"
+          ],
+          "deductions": [
+            {
+              "points": 7,
+              "reason": "阶段编排存在，但依赖强 LLM 与自动执行。"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "name": "源码审查能力",
+          "max": 15,
+          "raw": 9.0,
+          "level": "E2",
+          "capped": 9.0,
+          "reason": "状态/执行逻辑真实；无隔离。",
+          "evidence": [
+            "ai_lab_repo.py:310-341",
+            "tools.py:292-325"
+          ],
+          "deductions": [
+            {
+              "points": 6,
+              "reason": "状态/执行逻辑真实；无隔离。"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "name": "证据可靠性",
+          "max": 15,
+          "raw": 7.0,
+          "level": "E2",
+          "capped": 7.0,
+          "reason": "checkpoint 可恢复；证据/审计弱。",
+          "evidence": [
+            "ai_lab_repo.py:106-113"
+          ],
+          "deductions": [
+            {
+              "points": 8,
+              "reason": "checkpoint 可恢复；证据/审计弱。"
+            }
+          ]
+        },
+        {
+          "id": "D5",
+          "name": "实际执行与验证能力",
+          "max": 15,
+          "raw": 4.0,
+          "level": "E2",
+          "capped": 4.0,
+          "reason": "无 tests，未执行。",
+          "evidence": [
+            "README.md:1-160"
+          ],
+          "deductions": [
+            {
+              "points": 11,
+              "reason": "无 tests，未执行。"
+            }
+          ]
+        },
+        {
+          "id": "D6",
+          "name": "持续迭代能力",
+          "max": 10,
+          "raw": 3.0,
+          "level": "E2",
+          "capped": 3.0,
+          "reason": "最后提交 2025-08-20，维护停滞。",
+          "evidence": [
+            "README.md:1-160"
+          ],
+          "deductions": [
+            {
+              "points": 7,
+              "reason": "最后提交 2025-08-20，维护停滞。"
+            }
+          ]
+        },
+        {
+          "id": "D7",
+          "name": "WorkBuddy 适配性",
+          "max": 10,
+          "raw": 5.0,
+          "level": "E2",
+          "capped": 5.0,
+          "reason": "依赖/执行环境重；WorkBuddy 接入风险高。",
+          "evidence": [
+            "requirements.txt:1-80"
+          ],
+          "deductions": [
+            {
+              "points": 5,
+              "reason": "依赖/执行环境重；WorkBuddy 接入风险高。"
+            }
+          ]
+        },
+        {
+          "id": "D8",
+          "name": "安全性与维护性",
+          "max": 5,
+          "raw": 2.0,
+          "level": "E2",
+          "capped": 2.0,
+          "reason": "同进程 exec + pickle，安全阻断。",
+          "evidence": [
+            "tools.py:292-325"
+          ],
+          "deductions": [
+            {
+              "points": 3,
+              "reason": "同进程 exec + pickle，安全阻断。"
+            }
+          ]
+        }
+      ],
+      "criteria_hits": [
+        {
+          "id": "M1",
+          "name": "论文→结构化方法拆解",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M2",
+          "name": "模块池",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M3",
+          "name": "医学分割基线工程",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M4",
+          "name": "实验验证与结果管理",
+          "weight": 3,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "M5",
+          "name": "科研流程编排",
+          "weight": 3,
+          "met": true,
+          "evidence": "ai_lab_repo.py:60-65",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S1",
+          "name": "WorkBuddy/CLI/MCP 入口",
+          "weight": 1,
+          "met": true,
+          "evidence": "README.md:1-160",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S2",
+          "name": "论文—代码—数据—实验关联",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S3",
+          "name": "多 Agent 独立审查",
+          "weight": 1,
+          "met": true,
+          "evidence": "agents.py:184-223",
+          "note": "源码/运行证据"
+        },
+        {
+          "id": "S4",
+          "name": "模块兼容性/组合搜索",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        },
+        {
+          "id": "S5",
+          "name": "医学图像专用能力",
+          "weight": 1,
+          "met": false,
+          "evidence": "",
+          "note": "未命中本轮需求条目"
+        }
+      ],
+      "coverage": {
+        "claims_total": 6,
+        "claims_evidenced": 6,
+        "unverified_claims": 0,
+        "unverified_items": 3,
+        "evidence_coverage": 1.0,
+        "static_coverage": 0.364,
+        "key_files_read": 4,
+        "key_files_total": 11,
+        "runtime_coverage": 0.0,
+        "runnable_entries": 6,
+        "entries_run": 0,
+        "successful_runs": 1,
+        "verified_dimensions": 7
+      },
+      "license": "MIT",
+      "archived": false,
+      "stars": 5964,
+      "pushed_at": "2025-08-20T21:46:43Z",
+      "notes": "只作阶段状态/人工检查点的反例；不采纳代码。",
+      "portfolio_decision": "D",
+      "single_repo_verdict": "D",
+      "single_repo_reason": "D1=3.8/15 < 8，核心需求对不上"
+    }
+  ],
+  "excluded_decisions": [
+    {
+      "repo": "aimhubio/aim",
+      "decision": "D",
+      "reason": "Windows platform blocker; README only lists Linux/macOS; not scored"
+    }
+  ],
+  "note": "single_repo_verdict 是按 D1<8 的单仓门槛自动给出；B 是报告层组合决策，不能把多个 D 单仓误读为组合无效。"
+}

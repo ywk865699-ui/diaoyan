@@ -1,0 +1,132 @@
+........F.......sssssssss..s.ss............ss........................... [ 42%]
+...............................sssssssssssssssssssssss...FF............. [ 84%]
+.............sssssssssssss                                               [100%]
+================================== FAILURES ===================================
+_______ test_the_real_project_audit_over_the_cli_says_what_the_api_says _______
+
+capsys = <_pytest.capture.CaptureFixture object at 0x0000025AC616C450>
+tmp_path = WindowsPath('D:/Temp/pytest-of-yan27/pytest-5/test_the_real_project_audit_ov0')
+
+    @needs_pilot
+    def test_the_real_project_audit_over_the_cli_says_what_the_api_says(capsys, tmp_path) -> None:
+        report = tmp_path / "pilot.json"
+>       assert main(["audit", PILOT, "--json", str(report)]) == EXIT_OK
+E       AssertionError: assert 2 == 0
+E        +  where 2 = main(['audit', 'D:\\Temp\\bench02\\clones\\xihaian251__result-doctor\\phase4\\rtdl-revisiting-models\\result-doctor.yml', '--json', 'D:\\Temp\\pytest-of-yan27\\pytest-5\\test_the_real_project_audit_ov0\\pilot.json'])
+
+tests\test_cli.py:136: AssertionError
+---------------------------- Captured stderr call -----------------------------
+E_ARTIFACT_MISSING at transformations[0]/steps[0]/observed: 'README.md' does not exist under root
+_____ test_the_phase4_manifest_still_loads_and_still_judges_the_same_way ______
+
+    @needs_phase4
+    def test_the_phase4_manifest_still_loads_and_still_judges_the_same_way() -> None:
+>       before = _vector(BEFORE)
+                 ^^^^^^^^^^^^^^^
+
+tests\test_phase5_ux.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_phase5_ux.py:102: in _vector
+    return {(f.rule_id, f.target): f.status.value for f in audit_manifest(path)}
+                                                           ^^^^^^^^^^^^^^^^^^^^
+src\result_doctor\audit.py:82: in audit_manifest
+    return audit_bundle(bundle_from_manifest(path), rule_ids)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\result_doctor\manifest.py:1336: in bundle_from_manifest
+    return _Manifest(path, data).run()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\result_doctor\manifest.py:418: in run
+    self._transformations()
+src\result_doctor\manifest.py:615: in _transformations
+    self.chains[group_id] = self._steps(
+src\result_doctor\manifest.py:582: in _steps
+    ef = self.field(door, step_where, name)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\result_doctor\manifest.py:353: in field
+    value, src = self.read_locator(body, f"{where}/observed")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\result_doctor\manifest.py:257: in read_locator
+    path = self.under_root(rel, where)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <result_doctor.manifest._Manifest object at 0x0000025AC610E430>
+rel = 'README.md', where = 'transformations[0]/steps[0]/observed'
+
+    def under_root(self, rel: Any, where: str) -> Path:
+        text = str(rel)
+        if not text.strip():
+            raise self.err(E_MISSING_FIELD, where, "an empty path is not an artifact reference")
+        normalized = text.replace("\\", "/")
+        if os.path.isabs(normalized) or re.match(r"^[A-Za-z]:", normalized) or normalized.startswith("~"):
+            raise self.err(E_PATH_OUTSIDE_ROOT, where, f"{text!r} is absolute; artifact paths are relative to root")
+        if ".." in normalized.split("/"):
+            raise self.err(E_PATH_OUTSIDE_ROOT, where, f"{text!r} climbs out of root with '..'")
+        target = (self.root / normalized).resolve()
+        if target != self.root and self.root not in target.parents:
+            raise self.err(E_PATH_OUTSIDE_ROOT, where, f"{text!r} resolves outside root {self.root}")
+        if not target.is_file():
+>           raise self.err(E_ARTIFACT_MISSING, where, f"{text!r} does not exist under root")
+E           result_doctor.manifest.ManifestError: E_ARTIFACT_MISSING at transformations[0]/steps[0]/observed: 'README.md' does not exist under root
+
+src\result_doctor\manifest.py:247: ManifestError
+______ test_the_simplified_manifest_is_shorter_and_says_the_same_things _______
+
+    @needs_phase4
+    def test_the_simplified_manifest_is_shorter_and_says_the_same_things() -> None:
+        assert _logical_lines(BEFORE) == 110
+        assert _logical_lines(AFTER) <= 100
+>       assert _vector(AFTER) == _vector(BEFORE)
+               ^^^^^^^^^^^^^^
+
+tests\test_phase5_ux.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_phase5_ux.py:102: in _vector
+    return {(f.rule_id, f.target): f.status.value for f in audit_manifest(path)}
+                                                           ^^^^^^^^^^^^^^^^^^^^
+src\result_doctor\audit.py:82: in audit_manifest
+    return audit_bundle(bundle_from_manifest(path), rule_ids)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\result_doctor\manifest.py:1336: in bundle_from_manifest
+    return _Manifest(path, data).run()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\result_doctor\manifest.py:418: in run
+    self._transformations()
+src\result_doctor\manifest.py:615: in _transformations
+    self.chains[group_id] = self._steps(
+src\result_doctor\manifest.py:582: in _steps
+    ef = self.field(door, step_where, name)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\result_doctor\manifest.py:353: in field
+    value, src = self.read_locator(body, f"{where}/observed")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\result_doctor\manifest.py:257: in read_locator
+    path = self.under_root(rel, where)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <result_doctor.manifest._Manifest object at 0x0000025AC610C670>
+rel = 'README.md', where = 'transformations[0]/steps[0]/observed'
+
+    def under_root(self, rel: Any, where: str) -> Path:
+        text = str(rel)
+        if not text.strip():
+            raise self.err(E_MISSING_FIELD, where, "an empty path is not an artifact reference")
+        normalized = text.replace("\\", "/")
+        if os.path.isabs(normalized) or re.match(r"^[A-Za-z]:", normalized) or normalized.startswith("~"):
+            raise self.err(E_PATH_OUTSIDE_ROOT, where, f"{text!r} is absolute; artifact paths are relative to root")
+        if ".." in normalized.split("/"):
+            raise self.err(E_PATH_OUTSIDE_ROOT, where, f"{text!r} climbs out of root with '..'")
+        target = (self.root / normalized).resolve()
+        if target != self.root and self.root not in target.parents:
+            raise self.err(E_PATH_OUTSIDE_ROOT, where, f"{text!r} resolves outside root {self.root}")
+        if not target.is_file():
+>           raise self.err(E_ARTIFACT_MISSING, where, f"{text!r} does not exist under root")
+E           result_doctor.manifest.ManifestError: E_ARTIFACT_MISSING at transformations[0]/steps[0]/observed: 'README.md' does not exist under root
+
+src\result_doctor\manifest.py:247: ManifestError
+=========================== short test summary info ===========================
+FAILED tests/test_cli.py::test_the_real_project_audit_over_the_cli_says_what_the_api_says
+FAILED tests/test_phase5_ux.py::test_the_phase4_manifest_still_loads_and_still_judges_the_same_way
+FAILED tests/test_phase5_ux.py::test_the_simplified_manifest_is_shorter_and_says_the_same_things
+3 failed, 117 passed, 50 skipped in 2.89s

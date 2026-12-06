@@ -1,0 +1,190 @@
+{
+  "repo": "mlflow/mlflow",
+  "url": "https://github.com/mlflow/mlflow",
+  "slug": "mlflow__mlflow",
+  "acquired_at": "2026-12-06T16:30:15+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\bench02\\clones\\mlflow__mlflow_sparse",
+  "commit": "e79419042304998a5dc9732cd7597b40d94b48f6",
+  "commit_date": "2026-12-06T01:50:59Z",
+  "branch": "master",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 27,
+    "dir_count": 0,
+    "total_kb": 2209.6,
+    "top_level": [
+      ".dockerignore",
+      ".git-blame-ignore-revs",
+      ".gitattributes",
+      ".gitignore",
+      ".gitmodules",
+      ".pre-commit-config.yaml",
+      ".prettierignore",
+      ".python-version",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "CLAUDE.md",
+      "CODE_OF_CONDUCT.rst",
+      "COMMITTER.md",
+      "CONTRIBUTING.md",
+      "EXTRA_DEPENDENCIES.rst",
+      "ISSUE_POLICY.md",
+      "ISSUE_TRIAGE.rst",
+      "LICENSE.txt",
+      "MANIFEST.in",
+      "README.md",
+      "SECURITY.md",
+      "mlflow-charter.pdf",
+      "prettier.config.js",
+      "pyproject.release.toml",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "loc_total": 5732,
+    "loc_by_ext": {
+      ".md": 4427,
+      ".toml": 775,
+      ".yaml": 325,
+      ".txt": 202,
+      ".js": 3
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml"
+    ],
+    "python": [
+      ",",
+      "Flask-CORS<7",
+      "Flask<4",
+      "Windows",
+      "aiohttp<4,",
+      "alembic<2,!=1.10.0",
+      "anyio<5,",
+      "cachetools<9,",
+      "click<9,",
+      "cloudpickle<4",
+      "cryptography<51,",
+      "databricks-sdk<1,",
+      "docker<8,",
+      "fastapi<1",
+      "gitpython<4,",
+      "graphene<4",
+      "gunicorn<27; platform_system !="
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": false,
+    "files": [],
+    "count": 0,
+    "ci": []
+  },
+  "license": {
+    "file": "LICENSE.txt",
+    "spdx_guess": "Apache-2.0",
+    "first_line": "Copyright 2018 Databricks, Inc.  All rights reserved."
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "CHANGELOG.md",
+        "line": 1872,
+        "snippet": "- [Evaluation] Support `SparkDF` trace handling in eval (#20207, @BenWilson2)"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "CHANGELOG.md",
+        "line": 1880,
+        "snippet": "- [Evaluation] Fix a race condition bug when using DF inputs for genai eval (#20079, @BenWilson2)"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "CHANGELOG.md",
+        "line": 2272,
+        "snippet": "- [Evaluation] Deprecate v2 eval (#18470, @B-Step62)"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "CLAUDE.md",
+        "line": 57,
+        "snippet": "export DATABRICKS_TOKEN=\"your-databricks-token\"                # Your Databricks personal access token"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "README.md",
+        "line": 53,
+        "snippet": "> curl -LsSf https://mlflow.org/wizard/setup.sh | sh"
+      }
+    ],
+    "scanned_files": 13,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-12-06|Update model catalog from upstream sources (#28461)"
+  ],
+  "key_files": [
+    "README.md",
+    "pyproject.toml",
+    "LICENSE.txt",
+    "prettier.config.js"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "prettier.config.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE.txt",
+      "why": "许可证原文"
+    }
+  ]
+}

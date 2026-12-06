@@ -1,0 +1,7 @@
+V001  PASS  lock canonical body matches its seal (canonical_json/lock_hash contract of Phase 1)
+V002  PASS  run -> lock chain is intact
+V003  PASS  run canonical body matches its seal (canonical_json/run_hash contract of Phase 2)
+V004  PASS  all four required bundle members exist and are non-empty
+V005  PASS  every recorded artifact matches its digest
+V006  PASS  no path claim resolves outside the bundle/project boundary (cwd defines it, notes exempt)
+verify outputs written: D:\Temp\bench02\ed_demo\experiment-evidence\verify.json , D:\Temp\bench02\ed_demo\experiment-evidence\verify.md

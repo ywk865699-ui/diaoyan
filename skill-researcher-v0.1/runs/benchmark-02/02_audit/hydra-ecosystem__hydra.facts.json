@@ -1,0 +1,386 @@
+{
+  "repo": "hydra-ecosystem/hydra",
+  "url": "https://github.com/hydra-ecosystem/hydra",
+  "slug": "hydra-ecosystem__hydra",
+  "acquired_at": "2026-12-06T15:46:52+08:00",
+  "method": "git clone --depth 1",
+  "local_path": "D:\\Temp\\bench02\\clones\\hydra-ecosystem__hydra",
+  "commit": "975652a79285905487bff29137d531c52548a130",
+  "commit_date": "2026-11-21T14:38:35+08:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": 10791,
+    "forks": 1013,
+    "license": "MIT",
+    "pushed_at": "2026-12-06T07:08:44Z",
+    "archived": false,
+    "desc": "Hydra is a framework for elegantly configuring complex applications",
+    "type_guess": "framework"
+  },
+  "tree": {
+    "file_count": 1827,
+    "dir_count": 594,
+    "total_kb": 9114.9,
+    "top_level": [
+      ".bandit",
+      ".coveragerc",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".isort.cfg",
+      ".pre-commit-config.yaml",
+      ".review-profile.sources.json",
+      ".review-profile.yaml",
+      ".stubs",
+      ".watchmanconfig",
+      ".yamllint",
+      "AGENTS.md",
+      "ATTRIBUTION",
+      "CHANGELOG.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "MANIFEST.in",
+      "NEWS.md",
+      "README.md",
+      "SAPLING_STACK_LAND_TEST.md",
+      "apt.txt",
+      "build_helpers",
+      "docs",
+      "examples",
+      "hydra",
+      "legal",
+      "lgtm.yml",
+      "netlify.toml",
+      "news",
+      "noxfile.py",
+      "plugins",
+      "pyproject.toml",
+      "pytest.ini",
+      "requirements",
+      "setup.py",
+      "tests",
+      "tools",
+      "website"
+    ],
+    "loc_total": 141948,
+    "loc_by_ext": {
+      ".py": 70007,
+      ".md": 48065,
+      ".yaml": 14309,
+      ".json": 5766,
+      ".yml": 1363,
+      ".js": 842,
+      ".css": 582,
+      ".toml": 515,
+      ".mjs": 234,
+      ".html": 84
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "setup.py",
+      "kind": "manifest"
+    },
+    {
+      "path": "build_helpers/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "build_helpers/build_helpers.py",
+      "kind": "script"
+    },
+    {
+      "path": "build_helpers/test_distribution.py",
+      "kind": "script"
+    },
+    {
+      "path": "build_helpers/test_helpers.py",
+      "kind": "script"
+    },
+    {
+      "path": "hydra/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "hydra/compose.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml",
+      "setup.py",
+      "requirements/requirements.txt",
+      "website/package.json"
+    ],
+    "python": [
+      "omegaconf"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "build_helpers/test_distribution.py",
+      "build_helpers/test_helpers.py",
+      "examples/advanced/hydra_app_example/tests/test_example.py",
+      "examples/advanced/hydra_app_example/tests/test_installed_app.py",
+      "examples/advanced/hydra_app_example/tests/__init__.py",
+      "examples/plugins/example_configsource_plugin/tests/test_example_config_source.py",
+      "examples/plugins/example_configsource_plugin/tests/__init__.py",
+      "examples/plugins/example_generic_plugin/tests/test_example_plugin.py",
+      "examples/plugins/example_generic_plugin/tests/__init__.py",
+      "examples/plugins/example_launcher_plugin/tests/test_example_launcher_plugin.py",
+      "examples/plugins/example_launcher_plugin/tests/__init__.py",
+      "examples/plugins/example_registered_plugin/tests/test_example_registered_plugin.py",
+      "examples/plugins/example_registered_plugin/tests/__init__.py",
+      "examples/plugins/example_searchpath_plugin/tests/test_example_search_path_plugin.py",
+      "examples/plugins/example_searchpath_plugin/tests/__init__.py",
+      "examples/plugins/example_sweeper_plugin/tests/test_example_sweeper_plugin.py",
+      "examples/plugins/example_sweeper_plugin/tests/__init__.py",
+      "hydra/test_utils/test_utils.py",
+      "plugins/hydra_ax_sweeper/tests/test_ax_sweeper_plugin.py",
+      "plugins/hydra_ax_sweeper/tests/apps/polynomial.py",
+      "plugins/hydra_ax_sweeper/tests/apps/polynomial.yaml",
+      "plugins/hydra_ax_sweeper/tests/apps/polynomial_with_coefficients.yaml",
+      "plugins/hydra_ax_sweeper/tests/apps/polynomial_with_constraint.py",
+      "plugins/hydra_ax_sweeper/tests/apps/polynomial_with_constraint.yaml",
+      "plugins/hydra_ax_sweeper/tests/apps/polynomial_with_dict_coefficients.py"
+    ],
+    "count": 596,
+    "ci": [
+      ".github/workflows/codeql.yml",
+      ".github/workflows/core_tests.yml",
+      ".github/workflows/dependency-audit.yml",
+      ".github/workflows/dependency-repair.yml",
+      ".github/workflows/deploy_website.yml",
+      ".github/workflows/prepare-release.yml",
+      ".github/workflows/publish.yml",
+      ".github/workflows/update-backlog-atlas.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "hydra/_internal/config_loader_impl.py",
+        "line": 517,
+        "snippet": "from_shell=True,"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "hydra/_internal/grammar/functions.py",
+        "line": 32,
+        "snippet": "def eval(self, func: FunctionCall) -> Any:"
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "hydra/core/config_loader.py",
+        "line": 29,
+        "snippet": "from_shell=True,"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "hydra/core/override_parser/overrides_visitor.py",
+        "line": 264,
+        "snippet": "return self.functions.eval(function)"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "hydra/core/utils.py",
+        "line": 772,
+        "snippet": "restored = pickle.loads(serialized_error)  # nosec B301"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "hydra/core/utils.py",
+        "line": 795,
+        "snippet": "self._return_value = pickle.loads(serialized_error)  # nosec B301"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "plugins/hydra_ray_launcher/hydra_plugins/hydra_ray_launcher/_core_aws.py",
+        "line": 230,
+        "snippet": "job_returns = pickle.load(f)  # nosec"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "plugins/hydra_ray_launcher/hydra_plugins/hydra_ray_launcher/_remote_invoke.py",
+        "line": 38,
+        "snippet": "job_spec = pickle.load(f)  # nosec"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "tests/instantiate/test_instantiate.py",
+        "line": 6328,
+        "snippet": "secret = \"HYDRA_FRAME_SECRET\""
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "tests/test_hydra.py",
+        "line": 1079,
+        "snippet": "from_shell=True,"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "website/docusaurus.config.js",
+        "line": 37,
+        "snippet": "apiKey: '9585f41bc128c5a99dd9f22827e1e836',"
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "plugins/hydra_ray_launcher/hydra_plugins/hydra_ray_launcher/_launcher_util.py",
+        "line": 118,
+        "snippet": "return os.path.expanduser(os.path.expanduser(f\"~/.ssh/{key_name}.pem\"))"
+      },
+      {
+        "pattern": "ssh_access",
+        "severity": "medium",
+        "why": "触碰用户密钥目录",
+        "file": "plugins/hydra_ray_launcher/hydra_plugins/hydra_ray_launcher/_launcher_util.py",
+        "line": 121,
+        "snippet": "return os.path.expanduser(f\"~/.ssh/{key_pair_name}.pem\")"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "tests/instantiate/test_instantiate.py",
+        "line": 7346,
+        "snippet": "# The reporter's inline vector: pickle.loads(base64.b64decode(\"...\")). The"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/actions/linux/action.yml",
+        "line": 15,
+        "snippet": "sudo apt-get update"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/actions/linux/action.yml",
+        "line": 16,
+        "snippet": "sudo apt-get install -y expect fish zsh openjdk-11-jre rsync"
+      }
+    ],
+    "scanned_files": 1576,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-11-21|Accept cloudpickle filename normalization in launcher tests (#3623)"
+  ],
+  "key_files": [
+    "README.md",
+    "build_helpers/__init__.py",
+    "build_helpers/build_helpers.py",
+    "build_helpers/test_distribution.py",
+    "build_helpers/test_helpers.py",
+    "hydra/__init__.py",
+    "hydra/compose.py",
+    "pyproject.toml",
+    "setup.py",
+    "requirements/requirements.txt",
+    "LICENSE",
+    "tests/instantiate/test_instantiate.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "build_helpers/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "build_helpers/build_helpers.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "build_helpers/test_distribution.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "build_helpers/test_helpers.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "hydra/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "hydra/compose.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/instantiate/test_instantiate.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "tests/defaults_list/test_defaults_tree.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "tests/test_hydra.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "setup.py",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "build_helpers/test_distribution.py",
+      "why": "测试样例"
+    }
+  ]
+}

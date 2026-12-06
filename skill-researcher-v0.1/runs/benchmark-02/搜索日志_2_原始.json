@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-06T15:40:43+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "medical image segmentation framework stars:>500 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:40:43+08:00",
+      "status": 200,
+      "total_count": 3,
+      "returned": 3,
+      "taken": 3
+    },
+    {
+      "query": "medical image segmentation toolkit stars:>100 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:40:43+08:00",
+      "status": 200,
+      "total_count": 3,
+      "returned": 3,
+      "taken": 2
+    },
+    {
+      "query": "topic:medical-image-segmentation stars:>=30 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:40:43+08:00",
+      "status": 200,
+      "total_count": 72,
+      "returned": 30,
+      "taken": 28
+    },
+    {
+      "query": "experiment tracking machine learning stars:>=30 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:40:43+08:00",
+      "status": 200,
+      "total_count": 4,
+      "returned": 4,
+      "taken": 4
+    },
+    {
+      "query": "experiment management machine learning stars:>=30 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:40:43+08:00",
+      "status": 200,
+      "total_count": 2,
+      "returned": 2,
+      "taken": 0
+    },
+    {
+      "query": "paper2code agent stars:>=30 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:40:43+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    }
+  ],
+  "total_candidates": 44,
+  "added_this_run": 38
+}

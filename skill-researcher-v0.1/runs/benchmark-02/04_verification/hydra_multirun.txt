@@ -1,0 +1,51 @@
+[2026-12-06 16:37:53,978][HYDRA] Launching 4 jobs locally
+[2026-12-06 16:37:53,979][HYDRA] 	#0 : model=unet seed=1
+model:
+  name: unet
+  channels:
+  - 32
+  - 64
+  - 128
+data:
+  name: acdc
+  modality: mri
+seed: 1
+
+[2026-12-06 16:37:54,067][HYDRA] 	#1 : model=unet seed=2
+model:
+  name: unet
+  channels:
+  - 32
+  - 64
+  - 128
+data:
+  name: acdc
+  modality: mri
+seed: 2
+
+[2026-12-06 16:37:54,146][HYDRA] 	#2 : model=swinunetr seed=1
+model:
+  name: swinunetr
+  depths:
+  - 2
+  - 2
+  - 2
+  - 2
+data:
+  name: acdc
+  modality: mri
+seed: 1
+
+[2026-12-06 16:37:54,229][HYDRA] 	#3 : model=swinunetr seed=2
+model:
+  name: swinunetr
+  depths:
+  - 2
+  - 2
+  - 2
+  - 2
+data:
+  name: acdc
+  modality: mri
+seed: 2
+

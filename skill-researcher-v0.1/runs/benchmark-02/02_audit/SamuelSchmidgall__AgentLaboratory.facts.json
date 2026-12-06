@@ -1,0 +1,292 @@
+{
+  "repo": "SamuelSchmidgall/AgentLaboratory",
+  "url": "https://github.com/SamuelSchmidgall/AgentLaboratory",
+  "slug": "SamuelSchmidgall__AgentLaboratory",
+  "acquired_at": "2026-12-06T15:46:52+08:00",
+  "method": "git clone --depth 1",
+  "local_path": "D:\\Temp\\bench02\\clones\\SamuelSchmidgall__AgentLaboratory",
+  "commit": "d9017d90e329112d2a80b7712f37ee9094d2cd27",
+  "commit_date": "2025-08-20T14:46:42-07:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": 5964,
+    "forks": 810,
+    "license": "MIT",
+    "pushed_at": "2025-08-20T21:46:43Z",
+    "archived": false,
+    "desc": "Agent Laboratory is an end-to-end autonomous research workflow meant to assist you as the human researcher toward implementing your research ideas",
+    "type_guess": "agent"
+  },
+  "tree": {
+    "file_count": 35,
+    "dir_count": 3,
+    "total_kb": 1665.0,
+    "top_level": [
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "agents.py",
+      "ai_lab_repo.py",
+      "app.py",
+      "common_imports.py",
+      "experiment_configs",
+      "inference.py",
+      "media",
+      "mlesolver.py",
+      "papersolver.py",
+      "readme",
+      "requirements.txt",
+      "tools.py",
+      "utils.py"
+    ],
+    "loc_total": 7090,
+    "loc_by_ext": {
+      ".py": 4078,
+      ".md": 2735,
+      ".yaml": 142,
+      ".txt": 135
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "app.py",
+      "kind": "cli"
+    },
+    {
+      "path": "agents.py",
+      "kind": "script"
+    },
+    {
+      "path": "ai_lab_repo.py",
+      "kind": "script"
+    },
+    {
+      "path": "common_imports.py",
+      "kind": "script"
+    },
+    {
+      "path": "inference.py",
+      "kind": "script"
+    },
+    {
+      "path": "mlesolver.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "requirements.txt"
+    ],
+    "python": [
+      "Jinja2",
+      "Markdown",
+      "MarkupSafe",
+      "PyPDF2",
+      "PyYAML",
+      "Pygments",
+      "Werkzeug",
+      "absl-py",
+      "accelerate",
+      "aiohappyeyeballs",
+      "aiohttp",
+      "aiosignal",
+      "annotated-types",
+      "anthropic",
+      "anyio",
+      "arxiv",
+      "astunparse",
+      "async-timeout",
+      "attrs",
+      "blis",
+      "catalogue",
+      "certifi",
+      "charset-normalizer",
+      "click",
+      "cloudpathlib",
+      "confection",
+      "contourpy",
+      "cycler",
+      "cymem",
+      "datasets",
+      "diffusers",
+      "dill",
+      "distro",
+      "exceptiongroup",
+      "feedparser",
+      "filelock",
+      "flatbuffers",
+      "fonttools",
+      "frozenlist",
+      "fsspec"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": false,
+    "files": [],
+    "count": 0,
+    "ci": []
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "experiment_configs/MATH_agentlab.yaml",
+        "line": 8,
+        "snippet": "api-key: \"OPENAI-API-KEY-HERE\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "experiment_configs/MATH_agentlab.yaml",
+        "line": 9,
+        "snippet": "# or deepseek-api-key: \"DEEPSEEK-API-KEY-HERE\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "experiment_configs/MATH_agentrxiv.yaml",
+        "line": 8,
+        "snippet": "api-key: \"OPENAI-API-KEY-HERE\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "experiment_configs/MATH_agentrxiv.yaml",
+        "line": 9,
+        "snippet": "# or deepseek-api-key: \"DEEPSEEK-API-KEY-HERE\""
+      },
+      {
+        "pattern": "os_system",
+        "severity": "high",
+        "why": "shell 命令执行",
+        "file": "mlesolver.py",
+        "line": 484,
+        "snippet": "os.system(f\"rm {file}\")"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "tools.py",
+        "line": 298,
+        "snippet": "exec(code_str, globals_dict)"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "README.md",
+        "line": 77,
+        "snippet": "sudo apt install pdflatex"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "README.md",
+        "line": 80,
+        "snippet": "- **[IMPORTANT]** If this step cannot be run due to not having sudo access, pdf compiling can be turned off via running Agent Laboratory via setting the `--comp"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "readme/README-arabic.md",
+        "line": 61,
+        "snippet": "sudo apt install pdflatex"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "readme/README-bengali.md",
+        "line": 58,
+        "snippet": "sudo apt install pdflatex"
+      }
+    ],
+    "scanned_files": 29,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2025-08-20|Update README.md"
+  ],
+  "key_files": [
+    "README.md",
+    "app.py",
+    "agents.py",
+    "ai_lab_repo.py",
+    "common_imports.py",
+    "inference.py",
+    "mlesolver.py",
+    "requirements.txt",
+    "LICENSE",
+    "papersolver.py",
+    "utils.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "app.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "agents.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "ai_lab_repo.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "common_imports.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "inference.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "mlesolver.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "agents.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "ai_lab_repo.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "papersolver.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "requirements.txt",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    }
+  ]
+}

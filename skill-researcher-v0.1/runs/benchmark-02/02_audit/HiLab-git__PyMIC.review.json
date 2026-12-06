@@ -1,0 +1,92 @@
+{
+  "repo": "HiLab-git/PyMIC",
+  "commit": "aa3ef62c8ed8dcbce57be78fc30d1142e64e5dd4",
+  "files_read": [
+    {
+      "path": "pymic/net_run/agent_seg.py",
+      "lines": "35-143",
+      "purpose": "分割 Agent 的网络/损失/变换字典"
+    },
+    {
+      "path": "pymic/net_run/agent_abstract.py",
+      "lines": "13-74",
+      "purpose": "seed 与基类"
+    },
+    {
+      "path": "pymic/net_run/train.py",
+      "lines": "47-80",
+      "purpose": "训练 CLI 与配置加载"
+    },
+    {
+      "path": "pymic/net_run/predict.py",
+      "lines": "14-66",
+      "purpose": "推理 CLI"
+    },
+    {
+      "path": "setup.py",
+      "lines": "42-49",
+      "purpose": "console scripts"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "SegmentationAgent 用 SegNetDict、SegLossDict、TransformDict、PostProcessDict 按配置名实例化网络/损失/变换/后处理。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pymic/net_run/agent_seg.py:35-143"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C2",
+      "claim": "setup.py 暴露 pymic_preprocess/pymic_train/pymic_test/pymic_eval_cls/pymic_eval_seg 五个 console scripts。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "setup.py:42-49"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C3",
+      "claim": "deterministic=true 时 seed_torch 设置 random/numpy/torch/cuda 并启用 cudnn deterministic。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pymic/net_run/agent_abstract.py:13-74"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C4",
+      "claim": "训练和推理都从 cfg 读取配置，并把配置写回输出目录。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pymic/net_run/train.py:47-80",
+        "pymic/net_run/predict.py:14-66"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C5",
+      "claim": "setup.py 声明 python_requires>=3.6，classifiers 仍包含 Python 2；现代 Python 3.13 兼容未验证。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "setup.py:35-41"
+      ],
+      "note": "静态证据；兼容性是风险，不是已跑通。"
+    }
+  ],
+  "verification": [
+    {
+      "what": "git rev-parse HEAD (HiLab-git/PyMIC)",
+      "command": "git rev-parse HEAD",
+      "exit": 0,
+      "output": "aa3ef62c8e..."
+    }
+  ],
+  "unverified": [
+    "未安装 torch/SimpleITK/nibabel，未运行训练/推理。",
+    "未验证 Python 3.13 兼容性。",
+    "未验证具体数据集的 Dice。"
+  ]
+}

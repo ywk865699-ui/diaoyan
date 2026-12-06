@@ -1,0 +1,216 @@
+{
+  "repo": "SamuelSchmidgall/AgentLaboratory",
+  "commit": "d9017d90e329112d2a80b7712f37ee9094d2cd27",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "name": "论文→结构化方法拆解",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M2",
+      "name": "模块池",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M3",
+      "name": "医学分割基线工程",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M4",
+      "name": "实验验证与结果管理",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M5",
+      "name": "科研流程编排",
+      "weight": 3,
+      "met": true,
+      "evidence": "ai_lab_repo.py:60-65",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S1",
+      "name": "WorkBuddy/CLI/MCP 入口",
+      "weight": 1,
+      "met": true,
+      "evidence": "README.md:1-160",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S2",
+      "name": "论文—代码—数据—实验关联",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S3",
+      "name": "多 Agent 独立审查",
+      "weight": 1,
+      "met": true,
+      "evidence": "agents.py:184-223",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S4",
+      "name": "模块兼容性/组合搜索",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S5",
+      "name": "医学图像专用能力",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "name": "自主调研",
+      "max": 15,
+      "raw": 8,
+      "level": "E2",
+      "evidence": [
+        "ai_lab_repo.py:60-65"
+      ],
+      "reason": "阶段编排存在，但依赖强 LLM 与自动执行。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 7,
+          "reason": "阶段编排存在，但依赖强 LLM 与自动执行。"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "源码深审",
+      "max": 15,
+      "raw": 9,
+      "level": "E2",
+      "evidence": [
+        "ai_lab_repo.py:310-341",
+        "tools.py:292-325"
+      ],
+      "reason": "状态/执行逻辑真实；无隔离。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 6,
+          "reason": "状态/执行逻辑真实；无隔离。"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "证据可核",
+      "max": 15,
+      "raw": 7,
+      "level": "E2",
+      "evidence": [
+        "ai_lab_repo.py:106-113"
+      ],
+      "reason": "checkpoint 可恢复；证据/审计弱。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 8,
+          "reason": "checkpoint 可恢复；证据/审计弱。"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "name": "执行验证",
+      "max": 15,
+      "raw": 4,
+      "level": "E2",
+      "evidence": [
+        "README.md:1-160"
+      ],
+      "reason": "无 tests，未执行。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 11,
+          "reason": "无 tests，未执行。"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "name": "持续迭代",
+      "max": 10,
+      "raw": 3,
+      "level": "E2",
+      "evidence": [
+        "README.md:1-160"
+      ],
+      "reason": "最后提交 2025-08-20，维护停滞。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 7,
+          "reason": "最后提交 2025-08-20，维护停滞。"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "name": "WorkBuddy 适配",
+      "max": 10,
+      "raw": 5,
+      "level": "E2",
+      "evidence": [
+        "requirements.txt:1-80"
+      ],
+      "reason": "依赖/执行环境重；WorkBuddy 接入风险高。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 5,
+          "reason": "依赖/执行环境重；WorkBuddy 接入风险高。"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "name": "安全与维护",
+      "max": 5,
+      "raw": 2,
+      "level": "E2",
+      "evidence": [
+        "tools.py:292-325"
+      ],
+      "reason": "同进程 exec + pickle，安全阻断。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "同进程 exec + pickle，安全阻断。"
+        }
+      ]
+    }
+  ],
+  "notes": "只作阶段状态/人工检查点的反例；不采纳代码。"
+}

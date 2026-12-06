@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-06T15:41:57+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "nnunet stars:>=30 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:41:57+08:00",
+      "status": 200,
+      "total_count": 13,
+      "returned": 13,
+      "taken": 11
+    },
+    {
+      "query": "monai medical imaging stars:>=30 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:41:57+08:00",
+      "status": 200,
+      "total_count": 4,
+      "returned": 4,
+      "taken": 3
+    },
+    {
+      "query": "paper-qa stars:>=30 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:41:57+08:00",
+      "status": 200,
+      "total_count": 8,
+      "returned": 8,
+      "taken": 8
+    },
+    {
+      "query": "agent laboratory stars:>=30 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:41:57+08:00",
+      "status": 200,
+      "total_count": 9,
+      "returned": 9,
+      "taken": 9
+    },
+    {
+      "query": "hydra configuration stars:>=30 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:41:57+08:00",
+      "status": 200,
+      "total_count": 6,
+      "returned": 6,
+      "taken": 6
+    },
+    {
+      "query": "repoagent stars:>=30 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:41:57+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    }
+  ],
+  "total_candidates": 82,
+  "added_this_run": 38
+}

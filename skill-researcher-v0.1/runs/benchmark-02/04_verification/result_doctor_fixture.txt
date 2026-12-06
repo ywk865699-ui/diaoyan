@@ -1,0 +1,23 @@
+# result-doctor audit tests/generic_fixtures/g1/result-doctor.yml
+RD001   PASS            acc/cifar-resnet20
+        reason: recomputed rendering equals the reported cell
+RD002   PASS            aggregation:agg:acc/cifar-resnet20
+        reason: membership enumerable and every exclusion bindable
+RD003   NOT_APPLICABLE  reported:acc/cifar-resnet20
+        reason: no selection step is recorded in the production of this cell
+RD004   NOT_RUN         rule:RD004
+        reason: no target of this class was supplied (candidate_sets is empty)
+RD005   PASS            acc/cifar-resnet20
+        reason: wording and the formula family that reproduces the value agree
+RD006   PASS            reported:acc/cifar-resnet20
+        reason: the chain applied step by step yields the printed cell
+RD007   NOT_RUN         rule:RD007
+        reason: no target of this class was supplied (comparison_sets is empty)
+RD008   INCONCLUSIVE    quantity:acc/cifar-resnet20
+        reason: the quantity is printed in a single product, so there is nothing to cross-check
+
+PASS: 4
+FAIL: 0
+INCONCLUSIVE: 1
+NOT_APPLICABLE: 1
+NOT_RUN: 2

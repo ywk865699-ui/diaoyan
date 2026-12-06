@@ -1,0 +1,86 @@
+{
+  "repo": "mlflow/mlflow",
+  "commit": "e79419042304998a5dc9732cd7597b40d94b48f6",
+  "files_read": [
+    {
+      "path": "mlflow/tracking/fluent.py",
+      "lines": "449-530, 949-990, 1144-1190, 1637-1675, 3338-3395",
+      "purpose": "run/param/metric/artifact/search API"
+    },
+    {
+      "path": "mlflow/tracking/client.py",
+      "lines": "609-690, 3996-4060",
+      "purpose": "create_run/search_runs"
+    },
+    {
+      "path": "mlflow/version.py",
+      "lines": "1-10",
+      "purpose": "版本 3.18.1.dev0"
+    },
+    {
+      "path": "pyproject.toml",
+      "lines": "1-40",
+      "purpose": "OS independent/Python>=3.11"
+    },
+    {
+      "path": "README.md",
+      "lines": "1-80",
+      "purpose": "产品定位"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "fluent API 提供 start_run/end_run/log_param/log_metric/log_artifact/search_runs。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "mlflow/tracking/fluent.py:449-530",
+        "mlflow/tracking/fluent.py:1144-1190",
+        "mlflow/tracking/fluent.py:3338-3395"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C2",
+      "claim": "MlflowClient 提供 create_run/log_metric/log_param/log_artifact/set_terminated/search_runs。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "mlflow/tracking/client.py:609-690",
+        "mlflow/tracking/client.py:3996-4060"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C3",
+      "claim": "包元数据声明 OS Independent、Python>=3.11；仓库版本 3.18.1.dev0。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pyproject.toml:9-40",
+        "mlflow/version.py:5"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C4",
+      "claim": "本机 mlflow 3.18.0 以 SQLite 作为 model registry 时被拒绝，必须用 server 或支持的 registry URI。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "mlflow/tracking/client.py:609-690"
+      ],
+      "note": "运行失败记录见 04_verification/mlflow_client_failure.txt；不是源码缺陷结论。"
+    }
+  ],
+  "verification": [
+    {
+      "what": "python run_demo_client.py (MLflow sqlite)",
+      "command": "python run_demo_client.py",
+      "exit": 1,
+      "output": "UnsupportedModelRegistryStoreURIException: sqlite unsupported for model registry"
+    }
+  ],
+  "unverified": [
+    "未启动 mlflow server，未完成一次成功 run。",
+    "未验证 Windows 下 server + SQLite + artifact 的完整链路。",
+    "未验证多用户权限。"
+  ]
+}

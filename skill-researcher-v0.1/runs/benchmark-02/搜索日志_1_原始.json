@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-06T15:39:49+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "\"medical image segmentation\" framework stars:>=30 pushed:>2025-01-01 archived:false",
+      "at": "2026-12-06T15:39:49+08:00",
+      "status": 200,
+      "total_count": 4,
+      "returned": 4,
+      "taken": 4
+    },
+    {
+      "query": "\"medical image segmentation\" toolkit stars:>=30 pushed:>2025-01-01 archived:false",
+      "at": "2026-12-06T15:39:49+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    },
+    {
+      "query": "\"nnU-Net\" segmentation stars:>=30 pushed:>2025-01-01 archived:false",
+      "at": "2026-12-06T15:39:49+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    },
+    {
+      "query": "\"paper to code\" scientific stars:>=30 pushed:>2025-01-01 archived:false",
+      "at": "2026-12-06T15:39:49+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    },
+    {
+      "query": "\"paper analysis\" agent research stars:>=30 pushed:>2025-01-01 archived:false",
+      "at": "2026-12-06T15:39:49+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    },
+    {
+      "query": "\"research workflow\" agent paper stars:>=30 pushed:>2025-01-01 archived:false",
+      "at": "2026-12-06T15:39:49+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    }
+  ],
+  "total_candidates": 6,
+  "added_this_run": 6
+}

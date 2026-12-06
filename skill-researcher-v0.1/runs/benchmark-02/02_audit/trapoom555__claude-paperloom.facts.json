@@ -1,0 +1,169 @@
+{
+  "repo": "trapoom555/claude-paperloom",
+  "url": "https://github.com/trapoom555/claude-paperloom",
+  "slug": "trapoom555__claude-paperloom",
+  "acquired_at": "2026-12-06T16:30:14+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\bench02\\clones\\trapoom555__claude-paperloom",
+  "commit": "b94a8931134294eae69aff7619991e732613f326",
+  "commit_date": "2026-04-28T16:38:36+07:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 52,
+    "dir_count": 11,
+    "total_kb": 13960.2,
+    "top_level": [
+      ".claude-plugin",
+      ".gitignore",
+      "LICENSE.txt",
+      "README.md",
+      "agents",
+      "commands",
+      "docs",
+      "requirements.txt",
+      "scripts",
+      "templates"
+    ],
+    "loc_total": 4162,
+    "loc_by_ext": {
+      ".py": 2212,
+      ".md": 1494,
+      ".txt": 204,
+      ".css": 141,
+      ".json": 111
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "scripts/_lib.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/apply_edges.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/assemble_finding.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/assemble_paper.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/citation_match.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/create_stubs.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "requirements.txt"
+    ],
+    "python": [
+      "pymupdf",
+      "pyyaml"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": false,
+    "files": [],
+    "count": 0,
+    "ci": []
+  },
+  "license": {
+    "file": "LICENSE.txt",
+    "spdx_guess": "Apache-2.0",
+    "first_line": ""
+  },
+  "risk": {
+    "hits": [],
+    "scanned_files": 46,
+    "skipped_binary_or_large": 1
+  },
+  "recent_commits": [
+    "2026-04-28|Merge pull request #1 from trapoom555/feat/auto-init-venv"
+  ],
+  "key_files": [
+    "README.md",
+    "scripts/_lib.py",
+    "scripts/apply_edges.py",
+    "scripts/assemble_finding.py",
+    "scripts/assemble_paper.py",
+    "scripts/citation_match.py",
+    "scripts/create_stubs.py",
+    "requirements.txt",
+    "LICENSE.txt",
+    "templates/dot-obsidian/plugins/dataview/main.js",
+    "scripts/fetch_paper.py",
+    "scripts/lint.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "scripts/_lib.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/apply_edges.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/assemble_finding.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/assemble_paper.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/citation_match.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/create_stubs.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "templates/dot-obsidian/plugins/dataview/main.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "scripts/fetch_paper.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "scripts/lint.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "requirements.txt",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE.txt",
+      "why": "许可证原文"
+    }
+  ]
+}

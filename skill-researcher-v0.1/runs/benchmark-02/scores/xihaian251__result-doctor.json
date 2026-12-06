@@ -1,0 +1,215 @@
+{
+  "repo": "xihaian251/result-doctor",
+  "commit": "1a7bc184d02f4a630fe9b52ba8a35e143f3a11b0",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "name": "论文→结构化方法拆解",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M2",
+      "name": "模块池",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M3",
+      "name": "医学分割基线工程",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M4",
+      "name": "实验验证与结果管理",
+      "weight": 3,
+      "met": true,
+      "evidence": "src/result_doctor/rules.py:825-828",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "M5",
+      "name": "科研流程编排",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S1",
+      "name": "WorkBuddy/CLI/MCP 入口",
+      "weight": 1,
+      "met": true,
+      "evidence": "pyproject.toml:1-40",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S2",
+      "name": "论文—代码—数据—实验关联",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S3",
+      "name": "多 Agent 独立审查",
+      "weight": 1,
+      "met": true,
+      "evidence": "src/result_doctor/manifest.py:135-247",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S4",
+      "name": "模块兼容性/组合搜索",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S5",
+      "name": "医学图像专用能力",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "name": "自主调研",
+      "max": 15,
+      "raw": 12,
+      "level": "E2",
+      "evidence": [
+        "src/result_doctor/rules.py:825-828"
+      ],
+      "reason": "规则/CLI 清楚；未接真实结果。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "规则/CLI 清楚；未接真实结果。"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "源码深审",
+      "max": 15,
+      "raw": 13,
+      "level": "E2",
+      "evidence": [
+        "src/result_doctor/manifest.py:135-247"
+      ],
+      "reason": "manifest→bundle→rule 是真实数据流。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "manifest→bundle→rule 是真实数据流。"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "证据可核",
+      "max": 15,
+      "raw": 13,
+      "level": "E2",
+      "evidence": [
+        "src/result_doctor/manifest.py:135-247"
+      ],
+      "reason": "artifact 存在性与逐规则 finding 可核。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "artifact 存在性与逐规则 finding 可核。"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "name": "执行验证",
+      "max": 15,
+      "raw": 13,
+      "level": "E3",
+      "evidence": [
+        "README.md:1-147"
+      ],
+      "reason": "fixture CLI exit 0；完整测试有 3 个 fixture 失败已定位。",
+      "confidence": "high",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "fixture CLI exit 0；完整测试有 3 个 fixture 失败已定位。"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "name": "持续迭代",
+      "max": 10,
+      "raw": 6,
+      "level": "E2",
+      "evidence": [
+        "README.md:1-147"
+      ],
+      "reason": "2026-09-28 提交，较新但项目小。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 4,
+          "reason": "2026-09-28 提交，较新但项目小。"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "name": "WorkBuddy 适配",
+      "max": 10,
+      "raw": 8,
+      "level": "E3",
+      "evidence": [
+        "pyproject.toml:1-40"
+      ],
+      "reason": "Windows 下 fixture 实跑成功。",
+      "confidence": "high",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "Windows 下 fixture 实跑成功。"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "name": "安全与维护",
+      "max": 5,
+      "raw": 4,
+      "level": "E2",
+      "evidence": [
+        "LICENSE"
+      ],
+      "reason": "Apache-2.0；只读审计，风险低。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "Apache-2.0；只读审计，风险低。"
+        }
+      ]
+    }
+  ],
+  "notes": "结果审计层；与 Experiment Doctor 的 bundle 对接。"
+}

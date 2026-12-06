@@ -1,0 +1,427 @@
+{
+  "repo": "Project-MONAI/MONAI",
+  "url": "https://github.com/Project-MONAI/MONAI",
+  "slug": "Project-MONAI__MONAI",
+  "acquired_at": "2026-12-06T15:46:52+08:00",
+  "method": "git clone --depth 1",
+  "local_path": "D:\\Temp\\bench02\\clones\\Project-MONAI__MONAI",
+  "commit": "f300d3def29bfd2de1717b3a46881ba92d5cda17",
+  "commit_date": "2026-12-01T19:50:55Z",
+  "branch": "dev",
+  "repo_meta": {
+    "stars": 8901,
+    "forks": 1760,
+    "license": "Apache-2.0",
+    "pushed_at": "2026-12-05T11:07:53Z",
+    "archived": false,
+    "desc": "AI Toolkit for Healthcare Imaging",
+    "type_guess": "unknown"
+  },
+  "tree": {
+    "file_count": 1626,
+    "dir_count": 155,
+    "total_kb": 28131.3,
+    "top_level": [
+      ".clang-format",
+      ".coderabbit.yaml",
+      ".deepsource.toml",
+      ".dockerignore",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".pre-commit-config.yaml",
+      ".readthedocs.yml",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "Dockerfile",
+      "Dockerfile.rocm",
+      "Dockerfile.slim",
+      "LICENSE",
+      "MANIFEST.in",
+      "README.md",
+      "SECURITY.md",
+      "docs",
+      "environment-dev.yml",
+      "monai",
+      "pyproject.toml",
+      "runtests.sh",
+      "setup.py",
+      "tests",
+      "versioneer.py"
+    ],
+    "loc_total": 293877,
+    "loc_by_ext": {
+      ".py": 276029,
+      ".md": 4788,
+      ".cpp": 4723,
+      ".h": 2510,
+      ".yml": 2200,
+      ".json": 1588,
+      ".sh": 828,
+      ".toml": 443,
+      ".yaml": 439,
+      ".txt": 325
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "setup.py",
+      "kind": "manifest"
+    },
+    {
+      "path": "Dockerfile",
+      "kind": "manifest"
+    },
+    {
+      "path": "monai/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "monai/_version.py",
+      "kind": "script"
+    },
+    {
+      "path": "runtests.sh",
+      "kind": "script"
+    },
+    {
+      "path": "tests/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/clang_format_utils.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml",
+      "setup.py",
+      "docs/requirements.txt"
+    ],
+    "python": [
+      "Sphinx",
+      "clearml",
+      "commonmark",
+      "einops",
+      "filelock<3.12.0",
+      "fire",
+      "h5py",
+      "huggingface_hub",
+      "imagecodecs; platform_system",
+      "itk",
+      "jsonschema",
+      "mlflow",
+      "nibabel",
+      "nni; platform_system",
+      "numpy",
+      "onnx",
+      "onnxruntime",
+      "opencv-python-headless",
+      "optuna",
+      "packaging",
+      "pandas",
+      "parameterized",
+      "polygraphy",
+      "pyamg",
+      "pydata-sphinx-theme",
+      "pydicom",
+      "pynrrd",
+      "pytorch-ignite",
+      "pyyaml",
+      "recommonmark",
+      "scikit-image",
+      "scipy",
+      "sphinx-autodoc-typehints",
+      "sphinxcontrib-applehelp",
+      "sphinxcontrib-devhelp",
+      "sphinxcontrib-htmlhelp",
+      "sphinxcontrib-jsmath",
+      "sphinxcontrib-qthelp",
+      "sphinxcontrib-serializinghtml",
+      "tensorboard"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "monai/data/test_time_augmentation.py",
+      "tests/AGENTS.md",
+      "tests/clang_format_utils.py",
+      "tests/croppers.py",
+      "tests/hvd_evenly_divisible_all_gather.py",
+      "tests/lazy_transforms_utils.py",
+      "tests/min_tests.py",
+      "tests/nonconfig_workflow.py",
+      "tests/padders.py",
+      "tests/runner.py",
+      "tests/test_call_dist.py",
+      "tests/test_query_memory.py",
+      "tests/test_segresnet_ds.py",
+      "tests/test_timedcall_dist.py",
+      "tests/test_utils.py",
+      "tests/__init__.py",
+      "tests/apps/test_auto3dseg.py",
+      "tests/apps/test_auto3dseg_bundlegen.py",
+      "tests/apps/test_auto_runner_num_fold.py",
+      "tests/apps/test_check_hash.py",
+      "tests/apps/test_confined_path.py",
+      "tests/apps/test_create_temp_dir.py",
+      "tests/apps/test_cross_validation.py",
+      "tests/apps/test_decathlondataset.py",
+      "tests/apps/test_download_and_extract.py"
+    ],
+    "count": 959,
+    "ci": [
+      ".github/workflows/blossom-ci.yml",
+      ".github/workflows/build_docs.yml",
+      ".github/workflows/ci_tests.yml",
+      ".github/workflows/ci_tests_gpu.yml",
+      ".github/workflows/codeql-analysis.yml",
+      ".github/workflows/conda.yml",
+      ".github/workflows/cron-ngc-bundle.yml",
+      ".github/workflows/cron.yml",
+      ".github/workflows/docker.yml",
+      ".github/workflows/integration.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": "                                 Apache License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "CHANGELOG.md",
+        "line": 64,
+        "snippet": "* Safe eval (#8936)"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "CHANGELOG.md",
+        "line": 316,
+        "snippet": "* Bump min torch to 1.13.1 to mitigate CVE-2022-45907 unsafe usage of eval (#8296)"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "monai/apps/auto3dseg/bundle_gen.py",
+        "line": 543,
+        "snippet": "# resolved as data, never with eval(): the file can come from a work directory this process"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "monai/apps/deepedit/interaction.py",
+        "line": 71,
+        "snippet": "engine.network.eval()"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "monai/auto3dseg/utils.py",
+        "line": 445,
+        "snippet": "data = pickle.loads(data_bytes)"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "monai/auto3dseg/utils.py",
+        "line": 466,
+        "snippet": "algo = pickle.loads(algo_bytes)"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "monai/auto3dseg/utils.py",
+        "line": 475,
+        "snippet": "algo = pickle.loads(algo_bytes)"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "monai/data/dataset.py",
+        "line": 725,
+        "snippet": "# return pickle.loads(data)"
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "tests/auto3dseg/test_nni_trial_command.py",
+        "line": 38,
+        "snippet": "``subprocess.run(..., shell=True)`` uses ``/bin/sh`` on POSIX and ``cmd.exe`` on Windows, matching the shells"
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": "tests/auto3dseg/test_nni_trial_command.py",
+        "line": 56,
+        "snippet": "out = subprocess.run(full_cmd, shell=True, capture_output=True, text=True, check=True, cwd=tempdir).stdout"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "CHANGELOG.md",
+        "line": 269,
+        "snippet": "* Fix `torch.load()` frequently warning in PersistentDataset and GDSDataset (#8177)"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "monai/apps/detection/networks/retinanet_detector.py",
+        "line": 186,
+        "snippet": "detector.network.load_state_dict(torch.load('model.pt', weights_only=True))  # load model"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "monai/apps/nnunet/nnunet_bundle.py",
+        "line": 191,
+        "snippet": "state_dict = torch.load(pretrained_model, weights_only=True)"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "monai/apps/nnunet/nnunet_bundle.py",
+        "line": 248,
+        "snippet": "checkpoint = torch.load("
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/ci_tests.yml",
+        "line": 106,
+        "snippet": "sudo rm -rf /usr/share/dotnet"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/ci_tests.yml",
+        "line": 107,
+        "snippet": "sudo rm -rf /usr/local/lib/android"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/ci_tests.yml",
+        "line": 108,
+        "snippet": "sudo rm -rf /opt/ghc /usr/local/.ghcup"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/ci_tests.yml",
+        "line": 109,
+        "snippet": "sudo docker system prune -f"
+      }
+    ],
+    "scanned_files": 1490,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-12-02|Add AMD ROCm optional dependencies: hipcim, amd_cupy and all_amd (#9161)"
+  ],
+  "key_files": [
+    "README.md",
+    "monai/__init__.py",
+    "monai/_version.py",
+    "runtests.sh",
+    "tests/__init__.py",
+    "tests/clang_format_utils.py",
+    "pyproject.toml",
+    "setup.py",
+    "docs/requirements.txt",
+    "LICENSE",
+    "monai/transforms/spatial/array.py",
+    "monai/transforms/spatial/dictionary.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "monai/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "monai/_version.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "runtests.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/clang_format_utils.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "monai/transforms/spatial/array.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "monai/transforms/spatial/dictionary.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "monai/transforms/intensity/array.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "setup.py",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "monai/data/test_time_augmentation.py",
+      "why": "测试样例"
+    }
+  ]
+}

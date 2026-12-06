@@ -1,0 +1,241 @@
+{
+  "repo": "HiLab-git/PyMIC",
+  "url": "https://github.com/HiLab-git/PyMIC",
+  "slug": "HiLab-git__PyMIC",
+  "acquired_at": "2026-12-06T15:46:52+08:00",
+  "method": "git clone --depth 1",
+  "local_path": "D:\\Temp\\bench02\\clones\\HiLab-git__PyMIC",
+  "commit": "aa3ef62c8ed8dcbce57be78fc30d1142e64e5dd4",
+  "commit_date": "2026-04-30T11:00:37+08:00",
+  "branch": "master",
+  "repo_meta": {
+    "stars": 360,
+    "forks": 50,
+    "license": "Apache-2.0",
+    "pushed_at": "2026-04-30T03:09:27Z",
+    "archived": false,
+    "desc": "",
+    "type_guess": "unknown"
+  },
+  "tree": {
+    "file_count": 236,
+    "dir_count": 42,
+    "total_kb": 122037.8,
+    "top_level": [
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "docs",
+      "pymic",
+      "requirements.txt",
+      "setup.py"
+    ],
+    "loc_total": 31004,
+    "loc_by_ext": {
+      ".py": 30809,
+      ".md": 169,
+      ".txt": 21,
+      ".yml": 4,
+      ".json": 1
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "setup.py",
+      "kind": "manifest"
+    },
+    {
+      "path": "pymic/__init__.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "requirements.txt",
+      "setup.py",
+      "docs/Gemfile"
+    ],
+    "python": [
+      "SimpleITK",
+      "causal-conv1d",
+      "h5py",
+      "mamba-ssm",
+      "matplotlib",
+      "numpy",
+      "pandas",
+      "scikit-image",
+      "scikit-learn",
+      "scipy",
+      "tensorboard",
+      "tensorboardX",
+      "torch",
+      "torchvision"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "pymic/test/all_scalars.json",
+      "pymic/test/test_assd.py",
+      "pymic/test/test_net2d.py",
+      "pymic/test/test_net3d.py",
+      "pymic/test/test_nifty_dataset.py",
+      "pymic/test/test_tensorboard.py",
+      "pymic/test/mnist/processed/test.pt",
+      "pymic/test/mnist/processed/training.pt",
+      "pymic/test/mnist/raw/t10k-images-idx3-ubyte",
+      "pymic/test/mnist/raw/t10k-labels-idx1-ubyte",
+      "pymic/test/mnist/raw/train-images-idx3-ubyte",
+      "pymic/test/mnist/raw/train-labels-idx1-ubyte",
+      "pymic/test/runs/Feb19_16-56-35_uestc-MW50-SV0/events.out.tfevents.1550566595.uestc-MW50-SV0",
+      "pymic/test/runs/Feb19_16-56-35_uestc-MW50-SV0/projector_config.pbtxt",
+      "pymic/test/runs/Feb19_16-56-35_uestc-MW50-SV0/00000/default/metadata.tsv",
+      "pymic/test/runs/Feb19_16-56-35_uestc-MW50-SV0/00000/default/sprite.png",
+      "pymic/test/runs/Feb19_16-56-35_uestc-MW50-SV0/00000/default/tensors.tsv",
+      "pymic/test/runs/Feb19_16-56-35_uestc-MW50-SV0/00001/noMetadata/tensors.tsv",
+      "pymic/test/runs/Feb19_16-56-35_uestc-MW50-SV0/00002/default/metadata.tsv",
+      "pymic/test/runs/Feb19_16-56-35_uestc-MW50-SV0/00002/default/sprite.png",
+      "pymic/test/runs/Feb19_16-56-35_uestc-MW50-SV0/00002/default/tensors.tsv",
+      "pymic/test/runs/Feb19_16-56-35_uestc-MW50-SV0/data/scalar_group/arctanx/events.out.tfevents.1550566595.uestc-MW50-SV0",
+      "pymic/test/runs/Feb19_16-56-35_uestc-MW50-SV0/data/scalar_group/xcosx/events.out.tfevents.1550566595.uestc-MW50-SV0",
+      "pymic/test/runs/Feb19_16-56-35_uestc-MW50-SV0/data/scalar_group/xsinx/events.out.tfevents.1550566595.uestc-MW50-SV0"
+    ],
+    "count": 24,
+    "ci": []
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": "                                 Apache License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "pymic/net_run/agent_cls.py",
+        "line": 181,
+        "snippet": "self.net.eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "pymic/net_run/agent_cls.py",
+        "line": 353,
+        "snippet": "self.net.eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "pymic/net_run/agent_rec.py",
+        "line": 138,
+        "snippet": "self.net.eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "pymic/net_run/agent_seg.py",
+        "line": 262,
+        "snippet": "self.net.eval()"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "pymic/net/net2d/trans2d/swinunet.py",
+        "line": 78,
+        "snippet": "pretrained_dict = torch.load(pretrained_path, map_location=device)"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "pymic/net/transformer/swinunet.py",
+        "line": 78,
+        "snippet": "pretrained_dict = torch.load(pretrained_path, map_location=device)"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "pymic/net_run/agent_cls.py",
+        "line": 271,
+        "snippet": "checkpoint = torch.load(ckpt_dir + \"/\" + ckpt_init_name, map_location = self.device)"
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "pymic/net_run/agent_cls.py",
+        "line": 349,
+        "snippet": "checkpoint = torch.load(checkpoint_name, map_location = device)"
+      }
+    ],
+    "scanned_files": 186,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-04-30|Merge branch 'dev'"
+  ],
+  "key_files": [
+    "README.md",
+    "pymic/__init__.py",
+    "requirements.txt",
+    "setup.py",
+    "docs/Gemfile",
+    "LICENSE",
+    "pymic/net/net2d/umamba.py",
+    "pymic/net/cnn/unet2d_canet.py",
+    "pymic/net/net2d/unet2d_canet.py",
+    "pymic/net/net3d/trans3d/transunet3d.py",
+    "pymic/net/net2d/trans2d/swinunet_sys.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "pymic/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pymic/net/net2d/umamba.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pymic/net/cnn/unet2d_canet.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pymic/net/net2d/unet2d_canet.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "requirements.txt",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "setup.py",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "pymic/test/all_scalars.json",
+      "why": "测试样例"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-06T15:43:13+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "paper method extraction LLM stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:43:13+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    },
+    {
+      "query": "scientific paper structured extraction stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:43:13+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    },
+    {
+      "query": "paper implementation agent stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:43:13+08:00",
+      "status": 200,
+      "total_count": 102,
+      "returned": 20,
+      "taken": 19
+    },
+    {
+      "query": "research knowledge graph paper code stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:43:13+08:00",
+      "status": 200,
+      "total_count": 2,
+      "returned": 2,
+      "taken": 2
+    },
+    {
+      "query": "experiment provenance machine learning stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:43:13+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    },
+    {
+      "query": "ablation experiment management stars:>=20 pushed:>2024-06-01 archived:false",
+      "at": "2026-12-06T15:43:13+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    }
+  ],
+  "total_candidates": 105,
+  "added_this_run": 23
+}

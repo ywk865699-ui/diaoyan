@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "D:\Temp\bench02\venv_audit\Lib\site-packages\mlflow\tracking\registry.py", line 81, in get_store_builder
+    store_builder = self._registry[scheme]
+                    ~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Temp\bench02\mlflow_demo\run_demo_client.py", line 6, in <module>
+    client = MlflowClient(tracking_uri=tracking)
+  File "D:\Temp\bench02\venv_audit\Lib\site-packages\mlflow\tracking\client.py", line 278, in __init__
+    self._tracking_client = TrackingServiceClient(final_tracking_uri)
+                            ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\Temp\bench02\venv_audit\Lib\site-packages\mlflow\tracking\_tracking_service\client.py", line 98, in __init__
+    self.store
+  File "D:\Temp\bench02\venv_audit\Lib\site-packages\mlflow\tracking\_tracking_service\client.py", line 102, in store
+    return utils._get_store(self.tracking_uri)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\Temp\bench02\venv_audit\Lib\site-packages\mlflow\tracking\_tracking_service\utils.py", line 266, in _get_store
+    return _tracking_store_registry.get_store(store_uri, artifact_uri)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Temp\bench02\venv_audit\Lib\site-packages\mlflow\tracking\_tracking_service\registry.py", line 45, in get_store
+    return self._get_store_with_resolved_uri(resolved_store_uri, artifact_uri)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Temp\bench02\venv_audit\Lib\site-packages\mlflow\tracking\_tracking_service\registry.py", line 55, in _get_store_with_resolved_uri
+    builder = self.get_store_builder(resolved_store_uri)
+  File "D:\Temp\bench02\venv_audit\Lib\site-packages\mlflow\tracking\registry.py", line 83, in get_store_builder
+    raise UnsupportedModelRegistryStoreURIException(
+        unsupported_uri=store_uri, supported_uri_schemes=list(self._registry.keys())
+    )
+mlflow.tracking.registry.UnsupportedModelRegistryStoreURIException:  Model registry functionality is unavailable; got unsupported URI 'sqlite:///D:/Temp/bench02/mlflow_demo/mlflow.db' for model registry data storage. Supported URI schemes are: ['', 'file', 'databricks', 'databricks-uc', 'uc', 'http', 'https']. See https://www.mlflow.org/docs/latest/tracking.html#storage for how to run an MLflow server against one of the supported backend storage locations.

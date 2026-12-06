@@ -1,0 +1,295 @@
+{
+  "repo": "Future-House/paper-qa",
+  "url": "https://github.com/Future-House/paper-qa",
+  "slug": "Future-House__paper-qa",
+  "acquired_at": "2026-12-06T15:46:52+08:00",
+  "method": "git clone --depth 1",
+  "local_path": "D:\\Temp\\bench02\\clones\\Future-House__paper-qa",
+  "commit": "c692d0dfeac4a0296599f7fe21a253a58b7ac12a",
+  "commit_date": "2026-10-25T18:56:13-07:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": 9740,
+    "forks": 969,
+    "license": "Apache-2.0",
+    "pushed_at": "2026-11-30T12:39:33Z",
+    "archived": false,
+    "desc": "High accuracy RAG for answering questions from scientific documents with citations",
+    "type_guess": "unknown"
+  },
+  "tree": {
+    "file_count": 184,
+    "dir_count": 33,
+    "total_kb": 36969.8,
+    "top_level": [
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".mailmap",
+      ".pre-commit-config.yaml",
+      ".python-version",
+      "CITATION.cff",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "docs",
+      "packages",
+      "pyproject.toml",
+      "src",
+      "tests",
+      "uv.lock"
+    ],
+    "loc_total": 75305,
+    "loc_by_ext": {
+      ".yaml": 44036,
+      ".py": 23243,
+      ".html": 3047,
+      ".md": 2600,
+      ".txt": 838,
+      ".toml": 820,
+      ".json": 508,
+      ".yml": 213
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "tests/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/conftest.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/test_agents.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/test_clients.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/test_clinical_trials.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml"
+    ],
+    "python": [
+      "anyio"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "packages/paper-qa-docling/tests/test_paperqa_docling.py",
+      "packages/paper-qa-nemotron/tests/conftest.py",
+      "packages/paper-qa-nemotron/tests/test_api.py",
+      "packages/paper-qa-nemotron/tests/test_paperqa_nemotron.py",
+      "packages/paper-qa-nemotron/tests/cassettes/TestNvidiaAPI.test_detection_only[0].yaml",
+      "packages/paper-qa-nemotron/tests/cassettes/TestNvidiaAPI.test_detection_only[1].yaml",
+      "packages/paper-qa-nemotron/tests/cassettes/TestNvidiaAPI.test_markdown_bbox[0].yaml",
+      "packages/paper-qa-nemotron/tests/cassettes/TestNvidiaAPI.test_markdown_bbox[1].yaml",
+      "packages/paper-qa-nemotron/tests/cassettes/TestNvidiaAPI.test_markdown_no_bbox[0].yaml",
+      "packages/paper-qa-nemotron/tests/cassettes/TestNvidiaAPI.test_markdown_no_bbox[1].yaml",
+      "packages/paper-qa-pymupdf/tests/test_paperqa_pymupdf.py",
+      "packages/paper-qa-pypdf/tests/test_paperqa_pypdf.py",
+      "packages/paper-qa-pypdf/tests/test_utils.py",
+      "tests/conftest.py",
+      "tests/duplicate_media_template.md",
+      "tests/test_agents.py",
+      "tests/test_cli.py",
+      "tests/test_clients.py",
+      "tests/test_clinical_trials.py",
+      "tests/test_configs.py",
+      "tests/test_model_config.py",
+      "tests/test_paperqa.py",
+      "tests/test_utils.py",
+      "tests/__init__.py",
+      "tests/cassettes/test_arxiv_doi_is_used_when_available.yaml"
+    ],
+    "count": 90,
+    "ci": [
+      ".github/workflows/build.yml",
+      ".github/workflows/tests.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": "                                 Apache License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "README.md",
+        "line": 600,
+        "snippet": "api_key=\"sk-no-key-required\","
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "README.md",
+        "line": 1165,
+        "snippet": "docs = pickle.load(f)"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "src/paperqa/agents/search.py",
+        "line": 92,
+        "snippet": "return pickle.loads(zlib.decompress(data))  # type: ignore[arg-type] # noqa: S301  # ty: ignore[invalid-argument-type]"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "src/paperqa/agents/search.py",
+        "line": 93,
+        "snippet": "return pickle.loads(data)  # type: ignore[arg-type] # noqa: S301  # ty: ignore[invalid-argument-type]"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "src/paperqa/agents/search.py",
+        "line": 249,
+        "snippet": "self._index_files = pickle.loads(  # noqa: S301"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "packages/paper-qa-docling/tests/test_paperqa_docling.py",
+        "line": 74,
+        "snippet": "assert base64.b64decode(base64_data, validate=True) == p2_image.data"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "packages/paper-qa-nemotron/tests/test_paperqa_nemotron.py",
+        "line": 87,
+        "snippet": "assert base64.b64decode(base64_data, validate=True) == p2_image.data"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "packages/paper-qa-pymupdf/tests/test_paperqa_pymupdf.py",
+        "line": 68,
+        "snippet": "assert base64.b64decode(base64_data, validate=True) == p2_image.data"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "packages/paper-qa-pypdf/tests/test_paperqa_pypdf.py",
+        "line": 75,
+        "snippet": "assert base64.b64decode(base64_data, validate=True) == p2_image.data"
+      }
+    ],
+    "scanned_files": 146,
+    "skipped_binary_or_large": 3
+  },
+  "recent_commits": [
+    "2026-10-25|Publish PaperQA packages through PyPI Trusted Publishing (#1370)"
+  ],
+  "key_files": [
+    "README.md",
+    "tests/__init__.py",
+    "tests/conftest.py",
+    "tests/test_agents.py",
+    "tests/test_cli.py",
+    "tests/test_clients.py",
+    "tests/test_clinical_trials.py",
+    "pyproject.toml",
+    "LICENSE",
+    "tests/test_paperqa.py",
+    "src/paperqa/types.py",
+    "src/paperqa/settings.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "tests/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/conftest.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_agents.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_clients.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_clinical_trials.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_paperqa.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/paperqa/types.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/paperqa/settings.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "packages/paper-qa-docling/tests/test_paperqa_docling.py",
+      "why": "测试样例"
+    }
+  ]
+}

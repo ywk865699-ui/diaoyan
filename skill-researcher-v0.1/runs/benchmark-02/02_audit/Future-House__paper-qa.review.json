@@ -1,0 +1,92 @@
+{
+  "repo": "Future-House/paper-qa",
+  "commit": "c692d0dfeac4a0296599f7fe21a253a58b7ac12a",
+  "files_read": [
+    {
+      "path": "src/paperqa/agents/tools.py",
+      "lines": "109-314",
+      "purpose": "PaperSearch/GatherEvidence/GenerateAnswer"
+    },
+    {
+      "path": "src/paperqa/types.py",
+      "lines": "238-352, 400-402",
+      "purpose": "Context 与 PQASession"
+    },
+    {
+      "path": "src/paperqa/core.py",
+      "lines": "178-260",
+      "purpose": "context 摘要与引用"
+    },
+    {
+      "path": "pyproject.toml",
+      "lines": "1-100",
+      "purpose": "依赖与入口"
+    },
+    {
+      "path": "tests/test_agents.py",
+      "lines": "1-80",
+      "purpose": "agent 测试存在"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Agent 工具包含 paper_search、gather_evidence、gen_answer 三类能力。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/paperqa/agents/tools.py:109-314"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C2",
+      "claim": "Context 保存 id、context、question、text、0–10 relevance score；PQASession 保存 contexts/raw_answer。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/paperqa/types.py:238-286",
+        "src/paperqa/types.py:319-352"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C3",
+      "claim": "gather_evidence 对 contexts 按 score 排序并只把 top-n 证据返回给 Agent。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/paperqa/agents/tools.py:279-311"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C4",
+      "claim": "map_fxn_summary 用 LLM 生成带 citation 的 Context；citation 由 text.name + formatted_citation 组成。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/paperqa/core.py:178-227"
+      ],
+      "note": "静态源码。"
+    },
+    {
+      "id": "C5",
+      "claim": "仓库有 90 个测试文件；本轮未安装/未运行。",
+      "verdict": "Confirmed",
+      "evidence": [
+        "tests/test_agents.py:1-80"
+      ],
+      "note": "facts 统计，未运行。"
+    }
+  ],
+  "verification": [
+    {
+      "what": "git rev-parse HEAD (Future-House/paper-qa)",
+      "command": "git rev-parse HEAD",
+      "exit": 0,
+      "output": "c692d0dfea..."
+    }
+  ],
+  "unverified": [
+    "未配置 LLM/embedding API，未运行 paper_search/gather_evidence。",
+    "未验证长论文与医学表格的检索质量。",
+    "未验证私有论文数据是否会被发送到第三方。"
+  ]
+}

@@ -1,0 +1,44 @@
+# paper-doctor audit examples/quickstart/paper-doctor.yml
+PD001   PASS            C1
+        claim:  form=NUMERIC_ATTRIBUTION  locator=paper.tex:4  links=[L1, L2]
+        reason: declared link(s) with basis AUTHOR_REF_IN_SENTENCE resolve to evidence on file (paper.tex [column=Accuracy,row=A], tab-results)
+PD001   PASS            C2
+        claim:  form=NUMERIC_ATTRIBUTION  locator=paper.tex:6  links=[L3, L4]
+        reason: declared link(s) with basis AUTHOR_REF_IN_SENTENCE resolve to evidence on file (paper.tex [column=Accuracy,row=B], tab-results)
+PD001   INCONCLUSIVE    C3
+        claim:  form=SCOPE  locator=paper.tex:8  links=[]
+        reason: the claim carries no declared support link; untraceable is not false
+PD002   NOT_APPLICABLE  C3
+        claim:  form=SCOPE  locator=paper.tex:8  links=[]
+        reason: the claim states no count (unit=aggregation); nothing to compare
+PD003   PASS            C1
+        claim:  form=NUMERIC_ATTRIBUTION  locator=paper.tex:4  links=[L1, L2]
+        reason: the prose value and the printed cell at (column=Accuracy, row=A, block=b1 [hline at paper.tex:15], unit=reported_cell) of table:1 are the same string
+PD003   FAIL            C2
+        claim:  form=NUMERIC_ATTRIBUTION  locator=paper.tex:6  links=[L3, L4]
+        reason: the claim states 0.92 but the printed cell at (column=Accuracy, row=B, block=b1 [hline at paper.tex:15], unit=reported_cell) of table:1 states 0.88; both declare 'accuracy' and the declared precision is round:2.0
+PD004   NOT_RUN         rule:PD004
+        reason: no target was supplied for this rule: claims, links is populated, but nothing in it carries the key PD004 reads
+PD005   NOT_RUN         rule:PD005
+        reason: no target was supplied for this rule: claims, rd is populated, but nothing in it carries the key PD005 reads
+PD006   PASS            C1
+        claim:  form=NUMERIC_ATTRIBUTION  locator=paper.tex:4  links=[L1, L2]
+        reason: the reference resolves and 0.91 is printed inside the referenced float
+PD006   INCONCLUSIVE    C2
+        claim:  form=NUMERIC_ATTRIBUTION  locator=paper.tex:6  links=[L3, L4]
+        reason: 0.92 is printed in no parsed float, so the attributed content itself is unverifiable
+PD007   NOT_APPLICABLE  C1
+        claim:  form=NUMERIC_ATTRIBUTION  locator=paper.tex:4  links=[L1, L2]
+        reason: the claim declares no same_as pairing, so there is no cross-section relation to check
+PD007   NOT_APPLICABLE  C2
+        claim:  form=NUMERIC_ATTRIBUTION  locator=paper.tex:6  links=[L3, L4]
+        reason: the claim declares no same_as pairing, so there is no cross-section relation to check
+PD007   NOT_APPLICABLE  C3
+        claim:  form=SCOPE  locator=paper.tex:8  links=[]
+        reason: the claim declares no same_as pairing, so there is no cross-section relation to check
+
+PASS: 4
+FAIL: 1
+INCONCLUSIVE: 2
+NOT_APPLICABLE: 4
+NOT_RUN: 2

@@ -1,0 +1,238 @@
+{
+  "repo": "xihaian251/result-doctor",
+  "url": "https://github.com/xihaian251/result-doctor",
+  "slug": "xihaian251__result-doctor",
+  "acquired_at": "2026-12-06T16:30:11+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\bench02\\clones\\xihaian251__result-doctor",
+  "commit": "1a7bc184d02f4a630fe9b52ba8a35e143f3a11b0",
+  "commit_date": "2026-09-28T21:54:01+08:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 83,
+    "dir_count": 52,
+    "total_kb": 625.5,
+    "top_level": [
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      "CHANGELOG.md",
+      "LICENSE",
+      "README.md",
+      "phase0",
+      "phase1",
+      "phase2",
+      "phase3",
+      "phase4",
+      "phase5",
+      "phase6",
+      "pyproject.toml",
+      "release",
+      "src",
+      "tests"
+    ],
+    "loc_total": 11669,
+    "loc_by_ext": {
+      ".py": 6975,
+      ".md": 3760,
+      ".yml": 830,
+      ".toml": 53,
+      ".txt": 44,
+      ".json": 7
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "tests/synthetic_fixtures.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/test_compute.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/test_firewall.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/test_generic_acceptance.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/test_generic_firewall.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml"
+    ],
+    "python": [
+      "PyYAML"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "tests/synthetic_fixtures.py",
+      "tests/test_cli.py",
+      "tests/test_compute.py",
+      "tests/test_firewall.py",
+      "tests/test_generic_acceptance.py",
+      "tests/test_generic_firewall.py",
+      "tests/test_gmmvi_acceptance.py",
+      "tests/test_phase5_ux.py",
+      "tests/test_synthetic_oracle.py",
+      "tests/test_torchssl_acceptance.py",
+      "tests/generic_fixtures/example_b/result-doctor.yml",
+      "tests/generic_fixtures/example_b/train.py",
+      "tests/generic_fixtures/example_b/ckpt/r1/test_acc.txt",
+      "tests/generic_fixtures/example_b/ckpt/r1/val.json",
+      "tests/generic_fixtures/example_b/ckpt/r2/test_acc.txt",
+      "tests/generic_fixtures/example_b/ckpt/r3/test_acc.txt",
+      "tests/generic_fixtures/example_b/paper/table1.txt",
+      "tests/generic_fixtures/g1/result-doctor.yml",
+      "tests/generic_fixtures/g1/paper/table2.txt",
+      "tests/generic_fixtures/g1/runs/a/log.csv",
+      "tests/generic_fixtures/g1/runs/b/log.csv",
+      "tests/generic_fixtures/g1/runs/c/log.csv",
+      "tests/generic_fixtures/g2/result-doctor.yml",
+      "tests/generic_fixtures/g2/paper/table2.txt",
+      "tests/generic_fixtures/g3/best.pt"
+    ],
+    "count": 43,
+    "ci": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/publish-pypi.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": ""
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "phase2/RESULT_DOCTOR_PHASE2_DESIGN.md",
+        "line": 338,
+        "snippet": "禁止：`eval()`、Python 片段、任意代码、符号表达式语言。"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "phase3/RESULT_DOCTOR_PHASE3_REPORT.md",
+        "line": 224,
+        "snippet": "`eval()`、Python 片段、符号表达式、NumPy 执行器：不存在。"
+      }
+    ],
+    "scanned_files": 64,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-09-28|docs: record Result Doctor 0.1.0 public release"
+  ],
+  "key_files": [
+    "README.md",
+    "tests/synthetic_fixtures.py",
+    "tests/test_cli.py",
+    "tests/test_compute.py",
+    "tests/test_firewall.py",
+    "tests/test_generic_acceptance.py",
+    "tests/test_generic_firewall.py",
+    "pyproject.toml",
+    "LICENSE",
+    "src/result_doctor/manifest.py",
+    "src/result_doctor/rules.py",
+    "src/result_doctor/loaders/gmmvi.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "tests/synthetic_fixtures.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_compute.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_firewall.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_generic_acceptance.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/test_generic_firewall.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "src/result_doctor/manifest.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/result_doctor/rules.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/result_doctor/loaders/gmmvi.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "tests/synthetic_fixtures.py",
+      "why": "测试样例"
+    }
+  ]
+}

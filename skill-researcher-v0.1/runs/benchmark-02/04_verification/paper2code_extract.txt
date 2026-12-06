@@ -1,0 +1,31 @@
+Extracting structure from: D:\Temp\bench02\p2c_demo\sample.md
+  Total characters: 288
+
+--- Extracting sections ---
+  Found 2 sections:
+    - 1 Introduction (42 chars)
+    - 2 Method (214 chars)
+
+--- Extracting algorithm boxes ---
+  Found 1 algorithms:
+    - Algorithm 1: Dual encoder
+
+--- Extracting equations ---
+  Found 1 numbered equations
+
+--- Extracting tables ---
+  Found 1 tables:
+    - Table 1: Results
+
+--- Extracting footnotes ---
+  No footnotes found.
+
+--- Extraction Summary ---
+  Sections:   2
+  Algorithms: 1
+  Equations:  1
+  Tables:     1
+  Footnotes:  0
+  Output dir: D:\Temp\bench02\p2c_demo\out2
+
+Done.

@@ -1,0 +1,2066 @@
+EEEEEEEEEEEE......EEEEEEEEEEEEEEEEE.FF.EEEEEEEEE..FF.................... [ 24%]
+....FFFFFFFFFFFFFF.............................EEEEEEEEEEEEEEE.......... [ 48%]
+......EEEEE..EEEEEEEEEEEE............................................... [ 72%]
+........................................................................ [ 96%]
+..........                                                               [100%]
+=================================== ERRORS ====================================
+____________ ERROR at setup of test_c1_reference_attribution_fails ____________
+
+    @pytest.fixture(scope="module")
+    def tex() -> str:
+>       return corpus_lines(CORPUS_DIR, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_gmmvi.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+rel = 'arxiv.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex\arxiv.tex
+
+tests\support.py:177: FileNotFoundError
+_______ ERROR at setup of test_c1_link_itself_resolves_so_pd001_passes ________
+
+    @pytest.fixture(scope="module")
+    def tex() -> str:
+>       return corpus_lines(CORPUS_DIR, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_gmmvi.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+rel = 'arxiv.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex\arxiv.tex
+
+tests\support.py:177: FileNotFoundError
+___ ERROR at setup of test_c1_value_mismatch_is_not_double_counted_by_pd003 ___
+
+    @pytest.fixture(scope="module")
+    def tex() -> str:
+>       return corpus_lines(CORPUS_DIR, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_gmmvi.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+rel = 'arxiv.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex\arxiv.tex
+
+tests\support.py:177: FileNotFoundError
+_ ERROR at setup of test_c5_aggregation_divergence_is_counted_on_the_frozen_universe _
+
+    @pytest.fixture(scope="module")
+    def tex() -> str:
+>       return corpus_lines(CORPUS_DIR, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_gmmvi.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+rel = 'arxiv.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex\arxiv.tex
+
+tests\support.py:177: FileNotFoundError
+________ ERROR at setup of test_c5_is_inconclusive_and_never_upgraded _________
+
+    @pytest.fixture(scope="module")
+    def tex() -> str:
+>       return corpus_lines(CORPUS_DIR, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_gmmvi.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+rel = 'arxiv.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex\arxiv.tex
+
+tests\support.py:177: FileNotFoundError
+__________ ERROR at setup of test_c5_cell_view_declares_its_own_unit __________
+
+    @pytest.fixture(scope="module")
+    def tex() -> str:
+>       return corpus_lines(CORPUS_DIR, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_gmmvi.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+rel = 'arxiv.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex\arxiv.tex
+
+tests\support.py:177: FileNotFoundError
+_ ERROR at setup of test_c5_selection_is_by_declared_links_because_spread_label_keys_are_not_equal _
+
+    @pytest.fixture(scope="module")
+    def tex() -> str:
+>       return corpus_lines(CORPUS_DIR, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_gmmvi.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+rel = 'arxiv.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex\arxiv.tex
+
+tests\support.py:177: FileNotFoundError
+_ ERROR at setup of test_c6_qualification_fails_and_names_the_unlisted_methods _
+
+    @pytest.fixture(scope="module")
+    def tex() -> str:
+>       return corpus_lines(CORPUS_DIR, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_gmmvi.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+rel = 'arxiv.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex\arxiv.tex
+
+tests\support.py:177: FileNotFoundError
+_ ERROR at setup of test_c6_universe_comes_from_upstream_exclusion_records_only _
+
+    @pytest.fixture(scope="module")
+    def tex() -> str:
+>       return corpus_lines(CORPUS_DIR, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_gmmvi.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+rel = 'arxiv.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex\arxiv.tex
+
+tests\support.py:177: FileNotFoundError
+_____ ERROR at setup of test_c6_count_relation_belongs_to_pd005_not_pd002 _____
+
+    @pytest.fixture(scope="module")
+    def tex() -> str:
+>       return corpus_lines(CORPUS_DIR, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_gmmvi.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+rel = 'arxiv.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex\arxiv.tex
+
+tests\support.py:177: FileNotFoundError
+_______________ ERROR at setup of test_pd_reports_only_pd_rules _______________
+
+    @pytest.fixture(scope="module")
+    def tex() -> str:
+>       return corpus_lines(CORPUS_DIR, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_gmmvi.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+rel = 'arxiv.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex\arxiv.tex
+
+tests\support.py:177: FileNotFoundError
+___ ERROR at setup of test_rd_owned_claims_c10_c11_c12_are_not_re_reported ____
+
+    @pytest.fixture(scope="module")
+    def tex() -> str:
+>       return corpus_lines(CORPUS_DIR, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_gmmvi.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+rel = 'arxiv.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex\arxiv.tex
+
+tests\support.py:177: FileNotFoundError
+_ ERROR at setup of test_d1_stays_inconclusive_and_can_never_be_pass_or_fail __
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+_____ ERROR at setup of test_d1_links_resolve_so_the_evidence_is_on_file ______
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+____ ERROR at setup of test_d5_clause_one_fails_on_a_counterexample_column ____
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+_ ERROR at setup of test_d5_clause_two_is_inconclusive_without_an_invented_margin _
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+_ ERROR at setup of test_d6_fails_on_the_value_and_direction_the_table_prints _
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+____ ERROR at setup of test_d6_reference_attribution_is_derived_and_passes ____
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+____ ERROR at setup of test_d7_is_never_failed_for_a_missing_dataset_count ____
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+____________ ERROR at setup of test_d7_reference_and_link_resolve _____________
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+_ ERROR at setup of test_d7_unit_is_declared_as_a_comparison_member_not_an_aggregation _
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+_____ ERROR at setup of test_d8_close_is_not_equal_and_stays_inconclusive _____
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+__________ ERROR at setup of test_d3_passes_on_the_certified_subset ___________
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+____ ERROR at setup of test_d3_is_inconclusive_on_the_whole_printed_table _____
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+_ ERROR at setup of test_d2_states_no_count_so_pd002_declines_but_the_link_resolves _
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+_ ERROR at setup of test_d11_cross_section_pair_fails_on_unreconciled_scopes __
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+_____________ ERROR at setup of test_d11_is_untraceable_not_false _____________
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+______________ ERROR at setup of test_only_pd_rules_are_emitted _______________
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+_ ERROR at setup of test_upstream_pass_is_never_promoted_to_a_paper_level_verdict _
+
+    @pytest.fixture(scope="module")
+    def main_tex() -> str:
+>       return corpus_lines(AUDIT_ROOT, PAPER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_rtdl.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+corpus_root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor')
+rel = 'phase0/sources/2106.11959.tex/main.tex'
+
+    def corpus_lines(corpus_root: Path, rel: str) -> str:
+        """Read one read-only corpus file verbatim. A missing corpus is a hard error, never a skip."""
+        path = corpus_root / rel
+        if not path.is_file():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {path}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex\main.tex
+
+tests\support.py:177: FileNotFoundError
+_________ ERROR at setup of test_the_status_matrix_is_the_frozen_one __________
+
+    @pytest.fixture(scope="module")
+    def findings() -> list[RuleFinding]:
+        with tempfile.TemporaryDirectory(prefix="paper-doctor-tabm-") as scratch:
+>           return audit_manifest(_audit_case(Path(scratch)))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_tabm.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_acceptance_tabm.py:124: in _audit_case
+    if corpus_root() == (MANIFEST.parent / str(_registry()["paper"].get("root", ""))).resolve():
+       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def corpus_root() -> Path:
+        """Where the read-only TabM source lies, or a hard error naming the way to rebuild it."""
+        override = os.environ.get(CORPUS_ENV)
+        root = Path(override) if override else DEFAULT_CORPUS
+        if not (root / ENTRY_POINT).is_file():
+>           raise FileNotFoundError(
+                f"the TabM acceptance corpus is not at {root}. Rebuild it with "
+                f"`python scripts/fetch_acceptance_inputs.py tabm`, or point {CORPUS_ENV} at a checkout "
+                f"of arXiv 2410.24210 whose {ENTRY_POINT} is sha256 {_registry()['paper']['sha256']}. "
+                f"An acceptance that cannot read its paper is a failure, not a skip."
+            )
+E           FileNotFoundError: the TabM acceptance corpus is not at D:\Temp\bench02\clones\xihaian251__paper-doctor\phase3\acceptance-inputs\tabm-arxiv\src. Rebuild it with `python scripts/fetch_acceptance_inputs.py tabm`, or point PAPER_DOCTOR_TABM_CORPUS at a checkout of arXiv 2410.24210 whose main.tex is sha256 15663553d04fcbb8b3341df5c0d269c7703d4ba279be557fcd77ea4765ab0a62. An acceptance that cannot read its paper is a failure, not a skip.
+
+tests\test_acceptance_tabm.py:108: FileNotFoundError
+______ ERROR at setup of test_the_tally_and_the_finding_count_are_frozen ______
+
+    @pytest.fixture(scope="module")
+    def findings() -> list[RuleFinding]:
+        with tempfile.TemporaryDirectory(prefix="paper-doctor-tabm-") as scratch:
+>           return audit_manifest(_audit_case(Path(scratch)))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_tabm.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_acceptance_tabm.py:124: in _audit_case
+    if corpus_root() == (MANIFEST.parent / str(_registry()["paper"].get("root", ""))).resolve():
+       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def corpus_root() -> Path:
+        """Where the read-only TabM source lies, or a hard error naming the way to rebuild it."""
+        override = os.environ.get(CORPUS_ENV)
+        root = Path(override) if override else DEFAULT_CORPUS
+        if not (root / ENTRY_POINT).is_file():
+>           raise FileNotFoundError(
+                f"the TabM acceptance corpus is not at {root}. Rebuild it with "
+                f"`python scripts/fetch_acceptance_inputs.py tabm`, or point {CORPUS_ENV} at a checkout "
+                f"of arXiv 2410.24210 whose {ENTRY_POINT} is sha256 {_registry()['paper']['sha256']}. "
+                f"An acceptance that cannot read its paper is a failure, not a skip."
+            )
+E           FileNotFoundError: the TabM acceptance corpus is not at D:\Temp\bench02\clones\xihaian251__paper-doctor\phase3\acceptance-inputs\tabm-arxiv\src. Rebuild it with `python scripts/fetch_acceptance_inputs.py tabm`, or point PAPER_DOCTOR_TABM_CORPUS at a checkout of arXiv 2410.24210 whose main.tex is sha256 15663553d04fcbb8b3341df5c0d269c7703d4ba279be557fcd77ea4765ab0a62. An acceptance that cannot read its paper is a failure, not a skip.
+
+tests\test_acceptance_tabm.py:108: FileNotFoundError
+____ ERROR at setup of test_pd003_agrees_with_the_paper_s_own_printed_cell ____
+
+    @pytest.fixture(scope="module")
+    def findings() -> list[RuleFinding]:
+        with tempfile.TemporaryDirectory(prefix="paper-doctor-tabm-") as scratch:
+>           return audit_manifest(_audit_case(Path(scratch)))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_tabm.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_acceptance_tabm.py:124: in _audit_case
+    if corpus_root() == (MANIFEST.parent / str(_registry()["paper"].get("root", ""))).resolve():
+       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def corpus_root() -> Path:
+        """Where the read-only TabM source lies, or a hard error naming the way to rebuild it."""
+        override = os.environ.get(CORPUS_ENV)
+        root = Path(override) if override else DEFAULT_CORPUS
+        if not (root / ENTRY_POINT).is_file():
+>           raise FileNotFoundError(
+                f"the TabM acceptance corpus is not at {root}. Rebuild it with "
+                f"`python scripts/fetch_acceptance_inputs.py tabm`, or point {CORPUS_ENV} at a checkout "
+                f"of arXiv 2410.24210 whose {ENTRY_POINT} is sha256 {_registry()['paper']['sha256']}. "
+                f"An acceptance that cannot read its paper is a failure, not a skip."
+            )
+E           FileNotFoundError: the TabM acceptance corpus is not at D:\Temp\bench02\clones\xihaian251__paper-doctor\phase3\acceptance-inputs\tabm-arxiv\src. Rebuild it with `python scripts/fetch_acceptance_inputs.py tabm`, or point PAPER_DOCTOR_TABM_CORPUS at a checkout of arXiv 2410.24210 whose main.tex is sha256 15663553d04fcbb8b3341df5c0d269c7703d4ba279be557fcd77ea4765ab0a62. An acceptance that cannot read its paper is a failure, not a skip.
+
+tests\test_acceptance_tabm.py:108: FileNotFoundError
+_ ERROR at setup of test_pd003_fails_a_real_sentence_declared_against_the_wrong_cell _
+
+    @pytest.fixture(scope="module")
+    def findings() -> list[RuleFinding]:
+        with tempfile.TemporaryDirectory(prefix="paper-doctor-tabm-") as scratch:
+>           return audit_manifest(_audit_case(Path(scratch)))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_tabm.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_acceptance_tabm.py:124: in _audit_case
+    if corpus_root() == (MANIFEST.parent / str(_registry()["paper"].get("root", ""))).resolve():
+       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def corpus_root() -> Path:
+        """Where the read-only TabM source lies, or a hard error naming the way to rebuild it."""
+        override = os.environ.get(CORPUS_ENV)
+        root = Path(override) if override else DEFAULT_CORPUS
+        if not (root / ENTRY_POINT).is_file():
+>           raise FileNotFoundError(
+                f"the TabM acceptance corpus is not at {root}. Rebuild it with "
+                f"`python scripts/fetch_acceptance_inputs.py tabm`, or point {CORPUS_ENV} at a checkout "
+                f"of arXiv 2410.24210 whose {ENTRY_POINT} is sha256 {_registry()['paper']['sha256']}. "
+                f"An acceptance that cannot read its paper is a failure, not a skip."
+            )
+E           FileNotFoundError: the TabM acceptance corpus is not at D:\Temp\bench02\clones\xihaian251__paper-doctor\phase3\acceptance-inputs\tabm-arxiv\src. Rebuild it with `python scripts/fetch_acceptance_inputs.py tabm`, or point PAPER_DOCTOR_TABM_CORPUS at a checkout of arXiv 2410.24210 whose main.tex is sha256 15663553d04fcbb8b3341df5c0d269c7703d4ba279be557fcd77ea4765ab0a62. An acceptance that cannot read its paper is a failure, not a skip.
+
+tests\test_acceptance_tabm.py:108: FileNotFoundError
+____ ERROR at setup of test_pd003_refuses_a_cell_address_with_two_readings ____
+
+    @pytest.fixture(scope="module")
+    def findings() -> list[RuleFinding]:
+        with tempfile.TemporaryDirectory(prefix="paper-doctor-tabm-") as scratch:
+>           return audit_manifest(_audit_case(Path(scratch)))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_tabm.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_acceptance_tabm.py:124: in _audit_case
+    if corpus_root() == (MANIFEST.parent / str(_registry()["paper"].get("root", ""))).resolve():
+       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def corpus_root() -> Path:
+        """Where the read-only TabM source lies, or a hard error naming the way to rebuild it."""
+        override = os.environ.get(CORPUS_ENV)
+        root = Path(override) if override else DEFAULT_CORPUS
+        if not (root / ENTRY_POINT).is_file():
+>           raise FileNotFoundError(
+                f"the TabM acceptance corpus is not at {root}. Rebuild it with "
+                f"`python scripts/fetch_acceptance_inputs.py tabm`, or point {CORPUS_ENV} at a checkout "
+                f"of arXiv 2410.24210 whose {ENTRY_POINT} is sha256 {_registry()['paper']['sha256']}. "
+                f"An acceptance that cannot read its paper is a failure, not a skip."
+            )
+E           FileNotFoundError: the TabM acceptance corpus is not at D:\Temp\bench02\clones\xihaian251__paper-doctor\phase3\acceptance-inputs\tabm-arxiv\src. Rebuild it with `python scripts/fetch_acceptance_inputs.py tabm`, or point PAPER_DOCTOR_TABM_CORPUS at a checkout of arXiv 2410.24210 whose main.tex is sha256 15663553d04fcbb8b3341df5c0d269c7703d4ba279be557fcd77ea4765ab0a62. An acceptance that cannot read its paper is a failure, not a skip.
+
+tests\test_acceptance_tabm.py:108: FileNotFoundError
+________ ERROR at setup of test_pd002_will_not_pass_a_partial_universe ________
+
+    @pytest.fixture(scope="module")
+    def findings() -> list[RuleFinding]:
+        with tempfile.TemporaryDirectory(prefix="paper-doctor-tabm-") as scratch:
+>           return audit_manifest(_audit_case(Path(scratch)))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_tabm.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_acceptance_tabm.py:124: in _audit_case
+    if corpus_root() == (MANIFEST.parent / str(_registry()["paper"].get("root", ""))).resolve():
+       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def corpus_root() -> Path:
+        """Where the read-only TabM source lies, or a hard error naming the way to rebuild it."""
+        override = os.environ.get(CORPUS_ENV)
+        root = Path(override) if override else DEFAULT_CORPUS
+        if not (root / ENTRY_POINT).is_file():
+>           raise FileNotFoundError(
+                f"the TabM acceptance corpus is not at {root}. Rebuild it with "
+                f"`python scripts/fetch_acceptance_inputs.py tabm`, or point {CORPUS_ENV} at a checkout "
+                f"of arXiv 2410.24210 whose {ENTRY_POINT} is sha256 {_registry()['paper']['sha256']}. "
+                f"An acceptance that cannot read its paper is a failure, not a skip."
+            )
+E           FileNotFoundError: the TabM acceptance corpus is not at D:\Temp\bench02\clones\xihaian251__paper-doctor\phase3\acceptance-inputs\tabm-arxiv\src. Rebuild it with `python scripts/fetch_acceptance_inputs.py tabm`, or point PAPER_DOCTOR_TABM_CORPUS at a checkout of arXiv 2410.24210 whose main.tex is sha256 15663553d04fcbb8b3341df5c0d269c7703d4ba279be557fcd77ea4765ab0a62. An acceptance that cannot read its paper is a failure, not a skip.
+
+tests\test_acceptance_tabm.py:108: FileNotFoundError
+____ ERROR at setup of test_pd006_is_a_literal_presence_test_and_only_that ____
+
+    @pytest.fixture(scope="module")
+    def findings() -> list[RuleFinding]:
+        with tempfile.TemporaryDirectory(prefix="paper-doctor-tabm-") as scratch:
+>           return audit_manifest(_audit_case(Path(scratch)))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_tabm.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_acceptance_tabm.py:124: in _audit_case
+    if corpus_root() == (MANIFEST.parent / str(_registry()["paper"].get("root", ""))).resolve():
+       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def corpus_root() -> Path:
+        """Where the read-only TabM source lies, or a hard error naming the way to rebuild it."""
+        override = os.environ.get(CORPUS_ENV)
+        root = Path(override) if override else DEFAULT_CORPUS
+        if not (root / ENTRY_POINT).is_file():
+>           raise FileNotFoundError(
+                f"the TabM acceptance corpus is not at {root}. Rebuild it with "
+                f"`python scripts/fetch_acceptance_inputs.py tabm`, or point {CORPUS_ENV} at a checkout "
+                f"of arXiv 2410.24210 whose {ENTRY_POINT} is sha256 {_registry()['paper']['sha256']}. "
+                f"An acceptance that cannot read its paper is a failure, not a skip."
+            )
+E           FileNotFoundError: the TabM acceptance corpus is not at D:\Temp\bench02\clones\xihaian251__paper-doctor\phase3\acceptance-inputs\tabm-arxiv\src. Rebuild it with `python scripts/fetch_acceptance_inputs.py tabm`, or point PAPER_DOCTOR_TABM_CORPUS at a checkout of arXiv 2410.24210 whose main.tex is sha256 15663553d04fcbb8b3341df5c0d269c7703d4ba279be557fcd77ea4765ab0a62. An acceptance that cannot read its paper is a failure, not a skip.
+
+tests\test_acceptance_tabm.py:108: FileNotFoundError
+_ ERROR at setup of test_pd001_reports_an_unlinked_claim_as_untraceable_not_false _
+
+    @pytest.fixture(scope="module")
+    def findings() -> list[RuleFinding]:
+        with tempfile.TemporaryDirectory(prefix="paper-doctor-tabm-") as scratch:
+>           return audit_manifest(_audit_case(Path(scratch)))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_tabm.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_acceptance_tabm.py:124: in _audit_case
+    if corpus_root() == (MANIFEST.parent / str(_registry()["paper"].get("root", ""))).resolve():
+       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def corpus_root() -> Path:
+        """Where the read-only TabM source lies, or a hard error naming the way to rebuild it."""
+        override = os.environ.get(CORPUS_ENV)
+        root = Path(override) if override else DEFAULT_CORPUS
+        if not (root / ENTRY_POINT).is_file():
+>           raise FileNotFoundError(
+                f"the TabM acceptance corpus is not at {root}. Rebuild it with "
+                f"`python scripts/fetch_acceptance_inputs.py tabm`, or point {CORPUS_ENV} at a checkout "
+                f"of arXiv 2410.24210 whose {ENTRY_POINT} is sha256 {_registry()['paper']['sha256']}. "
+                f"An acceptance that cannot read its paper is a failure, not a skip."
+            )
+E           FileNotFoundError: the TabM acceptance corpus is not at D:\Temp\bench02\clones\xihaian251__paper-doctor\phase3\acceptance-inputs\tabm-arxiv\src. Rebuild it with `python scripts/fetch_acceptance_inputs.py tabm`, or point PAPER_DOCTOR_TABM_CORPUS at a checkout of arXiv 2410.24210 whose main.tex is sha256 15663553d04fcbb8b3341df5c0d269c7703d4ba279be557fcd77ea4765ab0a62. An acceptance that cannot read its paper is a failure, not a skip.
+
+tests\test_acceptance_tabm.py:108: FileNotFoundError
+_ ERROR at setup of test_pd004_is_not_run_because_no_target_carries_a_comparison _
+
+    @pytest.fixture(scope="module")
+    def findings() -> list[RuleFinding]:
+        with tempfile.TemporaryDirectory(prefix="paper-doctor-tabm-") as scratch:
+>           return audit_manifest(_audit_case(Path(scratch)))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_tabm.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_acceptance_tabm.py:124: in _audit_case
+    if corpus_root() == (MANIFEST.parent / str(_registry()["paper"].get("root", ""))).resolve():
+       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def corpus_root() -> Path:
+        """Where the read-only TabM source lies, or a hard error naming the way to rebuild it."""
+        override = os.environ.get(CORPUS_ENV)
+        root = Path(override) if override else DEFAULT_CORPUS
+        if not (root / ENTRY_POINT).is_file():
+>           raise FileNotFoundError(
+                f"the TabM acceptance corpus is not at {root}. Rebuild it with "
+                f"`python scripts/fetch_acceptance_inputs.py tabm`, or point {CORPUS_ENV} at a checkout "
+                f"of arXiv 2410.24210 whose {ENTRY_POINT} is sha256 {_registry()['paper']['sha256']}. "
+                f"An acceptance that cannot read its paper is a failure, not a skip."
+            )
+E           FileNotFoundError: the TabM acceptance corpus is not at D:\Temp\bench02\clones\xihaian251__paper-doctor\phase3\acceptance-inputs\tabm-arxiv\src. Rebuild it with `python scripts/fetch_acceptance_inputs.py tabm`, or point PAPER_DOCTOR_TABM_CORPUS at a checkout of arXiv 2410.24210 whose main.tex is sha256 15663553d04fcbb8b3341df5c0d269c7703d4ba279be557fcd77ea4765ab0a62. An acceptance that cannot read its paper is a failure, not a skip.
+
+tests\test_acceptance_tabm.py:108: FileNotFoundError
+__________________ ERROR at setup of test_gmmvi_float_counts __________________
+
+    @pytest.fixture(scope="module")
+    def gmmvi() -> LatexIndex:
+>       return _load(GMMVI_ROOT, "arxiv.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+main = 'arxiv.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+__________ ERROR at setup of test_gmmvi_numbering_in_document_order ___________
+
+    @pytest.fixture(scope="module")
+    def gmmvi() -> LatexIndex:
+>       return _load(GMMVI_ROOT, "arxiv.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+main = 'arxiv.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+________________ ERROR at setup of test_gmmvi_label_resolution ________________
+
+    @pytest.fixture(scope="module")
+    def gmmvi() -> LatexIndex:
+>       return _load(GMMVI_ROOT, "arxiv.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+main = 'arxiv.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+___ ERROR at setup of test_gmmvi_input_flattening_is_absolute_line_anchored ___
+
+    @pytest.fixture(scope="module")
+    def gmmvi() -> LatexIndex:
+>       return _load(GMMVI_ROOT, "arxiv.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+main = 'arxiv.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+________________ ERROR at setup of test_gmmvi_ref_sites_total _________________
+
+    @pytest.fixture(scope="module")
+    def gmmvi() -> LatexIndex:
+>       return _load(GMMVI_ROOT, "arxiv.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+main = 'arxiv.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+_____ ERROR at setup of test_fm_p11_macro_definition_sites_are_not_claims _____
+
+    @pytest.fixture(scope="module")
+    def gmmvi() -> LatexIndex:
+>       return _load(GMMVI_ROOT, "arxiv.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+main = 'arxiv.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+__________ ERROR at setup of test_c1_reference_attribution_mechanism __________
+
+    @pytest.fixture(scope="module")
+    def gmmvi() -> LatexIndex:
+>       return _load(GMMVI_ROOT, "arxiv.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+main = 'arxiv.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+_____________ ERROR at setup of test_gmmvi_never_referenced_label _____________
+
+    @pytest.fixture(scope="module")
+    def gmmvi() -> LatexIndex:
+>       return _load(GMMVI_ROOT, "arxiv.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex')
+main = 'arxiv.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+__________________ ERROR at setup of test_rtdl_float_counts ___________________
+
+    @pytest.fixture(scope="module")
+    def rtdl() -> LatexIndex:
+>       return _load(RTDL_ROOT, "main.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex')
+main = 'main.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+___________ ERROR at setup of test_rtdl_numbering_in_document_order ___________
+
+    @pytest.fixture(scope="module")
+    def rtdl() -> LatexIndex:
+>       return _load(RTDL_ROOT, "main.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex')
+main = 'main.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+_ ERROR at setup of test_rtdl_cross_file_inlining_keeps_floats_in_document_order _
+
+    @pytest.fixture(scope="module")
+    def rtdl() -> LatexIndex:
+>       return _load(RTDL_ROOT, "main.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex')
+main = 'main.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+___ ERROR at setup of test_rtdl_float_body_text_reaches_inlined_table_files ___
+
+    @pytest.fixture(scope="module")
+    def rtdl() -> LatexIndex:
+>       return _load(RTDL_ROOT, "main.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex')
+main = 'main.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+____________ ERROR at setup of test_rtdl_ref_sites_are_all_in_body ____________
+
+    @pytest.fixture(scope="module")
+    def rtdl() -> LatexIndex:
+>       return _load(RTDL_ROOT, "main.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex')
+main = 'main.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+____ ERROR at setup of test_rtdl_unresolved_and_dangling_reference_surface ____
+
+    @pytest.fixture(scope="module")
+    def rtdl() -> LatexIndex:
+>       return _load(RTDL_ROOT, "main.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex')
+main = 'main.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+_______ ERROR at setup of test_unresolved_refs_are_reported_not_guessed _______
+
+    @pytest.fixture(scope="module")
+    def rtdl() -> LatexIndex:
+>       return _load(RTDL_ROOT, "main.tex")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_latex_index_oracle.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex')
+main = 'main.tex'
+
+    def _load(root: Path, main: str) -> LatexIndex:
+        if not root.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {root}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2106.11959.tex
+
+tests\test_latex_index_oracle.py:28: FileNotFoundError
+___ ERROR at setup of test_float_label_resolves_through_the_document_order ____
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+_________ ERROR at setup of test_p_unresolved_ref_float_label_absent __________
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+_____ ERROR at setup of test_p_conflicting_ref_declared_number_disagrees ______
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+__ ERROR at setup of test_p_conflicting_ref_two_float_targets_for_one_claim ___
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+_ ERROR at setup of test_fm_p11_macro_definition_locator_is_rejected_as_input _
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+__ ERROR at setup of test_every_frozen_code_is_reachable[P_CONFLICTING_REF] ___
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+____ ERROR at setup of test_every_frozen_code_is_reachable[P_DUPLICATE_ID] ____
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+____ ERROR at setup of test_every_frozen_code_is_reachable[P_LOCATOR_KEYS] ____
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+___ ERROR at setup of test_every_frozen_code_is_reachable[P_MISSING_FIELD] ____
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+____ ERROR at setup of test_every_frozen_code_is_reachable[P_NOT_A_NUMBER] ____
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+_ ERROR at setup of test_every_frozen_code_is_reachable[P_PATH_OUTSIDE_ROOT] __
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+___ ERROR at setup of test_every_frozen_code_is_reachable[P_SCHEMA_VERSION] ___
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+_____ ERROR at setup of test_every_frozen_code_is_reachable[P_TOP_LEVEL] ______
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+________ ERROR at setup of test_every_frozen_code_is_reachable[P_TYPE] ________
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+____ ERROR at setup of test_every_frozen_code_is_reachable[P_UNKNOWN_KEY] _____
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+___ ERROR at setup of test_every_frozen_code_is_reachable[P_UNRESOLVED_REF] ___
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+________ ERROR at setup of test_every_frozen_code_is_reachable[P_YAML] ________
+
+    @pytest.fixture(scope="module")
+    def gmmvi_index():  # type: ignore[no-untyped-def]
+        if not GMMVI_ROOT.is_dir():
+>           raise FileNotFoundError(f"read-only corpus fixture missing: {GMMVI_ROOT}")
+E           FileNotFoundError: read-only corpus fixture missing: D:\Temp\bench02\clones\xihaian251__paper-doctor\phase0\sources\2209.11533v2.tex
+
+tests\test_manifest_validation.py:228: FileNotFoundError
+================================== FAILURES ===================================
+__________ test_every_input_this_test_reads_is_inside_the_repository __________
+
+    def test_every_input_this_test_reads_is_inside_the_repository() -> None:
+        """The frozen anchors must run in a fresh clone. Resolving them against `REPO.parent` made 17 of
+        them unrunnable outside this workspace, which is how this was caught."""
+        for rel in (PAPER, README, CELLS + "table_neural_networks.tex", CELLS + "table_datasets.tex"):
+            resolved = (AUDIT_ROOT / rel).resolve()
+            assert resolved.is_relative_to(REPO.resolve()), rel
+>           assert resolved.is_file(), rel
+E           AssertionError: phase0/sources/2106.11959.tex/main.tex
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex/main.tex').is_file
+
+tests\test_acceptance_rtdl.py:474: AssertionError
+___________ test_the_corpus_is_the_paper_the_manifest_committed_to ____________
+
+    def test_the_corpus_is_the_paper_the_manifest_committed_to() -> None:
+        """The declared digest and size are recomputed here, independently of the reader."""
+>       paper = corpus_root() / ENTRY_POINT
+                ^^^^^^^^^^^^^
+
+tests\test_acceptance_tabm.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def corpus_root() -> Path:
+        """Where the read-only TabM source lies, or a hard error naming the way to rebuild it."""
+        override = os.environ.get(CORPUS_ENV)
+        root = Path(override) if override else DEFAULT_CORPUS
+        if not (root / ENTRY_POINT).is_file():
+>           raise FileNotFoundError(
+                f"the TabM acceptance corpus is not at {root}. Rebuild it with "
+                f"`python scripts/fetch_acceptance_inputs.py tabm`, or point {CORPUS_ENV} at a checkout "
+                f"of arXiv 2410.24210 whose {ENTRY_POINT} is sha256 {_registry()['paper']['sha256']}. "
+                f"An acceptance that cannot read its paper is a failure, not a skip."
+            )
+E           FileNotFoundError: the TabM acceptance corpus is not at D:\Temp\bench02\clones\xihaian251__paper-doctor\phase3\acceptance-inputs\tabm-arxiv\src. Rebuild it with `python scripts/fetch_acceptance_inputs.py tabm`, or point PAPER_DOCTOR_TABM_CORPUS at a checkout of arXiv 2410.24210 whose main.tex is sha256 15663553d04fcbb8b3341df5c0d269c7703d4ba279be557fcd77ea4765ab0a62. An acceptance that cannot read its paper is a failure, not a skip.
+
+tests\test_acceptance_tabm.py:108: FileNotFoundError
+___________________ test_a_scientific_fail_still_exits_zero ___________________
+
+tmp_path = WindowsPath('D:/Temp/pytest-of-yan27/pytest-6/test_a_scientific_fail_still_e0')
+capsys = <_pytest.capture.CaptureFixture object at 0x000001DEA6C09A90>
+
+    def test_a_scientific_fail_still_exits_zero(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+        """§16: the exit code tracks the contract, never the findings. This workspace contains FAILs."""
+>       assert main(["audit", str(_audit_case(tmp_path))]) == EXIT_OK
+                                  ^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_tabm.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_acceptance_tabm.py:124: in _audit_case
+    if corpus_root() == (MANIFEST.parent / str(_registry()["paper"].get("root", ""))).resolve():
+       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def corpus_root() -> Path:
+        """Where the read-only TabM source lies, or a hard error naming the way to rebuild it."""
+        override = os.environ.get(CORPUS_ENV)
+        root = Path(override) if override else DEFAULT_CORPUS
+        if not (root / ENTRY_POINT).is_file():
+>           raise FileNotFoundError(
+                f"the TabM acceptance corpus is not at {root}. Rebuild it with "
+                f"`python scripts/fetch_acceptance_inputs.py tabm`, or point {CORPUS_ENV} at a checkout "
+                f"of arXiv 2410.24210 whose {ENTRY_POINT} is sha256 {_registry()['paper']['sha256']}. "
+                f"An acceptance that cannot read its paper is a failure, not a skip."
+            )
+E           FileNotFoundError: the TabM acceptance corpus is not at D:\Temp\bench02\clones\xihaian251__paper-doctor\phase3\acceptance-inputs\tabm-arxiv\src. Rebuild it with `python scripts/fetch_acceptance_inputs.py tabm`, or point PAPER_DOCTOR_TABM_CORPUS at a checkout of arXiv 2410.24210 whose main.tex is sha256 15663553d04fcbb8b3341df5c0d269c7703d4ba279be557fcd77ea4765ab0a62. An acceptance that cannot read its paper is a failure, not a skip.
+
+tests\test_acceptance_tabm.py:108: FileNotFoundError
+___________ test_the_json_face_is_byte_identical_across_hash_seeds ____________
+
+tmp_path = WindowsPath('D:/Temp/pytest-of-yan27/pytest-6/test_the_json_face_is_byte_ide0')
+
+    def test_the_json_face_is_byte_identical_across_hash_seeds(tmp_path: Path) -> None:
+>       manifest = _audit_case(tmp_path)
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_acceptance_tabm.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_acceptance_tabm.py:124: in _audit_case
+    if corpus_root() == (MANIFEST.parent / str(_registry()["paper"].get("root", ""))).resolve():
+       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def corpus_root() -> Path:
+        """Where the read-only TabM source lies, or a hard error naming the way to rebuild it."""
+        override = os.environ.get(CORPUS_ENV)
+        root = Path(override) if override else DEFAULT_CORPUS
+        if not (root / ENTRY_POINT).is_file():
+>           raise FileNotFoundError(
+                f"the TabM acceptance corpus is not at {root}. Rebuild it with "
+                f"`python scripts/fetch_acceptance_inputs.py tabm`, or point {CORPUS_ENV} at a checkout "
+                f"of arXiv 2410.24210 whose {ENTRY_POINT} is sha256 {_registry()['paper']['sha256']}. "
+                f"An acceptance that cannot read its paper is a failure, not a skip."
+            )
+E           FileNotFoundError: the TabM acceptance corpus is not at D:\Temp\bench02\clones\xihaian251__paper-doctor\phase3\acceptance-inputs\tabm-arxiv\src. Rebuild it with `python scripts/fetch_acceptance_inputs.py tabm`, or point PAPER_DOCTOR_TABM_CORPUS at a checkout of arXiv 2410.24210 whose main.tex is sha256 15663553d04fcbb8b3341df5c0d269c7703d4ba279be557fcd77ea4765ab0a62. An acceptance that cannot read its paper is a failure, not a skip.
+
+tests\test_acceptance_tabm.py:108: FileNotFoundError
+______________ test_rtdl_tables_are_indexed_by_the_frozen_corpus ______________
+
+    def test_rtdl_tables_are_indexed_by_the_frozen_corpus() -> None:
+>       assert RTDL_ROOT.is_dir(), RTDL_ROOT
+E       AssertionError: WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex')
+E       assert False
+E        +  where False = is_dir()
+E        +    where is_dir = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex').is_dir
+
+tests\test_block_oracle.py:39: AssertionError
+___________________ test_rtdl_table4_topology_is_recovered ____________________
+
+    def test_rtdl_table4_topology_is_recovered() -> None:
+>       grid = _grid(rtdl_table4(), "tab:nn-gbdt")
+                     ^^^^^^^^^^^^^
+
+tests\test_block_oracle.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_block_oracle.py:50: in rtdl_table4
+    return build_index(RTDL_ROOT, RTDL_ROOT / "main.tex")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:229: in build_index
+    chunks, _unresolved_inputs = flatten(main, root)
+                                 ^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:221: in flatten
+    walk(main_tex)
+src\paper_doctor\latex_index.py:203: in walk
+    source = strip_comments(current.read_text(encoding="utf-8", errors="replace"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex/main.tex')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'replace'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor\\phase0\\sources\\2106.11959.tex\\main.tex'
+
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:537: FileNotFoundError
+____ test_rtdl_table4_repeated_labels_are_two_blocks_not_one_ambiguous_row ____
+
+    def test_rtdl_table4_repeated_labels_are_two_blocks_not_one_ambiguous_row() -> None:
+>       grid = _grid(rtdl_table4(), "tab:nn-gbdt")
+                     ^^^^^^^^^^^^^
+
+tests\test_block_oracle.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_block_oracle.py:50: in rtdl_table4
+    return build_index(RTDL_ROOT, RTDL_ROOT / "main.tex")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:229: in build_index
+    chunks, _unresolved_inputs = flatten(main, root)
+                                 ^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:221: in flatten
+    walk(main_tex)
+src\paper_doctor\latex_index.py:203: in walk
+    source = strip_comments(current.read_text(encoding="utf-8", errors="replace"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex/main.tex')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'replace'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor\\phase0\\sources\\2106.11959.tex\\main.tex'
+
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:537: FileNotFoundError
+__ test_rtdl_table4_block_identity_comes_from_the_multicolumn_group_headers ___
+
+    def test_rtdl_table4_block_identity_comes_from_the_multicolumn_group_headers() -> None:
+>       grid = _grid(rtdl_table4(), "tab:nn-gbdt")
+                     ^^^^^^^^^^^^^
+
+tests\test_block_oracle.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_block_oracle.py:50: in rtdl_table4
+    return build_index(RTDL_ROOT, RTDL_ROOT / "main.tex")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:229: in build_index
+    chunks, _unresolved_inputs = flatten(main, root)
+                                 ^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:221: in flatten
+    walk(main_tex)
+src\paper_doctor\latex_index.py:203: in walk
+    source = strip_comments(current.read_text(encoding="utf-8", errors="replace"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex/main.tex')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'replace'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor\\phase0\\sources\\2106.11959.tex\\main.tex'
+
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:537: FileNotFoundError
+______________ test_rtdl_table4_cells_are_addressable_per_block _______________
+
+    def test_rtdl_table4_cells_are_addressable_per_block() -> None:
+>       grid = _grid(rtdl_table4(), "tab:nn-gbdt")
+                     ^^^^^^^^^^^^^
+
+tests\test_block_oracle.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_block_oracle.py:50: in rtdl_table4
+    return build_index(RTDL_ROOT, RTDL_ROOT / "main.tex")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:229: in build_index
+    chunks, _unresolved_inputs = flatten(main, root)
+                                 ^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:221: in flatten
+    walk(main_tex)
+src\paper_doctor\latex_index.py:203: in walk
+    source = strip_comments(current.read_text(encoding="utf-8", errors="replace"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex/main.tex')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'replace'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor\\phase0\\sources\\2106.11959.tex\\main.tex'
+
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:537: FileNotFoundError
+__________ test_gmmvi_table8_topology_is_recovered_from_nicetabular ___________
+
+    def test_gmmvi_table8_topology_is_recovered_from_nicetabular() -> None:
+>       grid = _grid(gmmvi_index(), "tab:exp3_full")
+                     ^^^^^^^^^^^^^
+
+tests\test_block_oracle.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_block_oracle.py:150: in gmmvi_index
+    return build_index(GMMVI_ROOT, GMMVI_ROOT / "arxiv.tex")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:229: in build_index
+    chunks, _unresolved_inputs = flatten(main, root)
+                                 ^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:221: in flatten
+    walk(main_tex)
+src\paper_doctor\latex_index.py:203: in walk
+    source = strip_comments(current.read_text(encoding="utf-8", errors="replace"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex/arxiv.tex')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'replace'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor\\phase0\\sources\\2209.11533v2.tex\\arxiv.tex'
+
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:537: FileNotFoundError
+___ test_gmmvi_table8_metric_labels_are_eleven_blocks_not_one_ambiguous_row ___
+
+    def test_gmmvi_table8_metric_labels_are_eleven_blocks_not_one_ambiguous_row() -> None:
+>       grid = _grid(gmmvi_index(), "tab:exp3_full")
+                     ^^^^^^^^^^^^^
+
+tests\test_block_oracle.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_block_oracle.py:150: in gmmvi_index
+    return build_index(GMMVI_ROOT, GMMVI_ROOT / "arxiv.tex")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:229: in build_index
+    chunks, _unresolved_inputs = flatten(main, root)
+                                 ^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:221: in flatten
+    walk(main_tex)
+src\paper_doctor\latex_index.py:203: in walk
+    source = strip_comments(current.read_text(encoding="utf-8", errors="replace"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex/arxiv.tex')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'replace'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor\\phase0\\sources\\2209.11533v2.tex\\arxiv.tex'
+
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:537: FileNotFoundError
+________ test_gmmvi_table8_block_identity_comes_from_the_merged_cells _________
+
+    def test_gmmvi_table8_block_identity_comes_from_the_merged_cells() -> None:
+>       grid = _grid(gmmvi_index(), "tab:exp3_full")
+                     ^^^^^^^^^^^^^
+
+tests\test_block_oracle.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_block_oracle.py:150: in gmmvi_index
+    return build_index(GMMVI_ROOT, GMMVI_ROOT / "arxiv.tex")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:229: in build_index
+    chunks, _unresolved_inputs = flatten(main, root)
+                                 ^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:221: in flatten
+    walk(main_tex)
+src\paper_doctor\latex_index.py:203: in walk
+    source = strip_comments(current.read_text(encoding="utf-8", errors="replace"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex/arxiv.tex')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'replace'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor\\phase0\\sources\\2209.11533v2.tex\\arxiv.tex'
+
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:537: FileNotFoundError
+______________ test_gmmvi_table8_cells_are_addressable_per_block ______________
+
+    def test_gmmvi_table8_cells_are_addressable_per_block() -> None:
+>       grid = _grid(gmmvi_index(), "tab:exp3_full")
+                     ^^^^^^^^^^^^^
+
+tests\test_block_oracle.py:191: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_block_oracle.py:150: in gmmvi_index
+    return build_index(GMMVI_ROOT, GMMVI_ROOT / "arxiv.tex")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:229: in build_index
+    chunks, _unresolved_inputs = flatten(main, root)
+                                 ^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:221: in flatten
+    walk(main_tex)
+src\paper_doctor\latex_index.py:203: in walk
+    source = strip_comments(current.read_text(encoding="utf-8", errors="replace"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2209.11533v2.tex/arxiv.tex')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'replace'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor\\phase0\\sources\\2209.11533v2.tex\\arxiv.tex'
+
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:537: FileNotFoundError
+________ test_block_discrimination_does_not_touch_single_block_tables _________
+
+    def test_block_discrimination_does_not_touch_single_block_tables() -> None:
+        """A table with no group header and no merge keeps exactly the Phase 1 shape."""
+>       grid = _grid(rtdl_table4(), "tab:node")
+                     ^^^^^^^^^^^^^
+
+tests\test_block_oracle.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_block_oracle.py:50: in rtdl_table4
+    return build_index(RTDL_ROOT, RTDL_ROOT / "main.tex")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:229: in build_index
+    chunks, _unresolved_inputs = flatten(main, root)
+                                 ^^^^^^^^^^^^^^^^^^^
+src\paper_doctor\latex_index.py:221: in flatten
+    walk(main_tex)
+src\paper_doctor\latex_index.py:203: in walk
+    source = strip_comments(current.read_text(encoding="utf-8", errors="replace"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex/main.tex')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'replace'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor\\phase0\\sources\\2106.11959.tex\\main.tex'
+
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:537: FileNotFoundError
+_______ test_table4_prints_both_subjects_twice_so_no_block_means_no_row _______
+
+tmp_path = WindowsPath('D:/Temp/pytest-of-yan27/pytest-6/test_table4_prints_both_subjec0')
+
+    def test_table4_prints_both_subjects_twice_so_no_block_means_no_row(tmp_path: Path) -> None:
+        """§17: an ambiguous address is refused, never resolved by "first match" or by nearness."""
+>       findings = _audit_table4(tmp_path / "noblock", _table4_claims("B1", ""))
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_block_rules.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_block_rules.py:52: in _table4_claims
+    paper = (RTDL_ROOT / "main.tex").read_text(encoding="utf-8", errors="replace")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex/main.tex')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'replace'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor\\phase0\\sources\\2106.11959.tex\\main.tex'
+
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:537: FileNotFoundError
+____________ test_table4_with_a_declared_block_reaches_a_judgment _____________
+
+tmp_path = WindowsPath('D:/Temp/pytest-of-yan27/pytest-6/test_table4_with_a_declared_bl0')
+
+    def test_table4_with_a_declared_block_reaches_a_judgment(tmp_path: Path) -> None:
+>       findings = _audit_table4(tmp_path / "b1", _table4_claims("B2", "b1"))
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_block_rules.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_block_rules.py:52: in _table4_claims
+    paper = (RTDL_ROOT / "main.tex").read_text(encoding="utf-8", errors="replace")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex/main.tex')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'replace'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor\\phase0\\sources\\2106.11959.tex\\main.tex'
+
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:537: FileNotFoundError
+___________ test_table4_the_other_block_is_a_different_set_of_cells ___________
+
+tmp_path = WindowsPath('D:/Temp/pytest-of-yan27/pytest-6/test_table4_the_other_block_is0')
+
+    def test_table4_the_other_block_is_a_different_set_of_cells(tmp_path: Path) -> None:
+        """data/table_nn_gbdt.tex:13 prints `--` where XGBoost's AL score would stand. A missing
+        value is not a zero, so one of the eleven columns is not decidable and the rule stops."""
+>       findings = _audit_table4(tmp_path / "b2", _table4_claims("B3", "b2"))
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_block_rules.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_block_rules.py:52: in _table4_claims
+    paper = (RTDL_ROOT / "main.tex").read_text(encoding="utf-8", errors="replace")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex/main.tex')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'replace'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor\\phase0\\sources\\2106.11959.tex\\main.tex'
+
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:537: FileNotFoundError
+___ test_table4_a_declared_block_the_source_does_not_print_selects_nothing ____
+
+tmp_path = WindowsPath('D:/Temp/pytest-of-yan27/pytest-6/test_table4_a_declared_block_t0')
+
+    def test_table4_a_declared_block_the_source_does_not_print_selects_nothing(tmp_path: Path) -> None:
+>       findings = _audit_table4(tmp_path / "ghost", _table4_claims("B4", "b9"))
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_block_rules.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_block_rules.py:52: in _table4_claims
+    paper = (RTDL_ROOT / "main.tex").read_text(encoding="utf-8", errors="replace")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Temp/bench02/clones/xihaian251__paper-doctor/phase0/sources/2106.11959.tex/main.tex')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'replace'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Temp\\bench02\\clones\\xihaian251__paper-doctor\\phase0\\sources\\2106.11959.tex\\main.tex'
+
+C:\Users\yan27\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\pathlib\_local.py:537: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_acceptance_rtdl.py::test_every_input_this_test_reads_is_inside_the_repository
+FAILED tests/test_acceptance_tabm.py::test_the_corpus_is_the_paper_the_manifest_committed_to
+FAILED tests/test_acceptance_tabm.py::test_a_scientific_fail_still_exits_zero
+FAILED tests/test_acceptance_tabm.py::test_the_json_face_is_byte_identical_across_hash_seeds
+FAILED tests/test_block_oracle.py::test_rtdl_tables_are_indexed_by_the_frozen_corpus
+FAILED tests/test_block_oracle.py::test_rtdl_table4_topology_is_recovered - F...
+FAILED tests/test_block_oracle.py::test_rtdl_table4_repeated_labels_are_two_blocks_not_one_ambiguous_row
+FAILED tests/test_block_oracle.py::test_rtdl_table4_block_identity_comes_from_the_multicolumn_group_headers
+FAILED tests/test_block_oracle.py::test_rtdl_table4_cells_are_addressable_per_block
+FAILED tests/test_block_oracle.py::test_gmmvi_table8_topology_is_recovered_from_nicetabular
+FAILED tests/test_block_oracle.py::test_gmmvi_table8_metric_labels_are_eleven_blocks_not_one_ambiguous_row
+FAILED tests/test_block_oracle.py::test_gmmvi_table8_block_identity_comes_from_the_merged_cells
+FAILED tests/test_block_oracle.py::test_gmmvi_table8_cells_are_addressable_per_block
+FAILED tests/test_block_oracle.py::test_block_discrimination_does_not_touch_single_block_tables
+FAILED tests/test_block_rules.py::test_table4_prints_both_subjects_twice_so_no_block_means_no_row
+FAILED tests/test_block_rules.py::test_table4_with_a_declared_block_reaches_a_judgment
+FAILED tests/test_block_rules.py::test_table4_the_other_block_is_a_different_set_of_cells
+FAILED tests/test_block_rules.py::test_table4_a_declared_block_the_source_does_not_print_selects_nothing
+ERROR tests/test_acceptance_gmmvi.py::test_c1_reference_attribution_fails - F...
+ERROR tests/test_acceptance_gmmvi.py::test_c1_link_itself_resolves_so_pd001_passes
+ERROR tests/test_acceptance_gmmvi.py::test_c1_value_mismatch_is_not_double_counted_by_pd003
+ERROR tests/test_acceptance_gmmvi.py::test_c5_aggregation_divergence_is_counted_on_the_frozen_universe
+ERROR tests/test_acceptance_gmmvi.py::test_c5_is_inconclusive_and_never_upgraded
+ERROR tests/test_acceptance_gmmvi.py::test_c5_cell_view_declares_its_own_unit
+ERROR tests/test_acceptance_gmmvi.py::test_c5_selection_is_by_declared_links_because_spread_label_keys_are_not_equal
+ERROR tests/test_acceptance_gmmvi.py::test_c6_qualification_fails_and_names_the_unlisted_methods
+ERROR tests/test_acceptance_gmmvi.py::test_c6_universe_comes_from_upstream_exclusion_records_only
+ERROR tests/test_acceptance_gmmvi.py::test_c6_count_relation_belongs_to_pd005_not_pd002
+ERROR tests/test_acceptance_gmmvi.py::test_pd_reports_only_pd_rules - FileNot...
+ERROR tests/test_acceptance_gmmvi.py::test_rd_owned_claims_c10_c11_c12_are_not_re_reported
+ERROR tests/test_acceptance_rtdl.py::test_d1_stays_inconclusive_and_can_never_be_pass_or_fail
+ERROR tests/test_acceptance_rtdl.py::test_d1_links_resolve_so_the_evidence_is_on_file
+ERROR tests/test_acceptance_rtdl.py::test_d5_clause_one_fails_on_a_counterexample_column
+ERROR tests/test_acceptance_rtdl.py::test_d5_clause_two_is_inconclusive_without_an_invented_margin
+ERROR tests/test_acceptance_rtdl.py::test_d6_fails_on_the_value_and_direction_the_table_prints
+ERROR tests/test_acceptance_rtdl.py::test_d6_reference_attribution_is_derived_and_passes
+ERROR tests/test_acceptance_rtdl.py::test_d7_is_never_failed_for_a_missing_dataset_count
+ERROR tests/test_acceptance_rtdl.py::test_d7_reference_and_link_resolve - Fil...
+ERROR tests/test_acceptance_rtdl.py::test_d7_unit_is_declared_as_a_comparison_member_not_an_aggregation
+ERROR tests/test_acceptance_rtdl.py::test_d8_close_is_not_equal_and_stays_inconclusive
+ERROR tests/test_acceptance_rtdl.py::test_d3_passes_on_the_certified_subset
+ERROR tests/test_acceptance_rtdl.py::test_d3_is_inconclusive_on_the_whole_printed_table
+ERROR tests/test_acceptance_rtdl.py::test_d2_states_no_count_so_pd002_declines_but_the_link_resolves
+ERROR tests/test_acceptance_rtdl.py::test_d11_cross_section_pair_fails_on_unreconciled_scopes
+ERROR tests/test_acceptance_rtdl.py::test_d11_is_untraceable_not_false - File...
+ERROR tests/test_acceptance_rtdl.py::test_only_pd_rules_are_emitted - FileNot...
+ERROR tests/test_acceptance_rtdl.py::test_upstream_pass_is_never_promoted_to_a_paper_level_verdict
+ERROR tests/test_acceptance_tabm.py::test_the_status_matrix_is_the_frozen_one
+ERROR tests/test_acceptance_tabm.py::test_the_tally_and_the_finding_count_are_frozen
+ERROR tests/test_acceptance_tabm.py::test_pd003_agrees_with_the_paper_s_own_printed_cell
+ERROR tests/test_acceptance_tabm.py::test_pd003_fails_a_real_sentence_declared_against_the_wrong_cell
+ERROR tests/test_acceptance_tabm.py::test_pd003_refuses_a_cell_address_with_two_readings
+ERROR tests/test_acceptance_tabm.py::test_pd002_will_not_pass_a_partial_universe
+ERROR tests/test_acceptance_tabm.py::test_pd006_is_a_literal_presence_test_and_only_that
+ERROR tests/test_acceptance_tabm.py::test_pd001_reports_an_unlinked_claim_as_untraceable_not_false
+ERROR tests/test_acceptance_tabm.py::test_pd004_is_not_run_because_no_target_carries_a_comparison
+ERROR tests/test_latex_index_oracle.py::test_gmmvi_float_counts - FileNotFoun...
+ERROR tests/test_latex_index_oracle.py::test_gmmvi_numbering_in_document_order
+ERROR tests/test_latex_index_oracle.py::test_gmmvi_label_resolution - FileNot...
+ERROR tests/test_latex_index_oracle.py::test_gmmvi_input_flattening_is_absolute_line_anchored
+ERROR tests/test_latex_index_oracle.py::test_gmmvi_ref_sites_total - FileNotF...
+ERROR tests/test_latex_index_oracle.py::test_fm_p11_macro_definition_sites_are_not_claims
+ERROR tests/test_latex_index_oracle.py::test_c1_reference_attribution_mechanism
+ERROR tests/test_latex_index_oracle.py::test_gmmvi_never_referenced_label - F...
+ERROR tests/test_latex_index_oracle.py::test_rtdl_float_counts - FileNotFound...
+ERROR tests/test_latex_index_oracle.py::test_rtdl_numbering_in_document_order
+ERROR tests/test_latex_index_oracle.py::test_rtdl_cross_file_inlining_keeps_floats_in_document_order
+ERROR tests/test_latex_index_oracle.py::test_rtdl_float_body_text_reaches_inlined_table_files
+ERROR tests/test_latex_index_oracle.py::test_rtdl_ref_sites_are_all_in_body
+ERROR tests/test_latex_index_oracle.py::test_rtdl_unresolved_and_dangling_reference_surface
+ERROR tests/test_latex_index_oracle.py::test_unresolved_refs_are_reported_not_guessed
+ERROR tests/test_manifest_validation.py::test_float_label_resolves_through_the_document_order
+ERROR tests/test_manifest_validation.py::test_p_unresolved_ref_float_label_absent
+ERROR tests/test_manifest_validation.py::test_p_conflicting_ref_declared_number_disagrees
+ERROR tests/test_manifest_validation.py::test_p_conflicting_ref_two_float_targets_for_one_claim
+ERROR tests/test_manifest_validation.py::test_fm_p11_macro_definition_locator_is_rejected_as_input
+ERROR tests/test_manifest_validation.py::test_every_frozen_code_is_reachable[P_CONFLICTING_REF]
+ERROR tests/test_manifest_validation.py::test_every_frozen_code_is_reachable[P_DUPLICATE_ID]
+ERROR tests/test_manifest_validation.py::test_every_frozen_code_is_reachable[P_LOCATOR_KEYS]
+ERROR tests/test_manifest_validation.py::test_every_frozen_code_is_reachable[P_MISSING_FIELD]
+ERROR tests/test_manifest_validation.py::test_every_frozen_code_is_reachable[P_NOT_A_NUMBER]
+ERROR tests/test_manifest_validation.py::test_every_frozen_code_is_reachable[P_PATH_OUTSIDE_ROOT]
+ERROR tests/test_manifest_validation.py::test_every_frozen_code_is_reachable[P_SCHEMA_VERSION]
+ERROR tests/test_manifest_validation.py::test_every_frozen_code_is_reachable[P_TOP_LEVEL]
+ERROR tests/test_manifest_validation.py::test_every_frozen_code_is_reachable[P_TYPE]
+ERROR tests/test_manifest_validation.py::test_every_frozen_code_is_reachable[P_UNKNOWN_KEY]
+ERROR tests/test_manifest_validation.py::test_every_frozen_code_is_reachable[P_UNRESOLVED_REF]
+ERROR tests/test_manifest_validation.py::test_every_frozen_code_is_reachable[P_YAML]
+18 failed, 210 passed, 70 errors in 10.35s

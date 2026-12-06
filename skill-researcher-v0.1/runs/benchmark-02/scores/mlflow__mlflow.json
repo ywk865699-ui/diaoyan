@@ -1,0 +1,216 @@
+{
+  "repo": "mlflow/mlflow",
+  "commit": "e79419042304998a5dc9732cd7597b40d94b48f6",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "name": "论文→结构化方法拆解",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M2",
+      "name": "模块池",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M3",
+      "name": "医学分割基线工程",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "M4",
+      "name": "实验验证与结果管理",
+      "weight": 3,
+      "met": true,
+      "evidence": "mlflow/tracking/fluent.py:449-530",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "M5",
+      "name": "科研流程编排",
+      "weight": 3,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S1",
+      "name": "WorkBuddy/CLI/MCP 入口",
+      "weight": 1,
+      "met": true,
+      "evidence": "pyproject.toml:9-40",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S2",
+      "name": "论文—代码—数据—实验关联",
+      "weight": 1,
+      "met": true,
+      "evidence": "mlflow/tracking/client.py:3996-4060",
+      "note": "源码/运行证据"
+    },
+    {
+      "id": "S3",
+      "name": "多 Agent 独立审查",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S4",
+      "name": "模块兼容性/组合搜索",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    },
+    {
+      "id": "S5",
+      "name": "医学图像专用能力",
+      "weight": 1,
+      "met": false,
+      "evidence": "",
+      "note": "未命中本轮需求条目"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "name": "自主调研",
+      "max": 15,
+      "raw": 12,
+      "level": "E2",
+      "evidence": [
+        "mlflow/tracking/client.py:609-690"
+      ],
+      "reason": "tracking API 完整；本机未跑通。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "tracking API 完整；本机未跑通。"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "源码深审",
+      "max": 15,
+      "raw": 13,
+      "level": "E2",
+      "evidence": [
+        "mlflow/tracking/fluent.py:449-530",
+        "mlflow/tracking/client.py:3996-4060"
+      ],
+      "reason": "run/metric/artifact/search 都是实际实现。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "run/metric/artifact/search 都是实际实现。"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "证据可核",
+      "max": 15,
+      "raw": 11,
+      "level": "E2",
+      "evidence": [
+        "mlflow/tracking/client.py:3996-4060"
+      ],
+      "reason": "run 元数据可检索；实验证据仍需外部审计。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 4,
+          "reason": "run 元数据可检索；实验证据仍需外部审计。"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "name": "执行验证",
+      "max": 15,
+      "raw": 8,
+      "level": "E2",
+      "evidence": [
+        "mlflow/tracking/fluent.py:1144-1190"
+      ],
+      "reason": "本机 SQLite model registry 失败；未完成 E3。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 7,
+          "reason": "本机 SQLite model registry 失败；未完成 E3。"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "name": "持续迭代",
+      "max": 10,
+      "raw": 9,
+      "level": "E2",
+      "evidence": [
+        "README.md:1-80"
+      ],
+      "reason": "2026-12-06 仍有提交，活跃。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "2026-12-06 仍有提交，活跃。"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "name": "WorkBuddy 适配",
+      "max": 10,
+      "raw": 7,
+      "level": "E2",
+      "evidence": [
+        "pyproject.toml:9-40"
+      ],
+      "reason": "OS Independent，但本机需要 server/registry 配置。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "OS Independent，但本机需要 server/registry 配置。"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "name": "安全与维护",
+      "max": 5,
+      "raw": 3,
+      "level": "E2",
+      "evidence": [
+        "LICENSE"
+      ],
+      "reason": "Apache-2.0；server 暴露面与认证需配置。",
+      "confidence": "medium",
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "Apache-2.0；server 暴露面与认证需配置。"
+        }
+      ]
+    }
+  ],
+  "notes": "追踪层选型；不把本机失败写成源码不可用。"
+}

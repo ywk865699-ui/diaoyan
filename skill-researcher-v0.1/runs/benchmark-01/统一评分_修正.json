@@ -66,7 +66,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "cmd/opencodereview/main.go:16"
+     "evidence": "cmd/opencodereview/main.go:16-27; cmd/opencodereview/root.go:56-66; LICENSE:1-2; install.ps1:1-8; go.mod:1; cmd/opencodereview/main.go:16-27"
     },
     {
      "id": "S1",
@@ -84,7 +84,7 @@
      "id": "S3",
      "weight": 1,
      "met": true,
-     "evidence": "LICENSE:1; facts.commit_date=2026-12-04T23:08:47+08:00"
+     "evidence": "raw/candidate_raw.json#id=1241960226 pushed_at=2026-12-04T15:08:47Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2"
     },
     {
      "id": "S4",
@@ -112,20 +112,21 @@
      "capped": 11,
      "reason": "能自主跑一次评审，但选题/范围需人工给",
      "evidence": [
-      "cmd/opencodereview/review_cmd.go:85-121"
+      "cmd/opencodereview/review_cmd.go:108-117"
      ],
      "deductions": [
       {
        "points": 3,
        "reason": "需人工给 diff/范围",
-       "evidence": "cmd/opencodereview/review_cmd.go:121"
+       "evidence": "cmd/opencodereview/review_cmd.go:75-79"
       },
       {
        "points": 1,
        "reason": "重试有上限，无跨会话自愈",
        "evidence": "internal/session/resume.go:279-301"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D3",
@@ -142,7 +143,8 @@
        "reason": "评审结论依赖 LLM，规则确定性有限",
        "evidence": "internal/reviewtask/task.go:118-129"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D4",
@@ -159,7 +161,8 @@
        "reason": "无 E0–E3 证据等级",
        "evidence": "internal/session/resume.go:21-60"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D5",
@@ -168,7 +171,7 @@
      "capped": 10,
      "reason": "测试多，但本轮未运行",
      "evidence": [
-      "facts.tests.present=true"
+      "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
      ],
      "deductions": [
       {
@@ -181,18 +184,21 @@
        "reason": "需 Go 构建/LLM key",
        "evidence": "cmd/opencodereview/main.go:16-27"
       }
-     ]
+     ],
+     "confidence": "low"
     },
     {
      "id": "D6",
      "raw": 10,
      "level": "E2",
      "capped": 9.0,
-     "reason": "2026-12-04 仍有提交",
+     "reason": "pushed_at 2026-12-04；距基准 0.1 个月",
      "evidence": [
-      "facts.commit_date=2026-12-04"
+      "raw/candidate_raw.json#id=1241960226 pushed_at=2026-12-04T15:08:47Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/alibaba__open-code-review.facts.json commit_date"
      ],
-     "deductions": []
+     "deductions": [],
+     "confidence": "medium"
     },
     {
      "id": "D7",
@@ -201,15 +207,18 @@
      "capped": 8,
      "reason": "Go 单二进制，跨平台；配置 provider 较重",
      "evidence": [
-      "cmd/opencodereview/root.go:56-66"
+      "go.mod:1",
+      "cmd/opencodereview/main.go:16-27",
+      "install.ps1:1-8"
      ],
      "deductions": [
       {
        "points": 2,
        "reason": "provider/model 配置成本高",
-       "evidence": "cmd/opencodereview/review_cmd.go:466-480"
+       "evidence": "cmd/opencodereview/review_cmd.go:92-93"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D8",
@@ -226,11 +235,12 @@
        "reason": "写会话文件与本地仓库状态，需目录约束",
        "evidence": "internal/session/resume.go:82-98"
       }
-     ]
+     ],
+     "confidence": "medium"
     }
    ],
    "raw_total": 71.97,
-   "applicable_max": 75,
+   "applicable_max": 100,
    "normalized": 72.0,
    "verdict": "D",
    "verdict_reason": "D1=3.97/15 < 8，核心需求对不上",
@@ -251,6 +261,86 @@
      "M4",
      "M8"
     ]
+   },
+   "m10_subitems": {
+    "entry": {
+     "met": true,
+     "evidence": [
+      "cmd/opencodereview/main.go:16-27",
+      "cmd/opencodereview/root.go:56-66"
+     ],
+     "symbol": "main/rootCmd.Execute",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "Apache-2.0",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: Apache-2.0"
+    },
+    "windows_path": {
+     "met": true,
+     "evidence": [
+      "install.ps1:1-8",
+      "README.md:109"
+     ],
+     "path": "Windows PowerShell 安装器 + Go 单二进制",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "README.md:109 明确列出 Windows；未在 Windows 实机执行 install.ps1"
+     ],
+     "symbol": "install.ps1 + ocr binary"
+    },
+    "all_three_met": true,
+    "actually_run": false,
+    "unverified": [
+     "未在 Windows 实机执行 install.ps1 或 ocr review"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3_verification": {
+    "repo_id": "1241960226",
+    "pushed_at": "2026-12-04T15:08:47Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 0.1,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S3-Q1",
+     "S3-Q3"
+    ],
+    "met": true,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5_execution": {
+    "test_files_present": true,
+    "test_file_evidence": [
+     "facts.tests.present=true",
+     "bin/ocr.test.js"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
    }
   },
   {
@@ -317,7 +407,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "libs/cli/pyproject.toml:35-36"
+     "evidence": "libs/cli/pyproject.toml:35-36; libs/cli/langgraph_cli/cli.py:821-842; LICENSE:1-2; libs/cli/pyproject.toml:10; libs/cli/README.md:14"
     },
     {
      "id": "S1",
@@ -335,7 +425,7 @@
      "id": "S3",
      "weight": 1,
      "met": true,
-     "evidence": "LICENSE:1; facts.commit_date=2026-12-04T16:47:31-05:00"
+     "evidence": "raw/candidate_raw.json#id=676672661 pushed_at=2026-12-06T00:32:09Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2"
     },
     {
      "id": "S4",
@@ -363,7 +453,7 @@
      "capped": 10,
      "reason": "提供编排原语，不提供调研策略",
      "evidence": [
-      "libs/langgraph/langgraph/pregel/main.py:457"
+      "libs/langgraph/langgraph/pregel/main.py:457-475"
      ],
      "deductions": [
       {
@@ -371,7 +461,8 @@
        "reason": "无搜索/评审策略，需使用者自建图",
        "evidence": "libs/langgraph/langgraph/pregel/main.py:457"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D3",
@@ -388,7 +479,8 @@
        "reason": "无检索/审查能力",
        "evidence": "libs/langgraph/langgraph/pregel/main.py:457"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D4",
@@ -410,7 +502,8 @@
        "reason": "无证据等级",
        "evidence": "libs/langgraph/langgraph/pregel/main.py:1530"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D5",
@@ -419,7 +512,7 @@
      "capped": 11,
      "reason": "测试多，但本轮未运行",
      "evidence": [
-      "facts.tests.present=true"
+      "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
      ],
      "deductions": [
       {
@@ -432,18 +525,21 @@
        "reason": "需安装 LangChain 依赖",
        "evidence": "libs/langgraph/langgraph/pregel/main.py:457"
       }
-     ]
+     ],
+     "confidence": "low"
     },
     {
      "id": "D6",
      "raw": 10,
      "level": "E2",
      "capped": 9.0,
-     "reason": "2026-12-04 仍有提交",
+     "reason": "pushed_at 2026-12-06；距基准 0.0 个月",
      "evidence": [
-      "facts.commit_date=2026-12-04"
+      "raw/candidate_raw.json#id=676672661 pushed_at=2026-12-06T00:32:09Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/langchain-ai__langgraph.facts.json commit_date"
      ],
-     "deductions": []
+     "deductions": [],
+     "confidence": "medium"
     },
     {
      "id": "D7",
@@ -452,15 +548,17 @@
      "capped": 8,
      "reason": "Python 库，易接入；但要自己写图",
      "evidence": [
-      "libs/langgraph/langgraph/pregel/main.py:457"
+      "libs/cli/pyproject.toml:35-36",
+      "libs/cli/README.md:14"
      ],
      "deductions": [
       {
        "points": 2,
        "reason": "库而非 agent 入口，需自建编排",
-       "evidence": "libs/langgraph/langgraph/pregel/main.py:457"
+       "evidence": "libs/cli/README.md:14"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D8",
@@ -469,19 +567,20 @@
      "capped": 4,
      "reason": "无危险模式；依赖面较大",
      "evidence": [
-      "libs/checkpoint/langgraph/checkpoint/base/__init__.py:200"
+      "libs/cli/pyproject.toml:14-20"
      ],
      "deductions": [
       {
        "points": 1,
        "reason": "依赖面较大",
-       "evidence": "libs/checkpoint/langgraph/checkpoint/base/__init__.py:200"
+       "evidence": "libs/cli/pyproject.toml:14-20"
       }
-     ]
+     ],
+     "confidence": "medium"
     }
    ],
    "raw_total": 65.97,
-   "applicable_max": 75,
+   "applicable_max": 100,
    "normalized": 66.0,
    "verdict": "D",
    "verdict_reason": "D1=3.97/15 < 8，核心需求对不上",
@@ -501,6 +600,86 @@
     "changed_criteria": [
      "S2"
     ]
+   },
+   "m10_subitems": {
+    "entry": {
+     "met": true,
+     "evidence": [
+      "libs/cli/pyproject.toml:35-36",
+      "libs/cli/langgraph_cli/cli.py:821-842"
+     ],
+     "symbol": "project.scripts langgraph / dev()",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "MIT",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: MIT"
+    },
+    "windows_path": {
+     "met": true,
+     "evidence": [
+      "libs/cli/README.md:11-19",
+      "libs/cli/README.md:41-47",
+      "libs/cli/pyproject.toml:10"
+     ],
+     "path": "uv add langgraph-cli；langgraph dev 本地开发模式（Docker 仅用于 up）",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "README 只证明平台无关的 uv/pip 本地路径；Windows 实机未验证"
+     ],
+     "symbol": "uv add / langgraph dev"
+    },
+    "all_three_met": true,
+    "actually_run": false,
+    "unverified": [
+     "未在 Windows 实机安装 langgraph-cli 或运行 langgraph dev"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3_verification": {
+    "repo_id": "676672661",
+    "pushed_at": "2026-12-06T00:32:09Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 0.0,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S7-Q6"
+    ],
+    "met": true,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5_execution": {
+    "test_files_present": true,
+    "test_file_evidence": [
+     "facts.tests.present=true",
+     "libs/checkpoint/tests/test_encrypted.py"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
    }
   },
   {
@@ -567,7 +746,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "pyproject.toml:142-143"
+     "evidence": "pyproject.toml:142-143; LICENSE:1-2; pyproject.toml:20; pyproject.toml:142-143"
     },
     {
      "id": "S1",
@@ -585,7 +764,7 @@
      "id": "S3",
      "weight": 1,
      "met": true,
-     "evidence": "LICENSE:1; facts.commit_date=2026-12-05T16:22:56Z"
+     "evidence": "raw/candidate_raw.json#id=662766482 pushed_at=2026-12-05T16:25:23Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2"
     },
     {
      "id": "S4",
@@ -626,7 +805,8 @@
        "reason": "无跨仓库批量调研",
        "evidence": "pr_agent/commands/pr_reviewer.py:338"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D3",
@@ -648,7 +828,8 @@
        "reason": "无源码语义索引",
        "evidence": "pr_agent/algo/pr_processing.py:471"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D4",
@@ -670,7 +851,8 @@
        "reason": "失败通知可追踪，但不构成证据链",
        "evidence": "pr_agent/commands/pr_reviewer.py:522-530"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D5",
@@ -679,7 +861,7 @@
      "capped": 10,
      "reason": "测试多，但本轮未运行",
      "evidence": [
-      "facts.tests.present=true"
+      "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
      ],
      "deductions": [
       {
@@ -692,18 +874,21 @@
        "reason": "需 LLM key + Git 平台",
        "evidence": "pr_agent/commands/pr_reviewer.py:487"
       }
-     ]
+     ],
+     "confidence": "low"
     },
     {
      "id": "D6",
      "raw": 10,
      "level": "E2",
      "capped": 9.0,
-     "reason": "2026-12-05 仍有提交",
+     "reason": "pushed_at 2026-12-05；距基准 0.0 个月",
      "evidence": [
-      "facts.commit_date=2026-12-05"
+      "raw/candidate_raw.json#id=662766482 pushed_at=2026-12-05T16:25:23Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/The-PR-Agent__pr-agent.facts.json commit_date"
      ],
-     "deductions": []
+     "deductions": [],
+     "confidence": "medium"
     },
     {
      "id": "D7",
@@ -712,15 +897,18 @@
      "capped": 8,
      "reason": "Python CLI，可接入；但平台/provider 配置重",
      "evidence": [
-      "pr_agent/commands/pr_reviewer.py:338"
+      "pyproject.toml:142-143",
+      "pyproject.toml:20",
+      "pr_agent/git_providers/__init__.py:11-21"
      ],
      "deductions": [
       {
        "points": 2,
        "reason": "provider/model 组合多，Windows 配置成本高",
-       "evidence": "pr_agent/git_providers/git_provider.py:1174"
+       "evidence": "pr_agent/git_providers/__init__.py:11-21"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D8",
@@ -742,11 +930,12 @@
        "reason": "831 文件、telemetry/servers 多入口，维护面大",
        "evidence": "facts.file_count=831"
       }
-     ]
+     ],
+     "confidence": "medium"
     }
    ],
    "raw_total": 65.21,
-   "applicable_max": 75,
+   "applicable_max": 100,
    "normalized": 65.2,
    "verdict": "D",
    "verdict_reason": "D1=2.21/15 < 8，核心需求对不上",
@@ -766,6 +955,84 @@
     "changed_criteria": [
      "M9"
     ]
+   },
+   "m10_subitems": {
+    "entry": {
+     "met": true,
+     "evidence": [
+      "pyproject.toml:142-143"
+     ],
+     "symbol": "project.scripts pr-agent = pr_agent.cli:run",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "MIT",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: MIT"
+    },
+    "windows_path": {
+     "met": true,
+     "evidence": [
+      "README.md:115-123",
+      "pyproject.toml:142-143"
+     ],
+     "path": "pip install pr-agent[github]；pr-agent 本地 CLI",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "README 未单独写 Windows；Windows 实机未验证"
+     ],
+     "symbol": "pip install + pr-agent CLI"
+    },
+    "all_three_met": true,
+    "actually_run": false,
+    "unverified": [
+     "未在 Windows 实机安装或运行 pr-agent"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3_verification": {
+    "repo_id": "662766482",
+    "pushed_at": "2026-12-05T16:25:23Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 0.0,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S3-Q3"
+    ],
+    "met": true,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5_execution": {
+    "test_files_present": true,
+    "test_file_evidence": [
+     "facts.tests.present=true",
+     "tests/e2e_tests/test_bitbucket_app.py"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
    }
   },
   {
@@ -832,7 +1099,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "cli.py:1-20"
+     "evidence": "cli.py:31-44; cli.py:365-368; LICENSE:1-2; pyproject.toml:22; cli.py:7"
     },
     {
      "id": "S1",
@@ -850,7 +1117,7 @@
      "id": "S3",
      "weight": 1,
      "met": true,
-     "evidence": "LICENSE:1; facts.commit_date=2026-11-28T20:34:38+02:00"
+     "evidence": "raw/candidate_raw.json#id=639835356 pushed_at=2026-11-28T18:34:39Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2"
     },
     {
      "id": "S4",
@@ -891,7 +1158,8 @@
        "reason": "子查询失败只过滤空结果，无重规划/自纠错",
        "evidence": "gpt_researcher/skills/researcher.py:429-431"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D3",
@@ -913,7 +1181,8 @@
        "reason": "无仓库源码审查",
        "evidence": "gpt_researcher/skills/researcher.py:169-195"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D4",
@@ -935,7 +1204,8 @@
        "reason": "无证据等级与未验证标注",
        "evidence": "gpt_researcher/agent.py:721"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D5",
@@ -944,7 +1214,7 @@
      "capped": 9,
      "reason": "有测试与 CLI，但本轮未运行",
      "evidence": [
-      "facts.tests.present=true"
+      "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
      ],
      "deductions": [
       {
@@ -957,16 +1227,18 @@
        "reason": "端到端需 LLM+搜索 key，未在 WorkBuddy 跑通",
        "evidence": "gpt_researcher/agent.py:364"
       }
-     ]
+     ],
+     "confidence": "low"
     },
     {
      "id": "D6",
      "raw": 8,
      "level": "E2",
      "capped": 8,
-     "reason": "更新活跃，但抽象层随功能膨胀",
+     "reason": "pushed_at 2026-11-28；距基准 0.3 个月",
      "evidence": [
-      "facts.commit_date=2026-11-28"
+      "raw/candidate_raw.json#id=639835356 pushed_at=2026-11-28T18:34:39Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/assafelovic__gpt-researcher.facts.json commit_date"
      ],
      "deductions": [
       {
@@ -974,7 +1246,8 @@
        "reason": "retriever/MCP/skills 多层抽象，维护成本上升",
        "evidence": "gpt_researcher/skills/researcher.py:342-393"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D7",
@@ -983,7 +1256,8 @@
      "capped": 8,
      "reason": "Python 包 + CLI，可被 agent 调用",
      "evidence": [
-      "gpt_researcher/agent.py:364"
+      "cli.py:31-44",
+      "pyproject.toml:22"
      ],
      "deductions": [
       {
@@ -991,7 +1265,8 @@
        "reason": "依赖较多，且需要 LLM 与搜索服务 key",
        "evidence": "gpt_researcher/skills/researcher.py:1065"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D8",
@@ -1013,11 +1288,12 @@
        "reason": "依赖面未完整审计",
        "evidence": "gpt_researcher/agent.py:42"
       }
-     ]
+     ],
+     "confidence": "low"
     }
    ],
    "raw_total": 63.03,
-   "applicable_max": 75,
+   "applicable_max": 100,
    "normalized": 63.0,
    "verdict": "D",
    "verdict_reason": "D1=3.53/15 < 8，核心需求对不上",
@@ -1037,6 +1313,85 @@
     "changed_criteria": [
      "S2"
     ]
+   },
+   "m10_subitems": {
+    "entry": {
+     "met": true,
+     "evidence": [
+      "cli.py:31-44",
+      "cli.py:365-368"
+     ],
+     "symbol": "argparse cli / __main__",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "Apache-2.0",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: Apache-2.0"
+    },
+    "windows_path": {
+     "met": true,
+     "evidence": [
+      "README.md:102-137",
+      "README.md:143-146"
+     ],
+     "path": "Python 3.12 + pip install；uvicorn/cli 本地启动",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "README 未单独写 Windows；Windows 实机未验证"
+     ],
+     "symbol": "pip install + uvicorn"
+    },
+    "all_three_met": true,
+    "actually_run": false,
+    "unverified": [
+     "未在 Windows 实机安装或运行 cli.py"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3_verification": {
+    "repo_id": "639835356",
+    "pushed_at": "2026-11-28T18:34:39Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 0.3,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S1-Q1"
+    ],
+    "met": true,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5_execution": {
+    "test_files_present": true,
+    "test_file_evidence": [
+     "facts.tests.present=true",
+     "tests/conftest.py"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
    }
   },
   {
@@ -1103,7 +1458,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "cmd/github-mcp-server/main.go:30-42"
+     "evidence": "cmd/github-mcp-server/main.go:32-44; cmd/github-mcp-server/main.go:308-318; LICENSE:1-2; .github/workflows/go.yml:12; .github/workflows/go.yml:44; go.mod:1"
     },
     {
      "id": "S1",
@@ -1121,7 +1476,7 @@
      "id": "S3",
      "weight": 1,
      "met": true,
-     "evidence": "LICENSE:1; facts.commit_date=2026-12-04T14:47:11+01:00"
+     "evidence": "raw/candidate_raw.json#id=942771284 pushed_at=2026-12-04T13:47:15Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2"
     },
     {
      "id": "S4",
@@ -1162,7 +1517,8 @@
        "reason": "无重试/空结果补救策略，错误直接上抛",
        "evidence": "pkg/github/search.go:84-99"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D3",
@@ -1184,7 +1540,8 @@
        "reason": "无仓库源码读取与符号分析",
        "evidence": "pkg/github/search.go:260"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D4",
@@ -1206,7 +1563,8 @@
        "reason": "无证据等级、未验证标记或来源映射",
        "evidence": "pkg/github/search.go:103-107"
       }
-     ]
+     ],
+     "confidence": "low"
     },
     {
      "id": "D5",
@@ -1215,7 +1573,7 @@
      "capped": 9,
      "reason": "有测试文件，但本轮未运行项目",
      "evidence": [
-      "facts.tests.present=true"
+      "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
      ],
      "deductions": [
       {
@@ -1228,16 +1586,18 @@
        "reason": "需 GitHub token/网络，未在本机跑通",
        "evidence": "pkg/github/search.go:63"
       }
-     ]
+     ],
+     "confidence": "low"
     },
     {
      "id": "D6",
      "raw": 9,
      "level": "E2",
      "capped": 9,
-     "reason": "提交活跃（2026-12-04），工具面稳定",
+     "reason": "pushed_at 2026-12-04；距基准 0.1 个月",
      "evidence": [
-      "facts.commit_date=2026-12-04"
+      "raw/candidate_raw.json#id=942771284 pushed_at=2026-12-04T13:47:15Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/github__github-mcp-server.facts.json commit_date"
      ],
      "deductions": [
       {
@@ -1245,7 +1605,8 @@
        "reason": "单点工具，扩展需改 Go 代码",
        "evidence": "pkg/github/search.go:23"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D7",
@@ -1254,15 +1615,17 @@
      "capped": 9,
      "reason": "MCP 标准入口，MIT，可直接挂载",
      "evidence": [
-      "pkg/github/search.go:54-63"
+      "cmd/github-mcp-server/main.go:32-44",
+      ".github/workflows/go.yml:12"
      ],
      "deductions": [
       {
        "points": 1,
        "reason": "Windows 本地需预编译二进制或 Docker，未实测",
-       "evidence": "facts.entry_points"
+       "evidence": ".github/workflows/go.yml:12"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D8",
@@ -1273,11 +1636,12 @@
      "evidence": [
       "pkg/github/search.go:54-63"
      ],
-     "deductions": []
+     "deductions": [],
+     "confidence": "medium"
     }
    ],
    "raw_total": 60.47,
-   "applicable_max": 75,
+   "applicable_max": 100,
    "normalized": 60.5,
    "verdict": "D",
    "verdict_reason": "D1=3.97/15 < 8，核心需求对不上",
@@ -1297,6 +1661,88 @@
     "changed_criteria": [
      "S2"
     ]
+   },
+   "m10_subitems": {
+    "entry": {
+     "met": true,
+     "evidence": [
+      "cmd/github-mcp-server/main.go:32-44",
+      "cmd/github-mcp-server/main.go:308-318"
+     ],
+     "symbol": "rootCmd / stdio command",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "MIT",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: MIT"
+    },
+    "windows_path": {
+     "met": true,
+     "evidence": [
+      ".github/workflows/go.yml:12",
+      ".github/workflows/go.yml:44",
+      "go.mod:1"
+     ],
+     "path": "windows-latest CI 执行 go build ./cmd/github-mcp-server",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "CI 构建不等同 Windows 本地安装/启动；Windows 实机未验证"
+     ],
+     "symbol": "windows-latest CI + go build"
+    },
+    "all_three_met": true,
+    "actually_run": false,
+    "unverified": [
+     "未在 Windows 实机构建/启动 stdio MCP server"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3_verification": {
+    "repo_id": "942771284",
+    "pushed_at": "2026-12-04T13:47:15Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 0.1,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S6-Q1",
+     "S6-Q3",
+     "S6-Q4"
+    ],
+    "met": true,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5_execution": {
+    "test_files_present": true,
+    "test_file_evidence": [
+     "facts.tests.present=true",
+     "cmd/github-mcp-server/main_test.go"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
    }
   },
   {
@@ -1363,7 +1809,7 @@
      "id": "M10",
      "weight": 3,
      "met": true,
-     "evidence": "pyproject.toml:313-315"
+     "evidence": "pyproject.toml:313-315; LICENSE:1-2; pyproject.toml:10; pyproject.toml:313-315"
     },
     {
      "id": "S1",
@@ -1381,7 +1827,7 @@
      "id": "S3",
      "weight": 1,
      "met": true,
-     "evidence": "LICENSE:1; facts.commit_date=2026-11-27T13:26:59+03:00"
+     "evidence": "raw/candidate_raw.json#id=1078319457 pushed_at=2026-11-27T11:31:40Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2"
     },
     {
      "id": "S4",
@@ -1422,7 +1868,8 @@
        "reason": "resume 未实现，长任务中断不可恢复",
        "evidence": "src/skill_seekers/cli/resume_command.py:85"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D3",
@@ -1444,7 +1891,8 @@
        "reason": "代码审查深度有限",
        "evidence": "src/skill_seekers/cli/unified_codebase_analyzer.py:1-45"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D4",
@@ -1466,7 +1914,8 @@
        "reason": "无未验证标注",
        "evidence": "src/skill_seekers/cli/unified_codebase_analyzer.py:1-45"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D5",
@@ -1475,7 +1924,7 @@
      "capped": 5,
      "reason": "测试存在，但主链路未跑通",
      "evidence": [
-      "facts.tests.present=true"
+      "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
      ],
      "deductions": [
       {
@@ -1488,16 +1937,18 @@
        "reason": "未安装依赖/未生成 skill",
        "evidence": "src/skill_seekers/cli/main.py:136"
       }
-     ]
+     ],
+     "confidence": "low"
     },
     {
      "id": "D6",
      "raw": 8,
      "level": "E2",
      "capped": 8,
-     "reason": "更新活跃，但模块膨胀",
+     "reason": "pushed_at 2026-11-27；距基准 0.3 个月",
      "evidence": [
-      "facts.commit_date=2026-11-27"
+      "raw/candidate_raw.json#id=1078319457 pushed_at=2026-11-27T11:31:40Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/yusufkaraaslan__Skill_Seekers.facts.json commit_date"
      ],
      "deductions": [
       {
@@ -1505,7 +1956,8 @@
        "reason": "3152 文件、cli 百余模块，维护成本高",
        "evidence": "facts.file_count=3152"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D7",
@@ -1514,7 +1966,8 @@
      "capped": 7,
      "reason": "Python CLI 可接入，但依赖重",
      "evidence": [
-      "src/skill_seekers/cli/main.py:90-136"
+      "pyproject.toml:313-315",
+      "pyproject.toml:10"
      ],
      "deductions": [
       {
@@ -1522,7 +1975,8 @@
        "reason": "依赖多、安装重",
        "evidence": "src/skill_seekers/cli/main.py:90"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D8",
@@ -1531,19 +1985,21 @@
      "capped": 3,
      "reason": "抓取任意站点、文件写入面大",
      "evidence": [
-      "src/skill_seekers/cli/main.py:136"
+      "src/skill_seekers/cli/agent_client.py:1094",
+      "src/skill_seekers/cli/chat_scraper.py:1457"
      ],
      "deductions": [
       {
        "points": 2,
        "reason": "默认抓取外部站点并写大量文件",
-       "evidence": "src/skill_seekers/cli/main.py:136"
+       "evidence": "src/skill_seekers/cli/agent_client.py:1094"
       }
-     ]
+     ],
+     "confidence": "medium"
     }
    ],
    "raw_total": 52.53,
-   "applicable_max": 75,
+   "applicable_max": 100,
    "normalized": 52.5,
    "verdict": "D",
    "verdict_reason": "D1=3.53/15 < 8，核心需求对不上",
@@ -1565,6 +2021,85 @@
      "M5",
      "S2"
     ]
+   },
+   "m10_subitems": {
+    "entry": {
+     "met": true,
+     "evidence": [
+      "pyproject.toml:313-315"
+     ],
+     "symbol": "project.scripts skill-seekers",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "MIT",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: MIT"
+    },
+    "windows_path": {
+     "met": true,
+     "evidence": [
+      "README.md:41-42",
+      "docs/FAQ.md:166",
+      "pyproject.toml:313-315"
+     ],
+     "path": "pip install skill-seekers；Windows 支持（WSL 推荐）",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "FAQ 明确 Windows 支持但推荐 WSL；Windows 原生实机未验证"
+     ],
+     "symbol": "pip install + WSL"
+    },
+    "all_three_met": true,
+    "actually_run": false,
+    "unverified": [
+     "未在 Windows 实机安装或运行 skill-seekers"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3_verification": {
+    "repo_id": "1078319457",
+    "pushed_at": "2026-11-27T11:31:40Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 0.3,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S6-Q3"
+    ],
+    "met": true,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5_execution": {
+    "test_files_present": true,
+    "test_file_evidence": [
+     "facts.tests.present=true",
+     "tests/test_adaptors/test_base.py"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
    }
   },
   {
@@ -1631,7 +2166,7 @@
      "id": "M10",
      "weight": 3,
      "met": false,
-     "evidence": "setup.py:17-37"
+     "evidence": "setup.py:17-37; examples/storm_examples/run_storm_wiki_gpt.py:24-44; LICENSE:1-2; setup.py:17-37; examples/storm_examples/run_storm_wiki_gpt.py:24-44"
     },
     {
      "id": "S1",
@@ -1649,7 +2184,7 @@
      "id": "S3",
      "weight": 1,
      "met": false,
-     "evidence": "LICENSE:1; facts.commit_date:2025-09-30T11:07:17-07:00"
+     "evidence": "raw/candidate_raw.json#id=776854298 pushed_at=2025-09-30T18:07:21Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2"
     },
     {
      "id": "S4",
@@ -1690,7 +2225,8 @@
        "reason": "对话终止依赖固定话术匹配",
        "evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:67-68"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D3",
@@ -1712,7 +2248,8 @@
        "reason": "无仓库源码审查",
        "evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:181"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D4",
@@ -1734,7 +2271,8 @@
        "reason": "无证据等级/未验证标注",
        "evidence": "knowledge_storm/storm_wiki/modules/storm_dataclass.py:93-97"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D5",
@@ -1743,7 +2281,7 @@
      "capped": 5,
      "reason": "无测试目录，本轮未运行",
      "evidence": [
-      "facts.tests.present=false"
+      "facts.tests.present=false; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
      ],
      "deductions": [
       {
@@ -1756,16 +2294,18 @@
        "reason": "未安装依赖/未跑主流程",
        "evidence": "knowledge_storm/storm_wiki/engine.py:341"
       }
-     ]
+     ],
+     "confidence": "low"
     },
     {
      "id": "D6",
      "raw": 3,
      "level": "E2",
      "capped": 3,
-     "reason": "最后提交 2025-09-30，已 14.2 个月",
+     "reason": "pushed_at 2025-09-30；距基准 14.2 个月",
      "evidence": [
-      "facts.commit_date=2025-09-30"
+      "raw/candidate_raw.json#id=776854298 pushed_at=2025-09-30T18:07:21Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/stanford-oval__storm.facts.json commit_date"
      ],
      "deductions": [
       {
@@ -1773,7 +2313,8 @@
        "reason": "14.2 个月无提交，依赖与服务兼容性风险高",
        "evidence": "facts.commit_date=2025-09-30"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D7",
@@ -1782,15 +2323,16 @@
      "capped": 7,
      "reason": "Python 包可安装，但依赖 dspy/检索服务",
      "evidence": [
-      "knowledge_storm/storm_wiki/engine.py:341"
+      "requirements.txt:1-12"
      ],
      "deductions": [
       {
        "points": 3,
        "reason": "安装链较重，需 LLM 与检索后端",
-       "evidence": "knowledge_storm/storm_wiki/engine.py:341"
+       "evidence": "requirements.txt:1-12"
       }
-     ]
+     ],
+     "confidence": "medium"
     },
     {
      "id": "D8",
@@ -1812,11 +2354,12 @@
        "reason": "依赖面未完整审计",
        "evidence": "knowledge_storm/storm_wiki/engine.py:21"
       }
-     ]
+     ],
+     "confidence": "low"
     }
    ],
    "raw_total": 51.15,
-   "applicable_max": 75,
+   "applicable_max": 100,
    "normalized": 51.1,
    "verdict": "D",
    "verdict_reason": "D1=2.65/15 < 8，核心需求对不上",
@@ -1837,6 +2380,84 @@
      "M10",
      "S3"
     ]
+   },
+   "m10_subitems": {
+    "entry": {
+     "met": false,
+     "evidence": [
+      "setup.py:17-37",
+      "examples/storm_examples/run_storm_wiki_gpt.py:24-44"
+     ],
+     "symbol": "无 entry_points/console_scripts；示例仅 main(args)",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "MIT",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: MIT"
+    },
+    "windows_path": {
+     "met": false,
+     "evidence": [
+      "setup.py:17-37",
+      "examples/storm_examples/run_storm_wiki_gpt.py:24-44"
+     ],
+     "path": "无 CLI/MCP 入口；示例脚本不是安装入口",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "无 Windows 本地入口；未实机运行"
+     ],
+     "symbol": "no CLI/MCP entry"
+    },
+    "all_three_met": false,
+    "actually_run": false,
+    "unverified": [
+     "未提供可安装的 Windows CLI/MCP 入口；未实机运行"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3_verification": {
+    "repo_id": "776854298",
+    "pushed_at": "2025-09-30T18:07:21Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 14.2,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S1-Q3"
+    ],
+    "met": false,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5_execution": {
+    "test_files_present": false,
+    "test_file_evidence": [
+     "facts.tests.present=false"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
    }
   }
  ],
@@ -1846,5 +2467,18 @@
   "C": 0,
   "D": 7
  },
- "observation": "修正版：仅按 ChatGPT 独立审查复核结果重算 D1；D2–D8 原始分未重审，保持 V0.1 原值。7 个项目仍全部 D（D1<8）。旧版文件保留，不覆盖。"
+ "observation": "修正版：D1 按 ChatGPT 复核结果重算；D2–D8 原始分本轮不重算，D5 未把静态测试发现当作运行验证，保留原分但置信度降为 low；applicable_max 由陈旧的 75 修正为 100（8 个维度满分之和），rank/normalized 口径不变。旧版文件保留。",
+ "applicable_max": 100,
+ "evidence_audit": {
+  "generated_at": "2026-12-06T12:41:36+08:00",
+  "scope": "7 projects × 98 criteria + 7 projects × 7 dimensions (D2-D8)",
+  "m10": "21 subitems (entry/license/windows_path); 6 projects all true, storm false",
+  "s3": "raw/candidate_raw.json pushed_at; 6 active, storm inactive",
+  "d5": "test files only; no target project executed; all D5 confidence low",
+  "unresolved": [
+   "no Windows runtime execution",
+   "no third-party machine run",
+   "pushed_at snapshot not refreshed"
+  ]
+ }
 }

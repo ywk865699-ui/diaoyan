@@ -1,6 +1,6 @@
 # Benchmark-01 原始材料说明
 
-本目录是 `runs/benchmark-01/` 的原始材料归档，用于第三方复核。文件按审计时的原样复制；除 `README.md`、`reproduce_clones.ps1`、`scripts/verify_raw.py` 外，未改写内容。
+本目录是 `runs/benchmark-01/` 的原始材料归档，用于第三方复核。文件按审计时的原样复制；除 `README.md`、`reproduce_clones.ps1`、`scripts/verify_raw.py`、`scripts/recompute_stats.py`、`validator_tests/*` 外，未改写内容。
 
 ## 1. 目录
 
@@ -14,7 +14,7 @@
 | `review/*.review.json` | 深审 claim、files_read、verification | 7 |
 | `scripts/*.py` | 搜索、候选池、克隆、facts 原始脚本，以及 `verify_raw.py`、`recompute_stats.py` 复算脚本 | 8 |
 | `build/*.py` | 聚合、评审构建、候选分层脚本 | 5 |
-| `validator_tests/*` | `score.py` 缺陷测试脚本与结果 | 2 |
+| `validator_tests/*` | `score.py` 缺陷测试脚本、README 与合并结果 | 3 |
 | `command_log.txt` | 人工整理的关键命令与输出（不是完整 shell transcript） | 1 |
 | `tiers.json` | 499 条 S/A/B/C/D 分层快照 | 1 |
 | `00_requirement.md` | D1 判定口径（搜索前定稿） | 1 |
@@ -52,10 +52,10 @@ python raw/scripts/verify_raw.py --raw-dir raw --tiers ../tiers.json
 ### 3.3 复现校验器缺陷测试
 
 ```bash
-python raw/validator_tests/run_tests.py
+python raw/validator_tests/run_tests.py --out raw/validator_tests/results.json --label current_environment
 ```
 
-脚本动态导入 V0.1 `score.py`，不修改文件；在临时目录构造合成 facts/review/score，跑 `--no-db`，把 12 个用例写入 `validator_tests/results.json`。结果包含 `score_py_sha256`，可与 `../证据校验器缺陷报告.md` 的哈希对照。
+脚本动态导入 V0.1 `score.py`，不修改文件；在临时目录构造合成 facts/review/score，跑 `--no-db`，把 12 个用例写入 `validator_tests/results.json`。结果包含 `current_environment` 与 `cross_path_simulation` 两段，`third_party_machine_tested=false`；两段都含 `score_py_sha256`，可与 `../证据校验器缺陷报告.md` 的哈希对照。
 
 ### 3.4 重跑评分
 

@@ -1,0 +1,4968 @@
+{
+ "generated_at": "2026-12-06",
+ "baseline": "2026-12-06",
+ "scope": "7 projects × 14 D1 criteria + 7 projects × 7 dimensions (D2–D8)",
+ "sources": {
+  "candidate_raw": "raw/candidate_raw.json",
+  "facts": "raw/facts/<slug>.facts.json",
+  "clones": "D:\\Temp\\bench01\\clones (not committed; see raw/reproduce_clones.ps1)"
+ },
+ "summary": {
+  "projects": 7,
+  "criteria": 98,
+  "criteria_met_true": 28,
+  "dimensions": 49,
+  "refs_checked": 233,
+  "refs_missing": 0,
+  "refs_bad_range": 0,
+  "m10_subitems": 21,
+  "m10_all_three_true": 6,
+  "m10_actually_run": 0,
+  "s3_active": 6,
+  "d5_test_files_present": 6,
+  "d5_executed": 0,
+  "arithmetic_issues": 0,
+  "partial_or_execution_unverified_refs": 12,
+  "metadata_only_refs": 7,
+  "source_refs": 205,
+  "raw_fact_refs": 28,
+  "source_unique_refs": 117,
+  "total_unique_refs": 145
+ },
+ "projects": [
+  {
+   "slug": "alibaba__open-code-review",
+   "repo": "alibaba/open-code-review",
+   "commit": "22cfc246eec3436e19716c3f2af8a3d7a4bbbf38",
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "met": false,
+     "evidence": "无 GitHub 候选发现",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "met": false,
+     "evidence": "无查询规划",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "met": false,
+     "evidence": "无候选分层",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "met": false,
+     "evidence": "internal/reviewtask/task.go:118-159; acp/internal/adapter/workspace/root.go:28",
+     "ref_checks": [
+      {
+       "ref": "internal/reviewtask/task.go:118-159",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "internal/reviewtask/task.go",
+       "start": 118,
+       "end": 159,
+       "file_lines": 167
+      },
+      {
+       "ref": "acp/internal/adapter/workspace/root.go:28",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "acp/internal/adapter/workspace/root.go",
+       "start": 28,
+       "end": 28,
+       "file_lines": 48
+      }
+     ],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "met": false,
+     "evidence": "未综合 README/依赖/提交历史/Issue",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "met": false,
+     "evidence": "无机制提取",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "met": false,
+     "evidence": "无统一量表评分",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "met": false,
+     "evidence": "internal/session/resume.go:21-60",
+     "ref_checks": [
+      {
+       "ref": "internal/session/resume.go:21-60",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "internal/session/resume.go",
+       "start": 21,
+       "end": 60,
+       "file_lines": 367
+      }
+     ],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "met": true,
+     "evidence": "cmd/opencodereview/review_cmd.go:85-86",
+     "ref_checks": [
+      {
+       "ref": "cmd/opencodereview/review_cmd.go:85-86",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/opencodereview/review_cmd.go",
+       "start": 85,
+       "end": 86,
+       "file_lines": 724
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "met": true,
+     "evidence": "cmd/opencodereview/main.go:16-27; cmd/opencodereview/root.go:56-66; LICENSE:1-2; install.ps1:1-8; go.mod:1; cmd/opencodereview/main.go:16-27",
+     "ref_checks": [
+      {
+       "ref": "cmd/opencodereview/main.go:16-27",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/opencodereview/main.go",
+       "start": 16,
+       "end": 27,
+       "file_lines": 32
+      },
+      {
+       "ref": "cmd/opencodereview/root.go:56-66",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/opencodereview/root.go",
+       "start": 56,
+       "end": 66,
+       "file_lines": 93
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 201
+      },
+      {
+       "ref": "install.ps1:1-8",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "install.ps1",
+       "start": 1,
+       "end": 8,
+       "file_lines": 158
+      },
+      {
+       "ref": "go.mod:1",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "go.mod",
+       "start": 1,
+       "end": 1,
+       "file_lines": 103
+      },
+      {
+       "ref": "cmd/opencodereview/main.go:16-27",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/opencodereview/main.go",
+       "start": 16,
+       "end": 27,
+       "file_lines": 32
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "met": false,
+     "evidence": "单 CLI，多命令但无 Skill 编排",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "met": true,
+     "evidence": "cmd/opencodereview/main_test.go:1",
+     "ref_checks": [
+      {
+       "ref": "cmd/opencodereview/main_test.go:1",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/opencodereview/main_test.go",
+       "start": 1,
+       "end": 1,
+       "file_lines": 123
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "met": true,
+     "evidence": "raw/candidate_raw.json#id=1241960226 pushed_at=2026-12-04T15:08:47Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2",
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=1241960226 pushed_at=2026-12-04T15:08:47Z",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 201
+      }
+     ],
+     "content_support": "metadata_only"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "met": true,
+     "evidence": "acp/internal/adapter/workspace/files.go:24-71",
+     "ref_checks": [
+      {
+       "ref": "acp/internal/adapter/workspace/files.go:24-71",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "acp/internal/adapter/workspace/files.go",
+       "start": 24,
+       "end": 71,
+       "file_lines": 112
+      }
+     ],
+     "content_support": "source_ref"
+    }
+   ],
+   "dimensions": [
+    {
+     "id": "D2",
+     "raw": 11,
+     "level": "E2",
+     "capped": 11,
+     "confidence": "medium",
+     "reason": "能自主跑一次评审，但选题/范围需人工给",
+     "evidence": [
+      "cmd/opencodereview/review_cmd.go:108-117"
+     ],
+     "deductions": [
+      {
+       "points": 3,
+       "reason": "需人工给 diff/范围",
+       "evidence": "cmd/opencodereview/review_cmd.go:75-79"
+      },
+      {
+       "points": 1,
+       "reason": "重试有上限，无跨会话自愈",
+       "evidence": "internal/session/resume.go:279-301"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "cmd/opencodereview/review_cmd.go:108-117",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/opencodereview/review_cmd.go",
+       "start": 108,
+       "end": 117,
+       "file_lines": 724
+      },
+      {
+       "ref": "cmd/opencodereview/review_cmd.go:75-79",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/opencodereview/review_cmd.go",
+       "start": 75,
+       "end": 79,
+       "file_lines": 724
+      },
+      {
+       "ref": "internal/session/resume.go:279-301",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "internal/session/resume.go",
+       "start": 279,
+       "end": 301,
+       "file_lines": 367
+      }
+     ],
+     "content_support": "partial"
+    },
+    {
+     "id": "D3",
+     "raw": 13,
+     "level": "E2",
+     "capped": 13,
+     "confidence": "medium",
+     "reason": "评审流程/工具/会话实现深，结论由 LLM 生成",
+     "evidence": [
+      "internal/reviewtask/task.go:118-159"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "评审结论依赖 LLM，规则确定性有限",
+       "evidence": "internal/reviewtask/task.go:118-129"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "internal/reviewtask/task.go:118-159",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "internal/reviewtask/task.go",
+       "start": 118,
+       "end": 159,
+       "file_lines": 167
+      },
+      {
+       "ref": "internal/reviewtask/task.go:118-129",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "internal/reviewtask/task.go",
+       "start": 118,
+       "end": 129,
+       "file_lines": 167
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D4",
+     "raw": 13,
+     "level": "E2",
+     "capped": 13,
+     "confidence": "medium",
+     "reason": "manifest/会话记录可追溯，但无证据等级",
+     "evidence": [
+      "internal/session/resume.go:21-60"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "无 E0–E3 证据等级",
+       "evidence": "internal/session/resume.go:21-60"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "internal/session/resume.go:21-60",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "internal/session/resume.go",
+       "start": 21,
+       "end": 60,
+       "file_lines": 367
+      },
+      {
+       "ref": "internal/session/resume.go:21-60",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "internal/session/resume.go",
+       "start": 21,
+       "end": 60,
+       "file_lines": 367
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D5",
+     "raw": 10,
+     "level": "E2",
+     "capped": 10,
+     "confidence": "low",
+     "reason": "测试多，但本轮未运行",
+     "evidence": [
+      "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
+     ],
+     "deductions": [
+      {
+       "points": 3,
+       "reason": "测试未执行",
+       "evidence": "facts.tests.present=true"
+      },
+      {
+       "points": 2,
+       "reason": "需 Go 构建/LLM key",
+       "evidence": "cmd/opencodereview/main.go:16-27"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false",
+       "type": "fact",
+       "exists": true,
+       "line_valid": null
+      },
+      {
+       "ref": "cmd/opencodereview/main.go:16-27",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/opencodereview/main.go",
+       "start": 16,
+       "end": 27,
+       "file_lines": 32
+      }
+     ],
+     "content_support": "partial_static"
+    },
+    {
+     "id": "D6",
+     "raw": 10,
+     "level": "E2",
+     "capped": 9.0,
+     "confidence": "medium",
+     "reason": "pushed_at 2026-12-04；距基准 0.1 个月",
+     "evidence": [
+      "raw/candidate_raw.json#id=1241960226 pushed_at=2026-12-04T15:08:47Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/alibaba__open-code-review.facts.json commit_date"
+     ],
+     "deductions": [],
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=1241960226 pushed_at=2026-12-04T15:08:47Z; snapshot=2026-12-06T12:41:36+08:00",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "raw/facts/alibaba__open-code-review.facts.json commit_date",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/facts/alibaba__open-code-review.facts.json"
+      }
+     ],
+     "content_support": "metadata_only"
+    },
+    {
+     "id": "D7",
+     "raw": 8,
+     "level": "E2",
+     "capped": 8,
+     "confidence": "medium",
+     "reason": "Go 单二进制，跨平台；配置 provider 较重",
+     "evidence": [
+      "go.mod:1",
+      "cmd/opencodereview/main.go:16-27",
+      "install.ps1:1-8"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "provider/model 配置成本高",
+       "evidence": "cmd/opencodereview/review_cmd.go:92-93"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "go.mod:1",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "go.mod",
+       "start": 1,
+       "end": 1,
+       "file_lines": 103
+      },
+      {
+       "ref": "cmd/opencodereview/main.go:16-27",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/opencodereview/main.go",
+       "start": 16,
+       "end": 27,
+       "file_lines": 32
+      },
+      {
+       "ref": "install.ps1:1-8",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "install.ps1",
+       "start": 1,
+       "end": 8,
+       "file_lines": 158
+      },
+      {
+       "ref": "cmd/opencodereview/review_cmd.go:92-93",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/opencodereview/review_cmd.go",
+       "start": 92,
+       "end": 93,
+       "file_lines": 724
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D8",
+     "raw": 4,
+     "level": "E2",
+     "capped": 4,
+     "confidence": "medium",
+     "reason": "读本地仓库/写会话文件，权限面可控",
+     "evidence": [
+      "internal/session/resume.go:82-98"
+     ],
+     "deductions": [
+      {
+       "points": 1,
+       "reason": "写会话文件与本地仓库状态，需目录约束",
+       "evidence": "internal/session/resume.go:82-98"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "internal/session/resume.go:82-98",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "internal/session/resume.go",
+       "start": 82,
+       "end": 98,
+       "file_lines": 367
+      },
+      {
+       "ref": "internal/session/resume.go:82-98",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "internal/session/resume.go",
+       "start": 82,
+       "end": 98,
+       "file_lines": 367
+      }
+     ],
+     "content_support": "supported"
+    }
+   ],
+   "m10_subitems": {
+    "entry": {
+     "met": true,
+     "evidence": [
+      "cmd/opencodereview/main.go:16-27",
+      "cmd/opencodereview/root.go:56-66"
+     ],
+     "symbol": "main/rootCmd.Execute",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "Apache-2.0",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: Apache-2.0"
+    },
+    "windows_path": {
+     "met": true,
+     "evidence": [
+      "install.ps1:1-8",
+      "README.md:109"
+     ],
+     "path": "Windows PowerShell 安装器 + Go 单二进制",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "README.md:109 明确列出 Windows；未在 Windows 实机执行 install.ps1"
+     ],
+     "symbol": "install.ps1 + ocr binary"
+    },
+    "all_three_met": true,
+    "actually_run": false,
+    "unverified": [
+     "未在 Windows 实机执行 install.ps1 或 ocr review"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3": {
+    "repo_id": "1241960226",
+    "pushed_at": "2026-12-04T15:08:47Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 0.1,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S3-Q1",
+     "S3-Q3"
+    ],
+    "met": true,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5": {
+    "test_files_present": true,
+    "test_file_evidence": [
+     "facts.tests.present=true",
+     "bin/ocr.test.js"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
+   },
+   "arithmetic": {
+    "issues": [],
+    "raw_total": 71.97,
+    "normalized": 72.0,
+    "applicable_max": 100
+   },
+   "m10_ref_checks": [
+    {
+     "subitem": "entry",
+     "ref": "cmd/opencodereview/main.go:16-27",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "cmd/opencodereview/main.go",
+     "start": 16,
+     "end": 27,
+     "file_lines": 32
+    },
+    {
+     "subitem": "entry",
+     "ref": "cmd/opencodereview/root.go:56-66",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "cmd/opencodereview/root.go",
+     "start": 56,
+     "end": 66,
+     "file_lines": 93
+    },
+    {
+     "subitem": "license",
+     "ref": "LICENSE:1-2",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "LICENSE",
+     "start": 1,
+     "end": 2,
+     "file_lines": 201
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "install.ps1:1-8",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "install.ps1",
+     "start": 1,
+     "end": 8,
+     "file_lines": 158
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "README.md:109",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "README.md",
+     "start": 109,
+     "end": 109,
+     "file_lines": 245
+    }
+   ]
+  },
+  {
+   "slug": "langchain-ai__langgraph",
+   "repo": "langchain-ai/langgraph",
+   "commit": "1947e3b58703d9a1f62db6a29af3376c44ad0c25",
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "met": false,
+     "evidence": "无搜索/候选发现",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "met": false,
+     "evidence": "无查询规划",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "met": false,
+     "evidence": "无候选筛选",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "met": false,
+     "evidence": "无仓库审查",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "met": false,
+     "evidence": "无 README/依赖/提交综合分析",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "met": false,
+     "evidence": "无机制提取",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "met": false,
+     "evidence": "无统一评分",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "met": false,
+     "evidence": "有状态快照，但不是证据台账",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "met": true,
+     "evidence": "libs/langgraph/langgraph/pregel/main.py:1480-1503",
+     "ref_checks": [
+      {
+       "ref": "libs/langgraph/langgraph/pregel/main.py:1480-1503",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/langgraph/langgraph/pregel/main.py",
+       "start": 1480,
+       "end": 1503,
+       "file_lines": 4583
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "met": true,
+     "evidence": "libs/cli/pyproject.toml:35-36; libs/cli/langgraph_cli/cli.py:821-842; LICENSE:1-2; libs/cli/pyproject.toml:10; libs/cli/README.md:14",
+     "ref_checks": [
+      {
+       "ref": "libs/cli/pyproject.toml:35-36",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/cli/pyproject.toml",
+       "start": 35,
+       "end": 36,
+       "file_lines": 97
+      },
+      {
+       "ref": "libs/cli/langgraph_cli/cli.py:821-842",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/cli/langgraph_cli/cli.py",
+       "start": 821,
+       "end": 842,
+       "file_lines": 1089
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 21
+      },
+      {
+       "ref": "libs/cli/pyproject.toml:10",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/cli/pyproject.toml",
+       "start": 10,
+       "end": 10,
+       "file_lines": 97
+      },
+      {
+       "ref": "libs/cli/README.md:14",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/cli/README.md",
+       "start": 14,
+       "end": 14,
+       "file_lines": 244
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "met": true,
+     "evidence": "libs/langgraph/langgraph/pregel/main.py:457-475",
+     "ref_checks": [
+      {
+       "ref": "libs/langgraph/langgraph/pregel/main.py:457-475",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/langgraph/langgraph/pregel/main.py",
+       "start": 457,
+       "end": 475,
+       "file_lines": 4583
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "met": true,
+     "evidence": "libs/checkpoint/tests/test_encrypted.py:1",
+     "ref_checks": [
+      {
+       "ref": "libs/checkpoint/tests/test_encrypted.py:1",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/checkpoint/tests/test_encrypted.py",
+       "start": 1,
+       "end": 1,
+       "file_lines": 444
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "met": true,
+     "evidence": "raw/candidate_raw.json#id=676672661 pushed_at=2026-12-06T00:32:09Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2",
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=676672661 pushed_at=2026-12-06T00:32:09Z",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 21
+      }
+     ],
+     "content_support": "metadata_only"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "met": false,
+     "evidence": "未验证副作用边界",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    }
+   ],
+   "dimensions": [
+    {
+     "id": "D2",
+     "raw": 10,
+     "level": "E2",
+     "capped": 10,
+     "confidence": "medium",
+     "reason": "提供编排原语，不提供调研策略",
+     "evidence": [
+      "libs/langgraph/langgraph/pregel/main.py:457-475"
+     ],
+     "deductions": [
+      {
+       "points": 5,
+       "reason": "无搜索/评审策略，需使用者自建图",
+       "evidence": "libs/langgraph/langgraph/pregel/main.py:457"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "libs/langgraph/langgraph/pregel/main.py:457-475",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/langgraph/langgraph/pregel/main.py",
+       "start": 457,
+       "end": 475,
+       "file_lines": 4583
+      },
+      {
+       "ref": "libs/langgraph/langgraph/pregel/main.py:457",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/langgraph/langgraph/pregel/main.py",
+       "start": 457,
+       "end": 457,
+       "file_lines": 4583
+      }
+     ],
+     "content_support": "partial"
+    },
+    {
+     "id": "D3",
+     "raw": 13,
+     "level": "E2",
+     "capped": 13,
+     "confidence": "medium",
+     "reason": "图执行与检查点实现深",
+     "evidence": [
+      "libs/langgraph/langgraph/pregel/main.py:1480-1503"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "无检索/审查能力",
+       "evidence": "libs/langgraph/langgraph/pregel/main.py:457"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "libs/langgraph/langgraph/pregel/main.py:1480-1503",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/langgraph/langgraph/pregel/main.py",
+       "start": 1480,
+       "end": 1503,
+       "file_lines": 4583
+      },
+      {
+       "ref": "libs/langgraph/langgraph/pregel/main.py:457",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/langgraph/langgraph/pregel/main.py",
+       "start": 457,
+       "end": 457,
+       "file_lines": 4583
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D4",
+     "raw": 7,
+     "level": "E2",
+     "capped": 7,
+     "confidence": "medium",
+     "reason": "状态可追溯，但不记录外部证据来源",
+     "evidence": [
+      "libs/langgraph/langgraph/pregel/main.py:1480-1503"
+     ],
+     "deductions": [
+      {
+       "points": 6,
+       "reason": "无外部证据/来源台账",
+       "evidence": "libs/langgraph/langgraph/pregel/main.py:1480-1503"
+      },
+      {
+       "points": 2,
+       "reason": "无证据等级",
+       "evidence": "libs/langgraph/langgraph/pregel/main.py:1530"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "libs/langgraph/langgraph/pregel/main.py:1480-1503",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/langgraph/langgraph/pregel/main.py",
+       "start": 1480,
+       "end": 1503,
+       "file_lines": 4583
+      },
+      {
+       "ref": "libs/langgraph/langgraph/pregel/main.py:1480-1503",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/langgraph/langgraph/pregel/main.py",
+       "start": 1480,
+       "end": 1503,
+       "file_lines": 4583
+      },
+      {
+       "ref": "libs/langgraph/langgraph/pregel/main.py:1530",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/langgraph/langgraph/pregel/main.py",
+       "start": 1530,
+       "end": 1530,
+       "file_lines": 4583
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D5",
+     "raw": 11,
+     "level": "E2",
+     "capped": 11,
+     "confidence": "low",
+     "reason": "测试多，但本轮未运行",
+     "evidence": [
+      "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
+     ],
+     "deductions": [
+      {
+       "points": 3,
+       "reason": "测试未执行",
+       "evidence": "facts.tests.present=true"
+      },
+      {
+       "points": 1,
+       "reason": "需安装 LangChain 依赖",
+       "evidence": "libs/langgraph/langgraph/pregel/main.py:457"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false",
+       "type": "fact",
+       "exists": true,
+       "line_valid": null
+      },
+      {
+       "ref": "libs/langgraph/langgraph/pregel/main.py:457",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/langgraph/langgraph/pregel/main.py",
+       "start": 457,
+       "end": 457,
+       "file_lines": 4583
+      }
+     ],
+     "content_support": "partial_static"
+    },
+    {
+     "id": "D6",
+     "raw": 10,
+     "level": "E2",
+     "capped": 9.0,
+     "confidence": "medium",
+     "reason": "pushed_at 2026-12-06；距基准 0.0 个月",
+     "evidence": [
+      "raw/candidate_raw.json#id=676672661 pushed_at=2026-12-06T00:32:09Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/langchain-ai__langgraph.facts.json commit_date"
+     ],
+     "deductions": [],
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=676672661 pushed_at=2026-12-06T00:32:09Z; snapshot=2026-12-06T12:41:36+08:00",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "raw/facts/langchain-ai__langgraph.facts.json commit_date",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/facts/langchain-ai__langgraph.facts.json"
+      }
+     ],
+     "content_support": "metadata_only"
+    },
+    {
+     "id": "D7",
+     "raw": 8,
+     "level": "E2",
+     "capped": 8,
+     "confidence": "medium",
+     "reason": "Python 库，易接入；但要自己写图",
+     "evidence": [
+      "libs/cli/pyproject.toml:35-36",
+      "libs/cli/README.md:14"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "库而非 agent 入口，需自建编排",
+       "evidence": "libs/cli/README.md:14"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "libs/cli/pyproject.toml:35-36",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/cli/pyproject.toml",
+       "start": 35,
+       "end": 36,
+       "file_lines": 97
+      },
+      {
+       "ref": "libs/cli/README.md:14",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/cli/README.md",
+       "start": 14,
+       "end": 14,
+       "file_lines": 244
+      },
+      {
+       "ref": "libs/cli/README.md:14",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/cli/README.md",
+       "start": 14,
+       "end": 14,
+       "file_lines": 244
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D8",
+     "raw": 4,
+     "level": "E2",
+     "capped": 4,
+     "confidence": "medium",
+     "reason": "无危险模式；依赖面较大",
+     "evidence": [
+      "libs/cli/pyproject.toml:14-20"
+     ],
+     "deductions": [
+      {
+       "points": 1,
+       "reason": "依赖面较大",
+       "evidence": "libs/cli/pyproject.toml:14-20"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "libs/cli/pyproject.toml:14-20",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/cli/pyproject.toml",
+       "start": 14,
+       "end": 20,
+       "file_lines": 97
+      },
+      {
+       "ref": "libs/cli/pyproject.toml:14-20",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "libs/cli/pyproject.toml",
+       "start": 14,
+       "end": 20,
+       "file_lines": 97
+      }
+     ],
+     "content_support": "supported"
+    }
+   ],
+   "m10_subitems": {
+    "entry": {
+     "met": true,
+     "evidence": [
+      "libs/cli/pyproject.toml:35-36",
+      "libs/cli/langgraph_cli/cli.py:821-842"
+     ],
+     "symbol": "project.scripts langgraph / dev()",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "MIT",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: MIT"
+    },
+    "windows_path": {
+     "met": true,
+     "evidence": [
+      "libs/cli/README.md:11-19",
+      "libs/cli/README.md:41-47",
+      "libs/cli/pyproject.toml:10"
+     ],
+     "path": "uv add langgraph-cli；langgraph dev 本地开发模式（Docker 仅用于 up）",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "README 只证明平台无关的 uv/pip 本地路径；Windows 实机未验证"
+     ],
+     "symbol": "uv add / langgraph dev"
+    },
+    "all_three_met": true,
+    "actually_run": false,
+    "unverified": [
+     "未在 Windows 实机安装 langgraph-cli 或运行 langgraph dev"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3": {
+    "repo_id": "676672661",
+    "pushed_at": "2026-12-06T00:32:09Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 0.0,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S7-Q6"
+    ],
+    "met": true,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5": {
+    "test_files_present": true,
+    "test_file_evidence": [
+     "facts.tests.present=true",
+     "libs/checkpoint/tests/test_encrypted.py"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
+   },
+   "arithmetic": {
+    "issues": [],
+    "raw_total": 65.97,
+    "normalized": 66.0,
+    "applicable_max": 100
+   },
+   "m10_ref_checks": [
+    {
+     "subitem": "entry",
+     "ref": "libs/cli/pyproject.toml:35-36",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "libs/cli/pyproject.toml",
+     "start": 35,
+     "end": 36,
+     "file_lines": 97
+    },
+    {
+     "subitem": "entry",
+     "ref": "libs/cli/langgraph_cli/cli.py:821-842",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "libs/cli/langgraph_cli/cli.py",
+     "start": 821,
+     "end": 842,
+     "file_lines": 1089
+    },
+    {
+     "subitem": "license",
+     "ref": "LICENSE:1-2",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "LICENSE",
+     "start": 1,
+     "end": 2,
+     "file_lines": 21
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "libs/cli/README.md:11-19",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "libs/cli/README.md",
+     "start": 11,
+     "end": 19,
+     "file_lines": 244
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "libs/cli/README.md:41-47",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "libs/cli/README.md",
+     "start": 41,
+     "end": 47,
+     "file_lines": 244
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "libs/cli/pyproject.toml:10",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "libs/cli/pyproject.toml",
+     "start": 10,
+     "end": 10,
+     "file_lines": 97
+    }
+   ]
+  },
+  {
+   "slug": "The-PR-Agent__pr-agent",
+   "repo": "The-PR-Agent/pr-agent",
+   "commit": "c5af43a14fc9830574e37edce3b7a85a31d68555",
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "met": false,
+     "evidence": "输入是 PR diff，不含 GitHub 候选发现",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到查询规划",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到候选分层",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "met": false,
+     "evidence": "不做仓库 clone/符号定位",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "met": false,
+     "evidence": "只读 diff，未综合 README/依赖/提交历史",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到机制提取",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到统一评分",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "met": false,
+     "evidence": "有文件/行评论，但无证据台账与等级",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "met": false,
+     "evidence": "pr_agent/algo/unchanged_diff.py:120-171",
+     "ref_checks": [
+      {
+       "ref": "pr_agent/algo/unchanged_diff.py:120-171",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/algo/unchanged_diff.py",
+       "start": 120,
+       "end": 171,
+       "file_lines": 213
+      }
+     ],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "met": true,
+     "evidence": "pyproject.toml:142-143; LICENSE:1-2; pyproject.toml:20; pyproject.toml:142-143",
+     "ref_checks": [
+      {
+       "ref": "pyproject.toml:142-143",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pyproject.toml",
+       "start": 142,
+       "end": 143,
+       "file_lines": 209
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 21
+      },
+      {
+       "ref": "pyproject.toml:20",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pyproject.toml",
+       "start": 20,
+       "end": 20,
+       "file_lines": 209
+      },
+      {
+       "ref": "pyproject.toml:142-143",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pyproject.toml",
+       "start": 142,
+       "end": 143,
+       "file_lines": 209
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "met": false,
+     "evidence": "单命令执行，无多 Skill 编排",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "met": true,
+     "evidence": "tests/e2e_tests/test_bitbucket_app.py:1",
+     "ref_checks": [
+      {
+       "ref": "tests/e2e_tests/test_bitbucket_app.py:1",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "tests/e2e_tests/test_bitbucket_app.py",
+       "start": 1,
+       "end": 1,
+       "file_lines": 112
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "met": true,
+     "evidence": "raw/candidate_raw.json#id=662766482 pushed_at=2026-12-05T16:25:23Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2",
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=662766482 pushed_at=2026-12-05T16:25:23Z",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 21
+      }
+     ],
+     "content_support": "metadata_only"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "met": false,
+     "evidence": "会向 PR 写评论，存在外部副作用",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    }
+   ],
+   "dimensions": [
+    {
+     "id": "D2",
+     "raw": 12,
+     "level": "E2",
+     "capped": 12,
+     "confidence": "medium",
+     "reason": "能自动完成一次评审，但需平台上下文",
+     "evidence": [
+      "pr_agent/commands/pr_reviewer.py:487-520"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "需 PR 与平台 token，不能独立选题",
+       "evidence": "pr_agent/commands/pr_reviewer.py:487"
+      },
+      {
+       "points": 1,
+       "reason": "无跨仓库批量调研",
+       "evidence": "pr_agent/commands/pr_reviewer.py:338"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "pr_agent/commands/pr_reviewer.py:487-520",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/commands/pr_reviewer.py",
+       "start": 487,
+       "end": 520,
+       "file_lines": 2920
+      },
+      {
+       "ref": "pr_agent/commands/pr_reviewer.py:487",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/commands/pr_reviewer.py",
+       "start": 487,
+       "end": 487,
+       "file_lines": 2920
+      },
+      {
+       "ref": "pr_agent/commands/pr_reviewer.py:338",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/commands/pr_reviewer.py",
+       "start": 338,
+       "end": 338,
+       "file_lines": 2920
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D3",
+     "raw": 12,
+     "level": "E2",
+     "capped": 12,
+     "confidence": "medium",
+     "reason": "diff 处理与平台适配实现深，结论仍由 LLM 生成",
+     "evidence": [
+      "pr_agent/algo/pr_processing.py:223-300"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "评审结论依赖 LLM，确定性规则少",
+       "evidence": "pr_agent/commands/pr_reviewer.py:338"
+      },
+      {
+       "points": 1,
+       "reason": "无源码语义索引",
+       "evidence": "pr_agent/algo/pr_processing.py:471"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "pr_agent/algo/pr_processing.py:223-300",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/algo/pr_processing.py",
+       "start": 223,
+       "end": 300,
+       "file_lines": 1325
+      },
+      {
+       "ref": "pr_agent/commands/pr_reviewer.py:338",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/commands/pr_reviewer.py",
+       "start": 338,
+       "end": 338,
+       "file_lines": 2920
+      },
+      {
+       "ref": "pr_agent/algo/pr_processing.py:471",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/algo/pr_processing.py",
+       "start": 471,
+       "end": 471,
+       "file_lines": 1325
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D4",
+     "raw": 9,
+     "level": "E2",
+     "capped": 9,
+     "confidence": "medium",
+     "reason": "评论带文件/行，但无证据等级",
+     "evidence": [
+      "pr_agent/commands/pr_reviewer.py:568-580"
+     ],
+     "deductions": [
+      {
+       "points": 4,
+       "reason": "无 claim→证据 台账",
+       "evidence": "pr_agent/commands/pr_reviewer.py:568-580"
+      },
+      {
+       "points": 2,
+       "reason": "失败通知可追踪，但不构成证据链",
+       "evidence": "pr_agent/commands/pr_reviewer.py:522-530"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "pr_agent/commands/pr_reviewer.py:568-580",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/commands/pr_reviewer.py",
+       "start": 568,
+       "end": 580,
+       "file_lines": 2920
+      },
+      {
+       "ref": "pr_agent/commands/pr_reviewer.py:568-580",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/commands/pr_reviewer.py",
+       "start": 568,
+       "end": 580,
+       "file_lines": 2920
+      },
+      {
+       "ref": "pr_agent/commands/pr_reviewer.py:522-530",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/commands/pr_reviewer.py",
+       "start": 522,
+       "end": 530,
+       "file_lines": 2920
+      }
+     ],
+     "content_support": "partial"
+    },
+    {
+     "id": "D5",
+     "raw": 10,
+     "level": "E2",
+     "capped": 10,
+     "confidence": "low",
+     "reason": "测试多，但本轮未运行",
+     "evidence": [
+      "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
+     ],
+     "deductions": [
+      {
+       "points": 3,
+       "reason": "测试未执行",
+       "evidence": "facts.tests.present=true"
+      },
+      {
+       "points": 2,
+       "reason": "需 LLM key + Git 平台",
+       "evidence": "pr_agent/commands/pr_reviewer.py:487"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false",
+       "type": "fact",
+       "exists": true,
+       "line_valid": null
+      },
+      {
+       "ref": "pr_agent/commands/pr_reviewer.py:487",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/commands/pr_reviewer.py",
+       "start": 487,
+       "end": 487,
+       "file_lines": 2920
+      }
+     ],
+     "content_support": "partial_static"
+    },
+    {
+     "id": "D6",
+     "raw": 10,
+     "level": "E2",
+     "capped": 9.0,
+     "confidence": "medium",
+     "reason": "pushed_at 2026-12-05；距基准 0.0 个月",
+     "evidence": [
+      "raw/candidate_raw.json#id=662766482 pushed_at=2026-12-05T16:25:23Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/The-PR-Agent__pr-agent.facts.json commit_date"
+     ],
+     "deductions": [],
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=662766482 pushed_at=2026-12-05T16:25:23Z; snapshot=2026-12-06T12:41:36+08:00",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "raw/facts/The-PR-Agent__pr-agent.facts.json commit_date",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/facts/The-PR-Agent__pr-agent.facts.json"
+      }
+     ],
+     "content_support": "metadata_only"
+    },
+    {
+     "id": "D7",
+     "raw": 8,
+     "level": "E2",
+     "capped": 8,
+     "confidence": "medium",
+     "reason": "Python CLI，可接入；但平台/provider 配置重",
+     "evidence": [
+      "pyproject.toml:142-143",
+      "pyproject.toml:20",
+      "pr_agent/git_providers/__init__.py:11-21"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "provider/model 组合多，Windows 配置成本高",
+       "evidence": "pr_agent/git_providers/__init__.py:11-21"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "pyproject.toml:142-143",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pyproject.toml",
+       "start": 142,
+       "end": 143,
+       "file_lines": 209
+      },
+      {
+       "ref": "pyproject.toml:20",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pyproject.toml",
+       "start": 20,
+       "end": 20,
+       "file_lines": 209
+      },
+      {
+       "ref": "pr_agent/git_providers/__init__.py:11-21",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/git_providers/__init__.py",
+       "start": 11,
+       "end": 21,
+       "file_lines": 200
+      },
+      {
+       "ref": "pr_agent/git_providers/__init__.py:11-21",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/git_providers/__init__.py",
+       "start": 11,
+       "end": 21,
+       "file_lines": 200
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D8",
+     "raw": 3,
+     "level": "E2",
+     "capped": 3,
+     "confidence": "medium",
+     "reason": "会写 PR 评论；代码面与供应链宽",
+     "evidence": [
+      "pr_agent/commands/pr_reviewer.py:568-580"
+     ],
+     "deductions": [
+      {
+       "points": 1,
+       "reason": "默认向 PR 发布评论，副作用需约束",
+       "evidence": "pr_agent/commands/pr_reviewer.py:568-570"
+      },
+      {
+       "points": 1,
+       "reason": "831 文件、telemetry/servers 多入口，维护面大",
+       "evidence": "facts.file_count=831"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "pr_agent/commands/pr_reviewer.py:568-580",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/commands/pr_reviewer.py",
+       "start": 568,
+       "end": 580,
+       "file_lines": 2920
+      },
+      {
+       "ref": "pr_agent/commands/pr_reviewer.py:568-570",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pr_agent/commands/pr_reviewer.py",
+       "start": 568,
+       "end": 570,
+       "file_lines": 2920
+      }
+     ],
+     "content_support": "supported"
+    }
+   ],
+   "m10_subitems": {
+    "entry": {
+     "met": true,
+     "evidence": [
+      "pyproject.toml:142-143"
+     ],
+     "symbol": "project.scripts pr-agent = pr_agent.cli:run",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "MIT",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: MIT"
+    },
+    "windows_path": {
+     "met": true,
+     "evidence": [
+      "README.md:115-123",
+      "pyproject.toml:142-143"
+     ],
+     "path": "pip install pr-agent[github]；pr-agent 本地 CLI",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "README 未单独写 Windows；Windows 实机未验证"
+     ],
+     "symbol": "pip install + pr-agent CLI"
+    },
+    "all_three_met": true,
+    "actually_run": false,
+    "unverified": [
+     "未在 Windows 实机安装或运行 pr-agent"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3": {
+    "repo_id": "662766482",
+    "pushed_at": "2026-12-05T16:25:23Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 0.0,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S3-Q3"
+    ],
+    "met": true,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5": {
+    "test_files_present": true,
+    "test_file_evidence": [
+     "facts.tests.present=true",
+     "tests/e2e_tests/test_bitbucket_app.py"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
+   },
+   "arithmetic": {
+    "issues": [],
+    "raw_total": 65.21,
+    "normalized": 65.2,
+    "applicable_max": 100
+   },
+   "m10_ref_checks": [
+    {
+     "subitem": "entry",
+     "ref": "pyproject.toml:142-143",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "pyproject.toml",
+     "start": 142,
+     "end": 143,
+     "file_lines": 209
+    },
+    {
+     "subitem": "license",
+     "ref": "LICENSE:1-2",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "LICENSE",
+     "start": 1,
+     "end": 2,
+     "file_lines": 21
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "README.md:115-123",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "README.md",
+     "start": 115,
+     "end": 123,
+     "file_lines": 254
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "pyproject.toml:142-143",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "pyproject.toml",
+     "start": 142,
+     "end": 143,
+     "file_lines": 209
+    }
+   ]
+  },
+  {
+   "slug": "assafelovic__gpt-researcher",
+   "repo": "assafelovic/gpt-researcher",
+   "commit": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "met": false,
+     "evidence": "检索面是 web/local/vector，不含 GitHub 多检索面",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "met": true,
+     "evidence": "gpt_researcher/skills/researcher.py:395-428",
+     "ref_checks": [
+      {
+       "ref": "gpt_researcher/skills/researcher.py:395-428",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/skills/researcher.py",
+       "start": 395,
+       "end": 428,
+       "file_lines": 1237
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "met": false,
+     "evidence": "只有 URL 去重，无候选分层排序",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到 clone/符号定位",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到 README/依赖/提交/Issue 综合",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到机制提取",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到统一评分",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "met": false,
+     "evidence": "引用仅 URL 级",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到断点续跑",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "met": true,
+     "evidence": "cli.py:31-44; cli.py:365-368; LICENSE:1-2; pyproject.toml:22; cli.py:7",
+     "ref_checks": [
+      {
+       "ref": "cli.py:31-44",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cli.py",
+       "start": 31,
+       "end": 44,
+       "file_lines": 368
+      },
+      {
+       "ref": "cli.py:365-368",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cli.py",
+       "start": 365,
+       "end": 368,
+       "file_lines": 368
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 201
+      },
+      {
+       "ref": "pyproject.toml:22",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pyproject.toml",
+       "start": 22,
+       "end": 22,
+       "file_lines": 210
+      },
+      {
+       "ref": "cli.py:7",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cli.py",
+       "start": 7,
+       "end": 7,
+       "file_lines": 368
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "met": false,
+     "evidence": "有 subtopic 研究者，但不构成可复用 Skill 编排",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "met": true,
+     "evidence": "tests/backend/test_report_chat_route_uniqueness.py:1",
+     "ref_checks": [
+      {
+       "ref": "tests/backend/test_report_chat_route_uniqueness.py:1",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "tests/backend/test_report_chat_route_uniqueness.py",
+       "start": 1,
+       "end": 1,
+       "file_lines": 97
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "met": true,
+     "evidence": "raw/candidate_raw.json#id=639835356 pushed_at=2026-11-28T18:34:39Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2",
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=639835356 pushed_at=2026-11-28T18:34:39Z",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 201
+      }
+     ],
+     "content_support": "metadata_only"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "met": false,
+     "evidence": "默认联网抓取任意 URL，未做域名/权限约束",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    }
+   ],
+   "dimensions": [
+    {
+     "id": "D2",
+     "raw": 13,
+     "level": "E2",
+     "capped": 13,
+     "confidence": "medium",
+     "reason": "有规划→并发检索→汇总闭环",
+     "evidence": [
+      "gpt_researcher/skills/researcher.py:395-431"
+     ],
+     "deductions": [
+      {
+       "points": 1,
+       "reason": "依赖外部搜索 API，缺 key 时能力受限",
+       "evidence": "gpt_researcher/skills/researcher.py:890"
+      },
+      {
+       "points": 1,
+       "reason": "子查询失败只过滤空结果，无重规划/自纠错",
+       "evidence": "gpt_researcher/skills/researcher.py:429-431"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "gpt_researcher/skills/researcher.py:395-431",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/skills/researcher.py",
+       "start": 395,
+       "end": 431,
+       "file_lines": 1237
+      },
+      {
+       "ref": "gpt_researcher/skills/researcher.py:890",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/skills/researcher.py",
+       "start": 890,
+       "end": 890,
+       "file_lines": 1237
+      },
+      {
+       "ref": "gpt_researcher/skills/researcher.py:429-431",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/skills/researcher.py",
+       "start": 429,
+       "end": 431,
+       "file_lines": 1237
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D3",
+     "raw": 12,
+     "level": "E2",
+     "capped": 12,
+     "confidence": "medium",
+     "reason": "检索编排实现完整，但核心答案仍由 LLM 生成",
+     "evidence": [
+      "gpt_researcher/skills/researcher.py:551-695"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "无确定性候选筛选/评分，质量依赖 prompt 与模型",
+       "evidence": "gpt_researcher/skills/researcher.py:551"
+      },
+      {
+       "points": 1,
+       "reason": "无仓库源码审查",
+       "evidence": "gpt_researcher/skills/researcher.py:169-195"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "gpt_researcher/skills/researcher.py:551-695",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/skills/researcher.py",
+       "start": 551,
+       "end": 695,
+       "file_lines": 1237
+      },
+      {
+       "ref": "gpt_researcher/skills/researcher.py:551",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/skills/researcher.py",
+       "start": 551,
+       "end": 551,
+       "file_lines": 1237
+      },
+      {
+       "ref": "gpt_researcher/skills/researcher.py:169-195",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/skills/researcher.py",
+       "start": 169,
+       "end": 195,
+       "file_lines": 1237
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D4",
+     "raw": 7,
+     "level": "E2",
+     "capped": 7,
+     "confidence": "medium",
+     "reason": "有 URL 级来源，无行号级证据",
+     "evidence": [
+      "gpt_researcher/agent.py:705-721"
+     ],
+     "deductions": [
+      {
+       "points": 5,
+       "reason": "引用只能追到网页，不能追到句/段/行",
+       "evidence": "gpt_researcher/agent.py:705-721"
+      },
+      {
+       "points": 3,
+       "reason": "无证据等级与未验证标注",
+       "evidence": "gpt_researcher/agent.py:721"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "gpt_researcher/agent.py:705-721",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/agent.py",
+       "start": 705,
+       "end": 721,
+       "file_lines": 833
+      },
+      {
+       "ref": "gpt_researcher/agent.py:705-721",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/agent.py",
+       "start": 705,
+       "end": 721,
+       "file_lines": 833
+      },
+      {
+       "ref": "gpt_researcher/agent.py:721",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/agent.py",
+       "start": 721,
+       "end": 721,
+       "file_lines": 833
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D5",
+     "raw": 9,
+     "level": "E2",
+     "capped": 9,
+     "confidence": "low",
+     "reason": "有测试与 CLI，但本轮未运行",
+     "evidence": [
+      "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
+     ],
+     "deductions": [
+      {
+       "points": 4,
+       "reason": "测试未执行",
+       "evidence": "facts.tests.present=true"
+      },
+      {
+       "points": 2,
+       "reason": "端到端需 LLM+搜索 key，未在 WorkBuddy 跑通",
+       "evidence": "gpt_researcher/agent.py:364"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false",
+       "type": "fact",
+       "exists": true,
+       "line_valid": null
+      },
+      {
+       "ref": "gpt_researcher/agent.py:364",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/agent.py",
+       "start": 364,
+       "end": 364,
+       "file_lines": 833
+      }
+     ],
+     "content_support": "partial_static"
+    },
+    {
+     "id": "D6",
+     "raw": 8,
+     "level": "E2",
+     "capped": 8,
+     "confidence": "medium",
+     "reason": "pushed_at 2026-11-28；距基准 0.3 个月",
+     "evidence": [
+      "raw/candidate_raw.json#id=639835356 pushed_at=2026-11-28T18:34:39Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/assafelovic__gpt-researcher.facts.json commit_date"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "retriever/MCP/skills 多层抽象，维护成本上升",
+       "evidence": "gpt_researcher/skills/researcher.py:342-393"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=639835356 pushed_at=2026-11-28T18:34:39Z; snapshot=2026-12-06T12:41:36+08:00",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "raw/facts/assafelovic__gpt-researcher.facts.json commit_date",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/facts/assafelovic__gpt-researcher.facts.json"
+      },
+      {
+       "ref": "gpt_researcher/skills/researcher.py:342-393",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/skills/researcher.py",
+       "start": 342,
+       "end": 393,
+       "file_lines": 1237
+      }
+     ],
+     "content_support": "metadata_only"
+    },
+    {
+     "id": "D7",
+     "raw": 8,
+     "level": "E2",
+     "capped": 8,
+     "confidence": "medium",
+     "reason": "Python 包 + CLI，可被 agent 调用",
+     "evidence": [
+      "cli.py:31-44",
+      "pyproject.toml:22"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "依赖较多，且需要 LLM 与搜索服务 key",
+       "evidence": "gpt_researcher/skills/researcher.py:1065"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "cli.py:31-44",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cli.py",
+       "start": 31,
+       "end": 44,
+       "file_lines": 368
+      },
+      {
+       "ref": "pyproject.toml:22",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pyproject.toml",
+       "start": 22,
+       "end": 22,
+       "file_lines": 210
+      },
+      {
+       "ref": "gpt_researcher/skills/researcher.py:1065",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/skills/researcher.py",
+       "start": 1065,
+       "end": 1065,
+       "file_lines": 1237
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D8",
+     "raw": 3,
+     "level": "E1",
+     "capped": 2.5,
+     "confidence": "low",
+     "reason": "默认联网抓取，依赖面较大",
+     "evidence": [
+      "gpt_researcher/skills/researcher.py:890"
+     ],
+     "deductions": [
+      {
+       "points": 1,
+       "reason": "默认可抓取任意 URL，缺域名白名单",
+       "evidence": "gpt_researcher/skills/researcher.py:890"
+      },
+      {
+       "points": 1,
+       "reason": "依赖面未完整审计",
+       "evidence": "gpt_researcher/agent.py:42"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "gpt_researcher/skills/researcher.py:890",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/skills/researcher.py",
+       "start": 890,
+       "end": 890,
+       "file_lines": 1237
+      },
+      {
+       "ref": "gpt_researcher/skills/researcher.py:890",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/skills/researcher.py",
+       "start": 890,
+       "end": 890,
+       "file_lines": 1237
+      },
+      {
+       "ref": "gpt_researcher/agent.py:42",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "gpt_researcher/agent.py",
+       "start": 42,
+       "end": 42,
+       "file_lines": 833
+      }
+     ],
+     "content_support": "supported"
+    }
+   ],
+   "m10_subitems": {
+    "entry": {
+     "met": true,
+     "evidence": [
+      "cli.py:31-44",
+      "cli.py:365-368"
+     ],
+     "symbol": "argparse cli / __main__",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "Apache-2.0",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: Apache-2.0"
+    },
+    "windows_path": {
+     "met": true,
+     "evidence": [
+      "README.md:102-137",
+      "README.md:143-146"
+     ],
+     "path": "Python 3.12 + pip install；uvicorn/cli 本地启动",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "README 未单独写 Windows；Windows 实机未验证"
+     ],
+     "symbol": "pip install + uvicorn"
+    },
+    "all_three_met": true,
+    "actually_run": false,
+    "unverified": [
+     "未在 Windows 实机安装或运行 cli.py"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3": {
+    "repo_id": "639835356",
+    "pushed_at": "2026-11-28T18:34:39Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 0.3,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S1-Q1"
+    ],
+    "met": true,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5": {
+    "test_files_present": true,
+    "test_file_evidence": [
+     "facts.tests.present=true",
+     "tests/conftest.py"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
+   },
+   "arithmetic": {
+    "issues": [],
+    "raw_total": 63.03,
+    "normalized": 63.0,
+    "applicable_max": 100
+   },
+   "m10_ref_checks": [
+    {
+     "subitem": "entry",
+     "ref": "cli.py:31-44",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "cli.py",
+     "start": 31,
+     "end": 44,
+     "file_lines": 368
+    },
+    {
+     "subitem": "entry",
+     "ref": "cli.py:365-368",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "cli.py",
+     "start": 365,
+     "end": 368,
+     "file_lines": 368
+    },
+    {
+     "subitem": "license",
+     "ref": "LICENSE:1-2",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "LICENSE",
+     "start": 1,
+     "end": 2,
+     "file_lines": 201
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "README.md:102-137",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "README.md",
+     "start": 102,
+     "end": 137,
+     "file_lines": 381
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "README.md:143-146",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "README.md",
+     "start": 143,
+     "end": 146,
+     "file_lines": 381
+    }
+   ]
+  },
+  {
+   "slug": "github__github-mcp-server",
+   "repo": "github/github-mcp-server",
+   "commit": "0f01201313c2858dd127010aa04262747054463c",
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "met": true,
+     "evidence": "pkg/github/search.go:23-63",
+     "ref_checks": [
+      {
+       "ref": "pkg/github/search.go:23-63",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 23,
+       "end": 63,
+       "file_lines": 675
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到查询规划/改写循环",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到去重/排序/分层实现",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到 clone/文件树/符号定位实现",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到 README/依赖/提交/Issue 综合逻辑",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到机制提取产物",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到评分/决策实现",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到证据台账",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到续跑/恢复实现",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "met": true,
+     "evidence": "cmd/github-mcp-server/main.go:32-44; cmd/github-mcp-server/main.go:308-318; LICENSE:1-2; .github/workflows/go.yml:12; .github/workflows/go.yml:44; go.mod:1",
+     "ref_checks": [
+      {
+       "ref": "cmd/github-mcp-server/main.go:32-44",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/github-mcp-server/main.go",
+       "start": 32,
+       "end": 44,
+       "file_lines": 375
+      },
+      {
+       "ref": "cmd/github-mcp-server/main.go:308-318",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/github-mcp-server/main.go",
+       "start": 308,
+       "end": 318,
+       "file_lines": 375
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 21
+      },
+      {
+       "ref": ".github/workflows/go.yml:12",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": ".github/workflows/go.yml",
+       "start": 12,
+       "end": 12,
+       "file_lines": 44
+      },
+      {
+       "ref": ".github/workflows/go.yml:44",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": ".github/workflows/go.yml",
+       "start": 44,
+       "end": 44,
+       "file_lines": 44
+      },
+      {
+       "ref": "go.mod:1",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "go.mod",
+       "start": 1,
+       "end": 1,
+       "file_lines": 46
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "met": false,
+     "evidence": "未找到编排实现",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "met": true,
+     "evidence": "cmd/github-mcp-server/main_test.go:1",
+     "ref_checks": [
+      {
+       "ref": "cmd/github-mcp-server/main_test.go:1",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/github-mcp-server/main_test.go",
+       "start": 1,
+       "end": 1,
+       "file_lines": 154
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "met": true,
+     "evidence": "raw/candidate_raw.json#id=942771284 pushed_at=2026-12-04T13:47:15Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2",
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=942771284 pushed_at=2026-12-04T13:47:15Z",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 21
+      }
+     ],
+     "content_support": "metadata_only"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "met": true,
+     "evidence": "pkg/github/search.go:58-63",
+     "ref_checks": [
+      {
+       "ref": "pkg/github/search.go:58-63",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 58,
+       "end": 63,
+       "file_lines": 675
+      }
+     ],
+     "content_support": "source_ref"
+    }
+   ],
+   "dimensions": [
+    {
+     "id": "D2",
+     "raw": 8,
+     "level": "E2",
+     "capped": 8,
+     "confidence": "medium",
+     "reason": "单点工具层，无自主规划/循环",
+     "evidence": [
+      "pkg/github/search.go:70-107"
+     ],
+     "deductions": [
+      {
+       "points": 5,
+       "reason": "只提供搜索工具，没有目标分解、查询迭代或结果反思",
+       "evidence": "pkg/github/search.go:70-107"
+      },
+      {
+       "points": 2,
+       "reason": "无重试/空结果补救策略，错误直接上抛",
+       "evidence": "pkg/github/search.go:84-99"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "pkg/github/search.go:70-107",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 70,
+       "end": 107,
+       "file_lines": 675
+      },
+      {
+       "ref": "pkg/github/search.go:70-107",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 70,
+       "end": 107,
+       "file_lines": 675
+      },
+      {
+       "ref": "pkg/github/search.go:84-99",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 84,
+       "end": 99,
+       "file_lines": 675
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D3",
+     "raw": 12,
+     "level": "E2",
+     "capped": 12,
+     "confidence": "medium",
+     "reason": "搜索实现真实且参数完整，但不做源码审查",
+     "evidence": [
+      "pkg/github/search.go:23-63"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "搜索是单次 REST 调用，无排序/聚合/去重逻辑",
+       "evidence": "pkg/github/search.go:70-107"
+      },
+      {
+       "points": 1,
+       "reason": "无仓库源码读取与符号分析",
+       "evidence": "pkg/github/search.go:260"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "pkg/github/search.go:23-63",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 23,
+       "end": 63,
+       "file_lines": 675
+      },
+      {
+       "ref": "pkg/github/search.go:70-107",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 70,
+       "end": 107,
+       "file_lines": 675
+      },
+      {
+       "ref": "pkg/github/search.go:260",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 260,
+       "end": 260,
+       "file_lines": 675
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D4",
+     "raw": 5,
+     "level": "E1",
+     "capped": 5,
+     "confidence": "low",
+     "reason": "返回原始 API 结果，无证据台账",
+     "evidence": [
+      "pkg/github/search.go:103-107"
+     ],
+     "deductions": [
+      {
+       "points": 6,
+       "reason": "无 path:line 级证据，只有 URL/JSON",
+       "evidence": "pkg/github/search.go:103-107"
+      },
+      {
+       "points": 4,
+       "reason": "无证据等级、未验证标记或来源映射",
+       "evidence": "pkg/github/search.go:103-107"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "pkg/github/search.go:103-107",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 103,
+       "end": 107,
+       "file_lines": 675
+      },
+      {
+       "ref": "pkg/github/search.go:103-107",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 103,
+       "end": 107,
+       "file_lines": 675
+      },
+      {
+       "ref": "pkg/github/search.go:103-107",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 103,
+       "end": 107,
+       "file_lines": 675
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D5",
+     "raw": 9,
+     "level": "E2",
+     "capped": 9,
+     "confidence": "low",
+     "reason": "有测试文件，但本轮未运行项目",
+     "evidence": [
+      "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
+     ],
+     "deductions": [
+      {
+       "points": 4,
+       "reason": "测试存在但未执行，退出码未知",
+       "evidence": "facts.tests.present=true"
+      },
+      {
+       "points": 2,
+       "reason": "需 GitHub token/网络，未在本机跑通",
+       "evidence": "pkg/github/search.go:63"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false",
+       "type": "fact",
+       "exists": true,
+       "line_valid": null
+      },
+      {
+       "ref": "pkg/github/search.go:63",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 63,
+       "end": 63,
+       "file_lines": 675
+      }
+     ],
+     "content_support": "partial_static"
+    },
+    {
+     "id": "D6",
+     "raw": 9,
+     "level": "E2",
+     "capped": 9,
+     "confidence": "medium",
+     "reason": "pushed_at 2026-12-04；距基准 0.1 个月",
+     "evidence": [
+      "raw/candidate_raw.json#id=942771284 pushed_at=2026-12-04T13:47:15Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/github__github-mcp-server.facts.json commit_date"
+     ],
+     "deductions": [
+      {
+       "points": 1,
+       "reason": "单点工具，扩展需改 Go 代码",
+       "evidence": "pkg/github/search.go:23"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=942771284 pushed_at=2026-12-04T13:47:15Z; snapshot=2026-12-06T12:41:36+08:00",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "raw/facts/github__github-mcp-server.facts.json commit_date",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/facts/github__github-mcp-server.facts.json"
+      },
+      {
+       "ref": "pkg/github/search.go:23",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 23,
+       "end": 23,
+       "file_lines": 675
+      }
+     ],
+     "content_support": "metadata_only"
+    },
+    {
+     "id": "D7",
+     "raw": 9,
+     "level": "E2",
+     "capped": 9,
+     "confidence": "medium",
+     "reason": "MCP 标准入口，MIT，可直接挂载",
+     "evidence": [
+      "cmd/github-mcp-server/main.go:32-44",
+      ".github/workflows/go.yml:12"
+     ],
+     "deductions": [
+      {
+       "points": 1,
+       "reason": "Windows 本地需预编译二进制或 Docker，未实测",
+       "evidence": ".github/workflows/go.yml:12"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "cmd/github-mcp-server/main.go:32-44",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "cmd/github-mcp-server/main.go",
+       "start": 32,
+       "end": 44,
+       "file_lines": 375
+      },
+      {
+       "ref": ".github/workflows/go.yml:12",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": ".github/workflows/go.yml",
+       "start": 12,
+       "end": 12,
+       "file_lines": 44
+      },
+      {
+       "ref": ".github/workflows/go.yml:12",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": ".github/workflows/go.yml",
+       "start": 12,
+       "end": 12,
+       "file_lines": 44
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D8",
+     "raw": 5,
+     "level": "E2",
+     "capped": 4.5,
+     "confidence": "medium",
+     "reason": "只读注解 + public scope，权限最小",
+     "evidence": [
+      "pkg/github/search.go:54-63"
+     ],
+     "deductions": [],
+     "ref_checks": [
+      {
+       "ref": "pkg/github/search.go:54-63",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pkg/github/search.go",
+       "start": 54,
+       "end": 63,
+       "file_lines": 675
+      }
+     ],
+     "content_support": "supported"
+    }
+   ],
+   "m10_subitems": {
+    "entry": {
+     "met": true,
+     "evidence": [
+      "cmd/github-mcp-server/main.go:32-44",
+      "cmd/github-mcp-server/main.go:308-318"
+     ],
+     "symbol": "rootCmd / stdio command",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "MIT",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: MIT"
+    },
+    "windows_path": {
+     "met": true,
+     "evidence": [
+      ".github/workflows/go.yml:12",
+      ".github/workflows/go.yml:44",
+      "go.mod:1"
+     ],
+     "path": "windows-latest CI 执行 go build ./cmd/github-mcp-server",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "CI 构建不等同 Windows 本地安装/启动；Windows 实机未验证"
+     ],
+     "symbol": "windows-latest CI + go build"
+    },
+    "all_three_met": true,
+    "actually_run": false,
+    "unverified": [
+     "未在 Windows 实机构建/启动 stdio MCP server"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3": {
+    "repo_id": "942771284",
+    "pushed_at": "2026-12-04T13:47:15Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 0.1,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S6-Q1",
+     "S6-Q3",
+     "S6-Q4"
+    ],
+    "met": true,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5": {
+    "test_files_present": true,
+    "test_file_evidence": [
+     "facts.tests.present=true",
+     "cmd/github-mcp-server/main_test.go"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
+   },
+   "arithmetic": {
+    "issues": [],
+    "raw_total": 60.47,
+    "normalized": 60.5,
+    "applicable_max": 100
+   },
+   "m10_ref_checks": [
+    {
+     "subitem": "entry",
+     "ref": "cmd/github-mcp-server/main.go:32-44",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "cmd/github-mcp-server/main.go",
+     "start": 32,
+     "end": 44,
+     "file_lines": 375
+    },
+    {
+     "subitem": "entry",
+     "ref": "cmd/github-mcp-server/main.go:308-318",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "cmd/github-mcp-server/main.go",
+     "start": 308,
+     "end": 318,
+     "file_lines": 375
+    },
+    {
+     "subitem": "license",
+     "ref": "LICENSE:1-2",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "LICENSE",
+     "start": 1,
+     "end": 2,
+     "file_lines": 21
+    },
+    {
+     "subitem": "windows_path",
+     "ref": ".github/workflows/go.yml:12",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": ".github/workflows/go.yml",
+     "start": 12,
+     "end": 12,
+     "file_lines": 44
+    },
+    {
+     "subitem": "windows_path",
+     "ref": ".github/workflows/go.yml:44",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": ".github/workflows/go.yml",
+     "start": 44,
+     "end": 44,
+     "file_lines": 44
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "go.mod:1",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "go.mod",
+     "start": 1,
+     "end": 1,
+     "file_lines": 46
+    }
+   ]
+  },
+  {
+   "slug": "yusufkaraaslan__Skill_Seekers",
+   "repo": "yusufkaraaslan/Skill_Seekers",
+   "commit": "4aed91194d309e0323d5a5904f09a3ef0a3bf07e",
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "met": false,
+     "evidence": "无 GitHub 候选发现",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "met": false,
+     "evidence": "无查询规划",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "met": false,
+     "evidence": "无候选分层",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "met": false,
+     "evidence": "src/skill_seekers/cli/github_fetcher.py:203-223",
+     "ref_checks": [
+      {
+       "ref": "src/skill_seekers/cli/github_fetcher.py:203-223",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/github_fetcher.py",
+       "start": 203,
+       "end": 223,
+       "file_lines": 572
+      }
+     ],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "met": true,
+     "evidence": "src/skill_seekers/cli/github_fetcher.py:166-200",
+     "ref_checks": [
+      {
+       "ref": "src/skill_seekers/cli/github_fetcher.py:166-200",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/github_fetcher.py",
+       "start": 166,
+       "end": 200,
+       "file_lines": 572
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "met": false,
+     "evidence": "能生成 skill 文档，但不是机制卡提取",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "met": false,
+     "evidence": "无统一量表评分",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "met": false,
+     "evidence": "无证据台账",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "met": false,
+     "evidence": "resume 分支未实现",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "met": true,
+     "evidence": "pyproject.toml:313-315; LICENSE:1-2; pyproject.toml:10; pyproject.toml:313-315",
+     "ref_checks": [
+      {
+       "ref": "pyproject.toml:313-315",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pyproject.toml",
+       "start": 313,
+       "end": 315,
+       "file_lines": 473
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 21
+      },
+      {
+       "ref": "pyproject.toml:10",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pyproject.toml",
+       "start": 10,
+       "end": 10,
+       "file_lines": 473
+      },
+      {
+       "ref": "pyproject.toml:313-315",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pyproject.toml",
+       "start": 313,
+       "end": 315,
+       "file_lines": 473
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "met": false,
+     "evidence": "无多 Skill 编排",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "met": true,
+     "evidence": "tests/test_adaptors/test_base.py:1",
+     "ref_checks": [
+      {
+       "ref": "tests/test_adaptors/test_base.py:1",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "tests/test_adaptors/test_base.py",
+       "start": 1,
+       "end": 1,
+       "file_lines": 118
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "met": true,
+     "evidence": "raw/candidate_raw.json#id=1078319457 pushed_at=2026-11-27T11:31:40Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2",
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=1078319457 pushed_at=2026-11-27T11:31:40Z",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 21
+      }
+     ],
+     "content_support": "metadata_only"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "met": false,
+     "evidence": "抓取任意站点、写文件面大",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    }
+   ],
+   "dimensions": [
+    {
+     "id": "D2",
+     "raw": 9,
+     "level": "E2",
+     "capped": 9,
+     "confidence": "medium",
+     "reason": "需指定来源与命令，编排有限",
+     "evidence": [
+      "src/skill_seekers/cli/main.py:90-136"
+     ],
+     "deductions": [
+      {
+       "points": 4,
+       "reason": "需人工指定抓取源与参数",
+       "evidence": "src/skill_seekers/cli/main.py:136"
+      },
+      {
+       "points": 2,
+       "reason": "resume 未实现，长任务中断不可恢复",
+       "evidence": "src/skill_seekers/cli/resume_command.py:85"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "src/skill_seekers/cli/main.py:90-136",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/main.py",
+       "start": 90,
+       "end": 136,
+       "file_lines": 241
+      },
+      {
+       "ref": "src/skill_seekers/cli/main.py:136",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/main.py",
+       "start": 136,
+       "end": 136,
+       "file_lines": 241
+      },
+      {
+       "ref": "src/skill_seekers/cli/resume_command.py:85",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/resume_command.py",
+       "start": 85,
+       "end": 85,
+       "file_lines": 162
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D3",
+     "raw": 11,
+     "level": "E2",
+     "capped": 11,
+     "confidence": "medium",
+     "reason": "抓取/解析实现多，质量依赖模板与 LLM",
+     "evidence": [
+      "src/skill_seekers/cli/unified_codebase_analyzer.py:1-45"
+     ],
+     "deductions": [
+      {
+       "points": 3,
+       "reason": "产物质量依赖模板/LLM，缺确定性校验",
+       "evidence": "src/skill_seekers/cli/quality_checker.py:207"
+      },
+      {
+       "points": 1,
+       "reason": "代码审查深度有限",
+       "evidence": "src/skill_seekers/cli/unified_codebase_analyzer.py:1-45"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "src/skill_seekers/cli/unified_codebase_analyzer.py:1-45",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/unified_codebase_analyzer.py",
+       "start": 1,
+       "end": 45,
+       "file_lines": 581
+      },
+      {
+       "ref": "src/skill_seekers/cli/quality_checker.py:207",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/quality_checker.py",
+       "start": 207,
+       "end": 207,
+       "file_lines": 692
+      },
+      {
+       "ref": "src/skill_seekers/cli/unified_codebase_analyzer.py:1-45",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/unified_codebase_analyzer.py",
+       "start": 1,
+       "end": 45,
+       "file_lines": 581
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D4",
+     "raw": 6,
+     "level": "E2",
+     "capped": 6,
+     "confidence": "medium",
+     "reason": "产出 skill 文档，无来源级证据台账",
+     "evidence": [
+      "src/skill_seekers/cli/quality_checker.py:207"
+     ],
+     "deductions": [
+      {
+       "points": 6,
+       "reason": "无 path:line 证据链",
+       "evidence": "src/skill_seekers/cli/quality_checker.py:207"
+      },
+      {
+       "points": 3,
+       "reason": "无未验证标注",
+       "evidence": "src/skill_seekers/cli/unified_codebase_analyzer.py:1-45"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "src/skill_seekers/cli/quality_checker.py:207",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/quality_checker.py",
+       "start": 207,
+       "end": 207,
+       "file_lines": 692
+      },
+      {
+       "ref": "src/skill_seekers/cli/quality_checker.py:207",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/quality_checker.py",
+       "start": 207,
+       "end": 207,
+       "file_lines": 692
+      },
+      {
+       "ref": "src/skill_seekers/cli/unified_codebase_analyzer.py:1-45",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/unified_codebase_analyzer.py",
+       "start": 1,
+       "end": 45,
+       "file_lines": 581
+      }
+     ],
+     "content_support": "partial"
+    },
+    {
+     "id": "D5",
+     "raw": 5,
+     "level": "E2",
+     "capped": 5,
+     "confidence": "low",
+     "reason": "测试存在，但主链路未跑通",
+     "evidence": [
+      "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
+     ],
+     "deductions": [
+      {
+       "points": 5,
+       "reason": "测试未执行",
+       "evidence": "facts.tests.present=true"
+      },
+      {
+       "points": 5,
+       "reason": "未安装依赖/未生成 skill",
+       "evidence": "src/skill_seekers/cli/main.py:136"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "facts.tests.present=true; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false",
+       "type": "fact",
+       "exists": true,
+       "line_valid": null
+      },
+      {
+       "ref": "src/skill_seekers/cli/main.py:136",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/main.py",
+       "start": 136,
+       "end": 136,
+       "file_lines": 241
+      }
+     ],
+     "content_support": "partial_static"
+    },
+    {
+     "id": "D6",
+     "raw": 8,
+     "level": "E2",
+     "capped": 8,
+     "confidence": "medium",
+     "reason": "pushed_at 2026-11-27；距基准 0.3 个月",
+     "evidence": [
+      "raw/candidate_raw.json#id=1078319457 pushed_at=2026-11-27T11:31:40Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/yusufkaraaslan__Skill_Seekers.facts.json commit_date"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "3152 文件、cli 百余模块，维护成本高",
+       "evidence": "facts.file_count=3152"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=1078319457 pushed_at=2026-11-27T11:31:40Z; snapshot=2026-12-06T12:41:36+08:00",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "raw/facts/yusufkaraaslan__Skill_Seekers.facts.json commit_date",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/facts/yusufkaraaslan__Skill_Seekers.facts.json"
+      }
+     ],
+     "content_support": "metadata_only"
+    },
+    {
+     "id": "D7",
+     "raw": 7,
+     "level": "E2",
+     "capped": 7,
+     "confidence": "medium",
+     "reason": "Python CLI 可接入，但依赖重",
+     "evidence": [
+      "pyproject.toml:313-315",
+      "pyproject.toml:10"
+     ],
+     "deductions": [
+      {
+       "points": 3,
+       "reason": "依赖多、安装重",
+       "evidence": "src/skill_seekers/cli/main.py:90"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "pyproject.toml:313-315",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pyproject.toml",
+       "start": 313,
+       "end": 315,
+       "file_lines": 473
+      },
+      {
+       "ref": "pyproject.toml:10",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "pyproject.toml",
+       "start": 10,
+       "end": 10,
+       "file_lines": 473
+      },
+      {
+       "ref": "src/skill_seekers/cli/main.py:90",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/main.py",
+       "start": 90,
+       "end": 90,
+       "file_lines": 241
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D8",
+     "raw": 3,
+     "level": "E2",
+     "capped": 3,
+     "confidence": "medium",
+     "reason": "抓取任意站点、文件写入面大",
+     "evidence": [
+      "src/skill_seekers/cli/agent_client.py:1094",
+      "src/skill_seekers/cli/chat_scraper.py:1457"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "默认抓取外部站点并写大量文件",
+       "evidence": "src/skill_seekers/cli/agent_client.py:1094"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "src/skill_seekers/cli/agent_client.py:1094",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/agent_client.py",
+       "start": 1094,
+       "end": 1094,
+       "file_lines": 1279
+      },
+      {
+       "ref": "src/skill_seekers/cli/chat_scraper.py:1457",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/chat_scraper.py",
+       "start": 1457,
+       "end": 1457,
+       "file_lines": 1707
+      },
+      {
+       "ref": "src/skill_seekers/cli/agent_client.py:1094",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "src/skill_seekers/cli/agent_client.py",
+       "start": 1094,
+       "end": 1094,
+       "file_lines": 1279
+      }
+     ],
+     "content_support": "partial"
+    }
+   ],
+   "m10_subitems": {
+    "entry": {
+     "met": true,
+     "evidence": [
+      "pyproject.toml:313-315"
+     ],
+     "symbol": "project.scripts skill-seekers",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "MIT",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: MIT"
+    },
+    "windows_path": {
+     "met": true,
+     "evidence": [
+      "README.md:41-42",
+      "docs/FAQ.md:166",
+      "pyproject.toml:313-315"
+     ],
+     "path": "pip install skill-seekers；Windows 支持（WSL 推荐）",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "FAQ 明确 Windows 支持但推荐 WSL；Windows 原生实机未验证"
+     ],
+     "symbol": "pip install + WSL"
+    },
+    "all_three_met": true,
+    "actually_run": false,
+    "unverified": [
+     "未在 Windows 实机安装或运行 skill-seekers"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3": {
+    "repo_id": "1078319457",
+    "pushed_at": "2026-11-27T11:31:40Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 0.3,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S6-Q3"
+    ],
+    "met": true,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5": {
+    "test_files_present": true,
+    "test_file_evidence": [
+     "facts.tests.present=true",
+     "tests/test_adaptors/test_base.py"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
+   },
+   "arithmetic": {
+    "issues": [],
+    "raw_total": 52.53,
+    "normalized": 52.5,
+    "applicable_max": 100
+   },
+   "m10_ref_checks": [
+    {
+     "subitem": "entry",
+     "ref": "pyproject.toml:313-315",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "pyproject.toml",
+     "start": 313,
+     "end": 315,
+     "file_lines": 473
+    },
+    {
+     "subitem": "license",
+     "ref": "LICENSE:1-2",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "LICENSE",
+     "start": 1,
+     "end": 2,
+     "file_lines": 21
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "README.md:41-42",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "README.md",
+     "start": 41,
+     "end": 42,
+     "file_lines": 438
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "docs/FAQ.md:166",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "docs/FAQ.md",
+     "start": 166,
+     "end": 166,
+     "file_lines": 864
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "pyproject.toml:313-315",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "pyproject.toml",
+     "start": 313,
+     "end": 315,
+     "file_lines": 473
+    }
+   ]
+  },
+  {
+   "slug": "stanford-oval__storm",
+   "repo": "stanford-oval/storm",
+   "commit": "fb951af7744dab086e34962e9bc6fe878e145f83",
+   "criteria": [
+    {
+     "id": "M1",
+     "weight": 3,
+     "met": false,
+     "evidence": "检索面是通用 web/语料，不含 GitHub 多检索面",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M2",
+     "weight": 3,
+     "met": true,
+     "evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:204-216",
+     "ref_checks": [
+      {
+       "ref": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:204-216",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/modules/knowledge_curation.py",
+       "start": 204,
+       "end": 216,
+       "file_lines": 393
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "M3",
+     "weight": 3,
+     "met": false,
+     "evidence": "只有 URL/snippet 去重，无候选分层排序",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M4",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到 clone/符号定位",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M5",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到 README/依赖/提交/Issue 综合",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M6",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到机制提取",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M7",
+     "weight": 3,
+     "met": false,
+     "evidence": "未找到统一评分",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M8",
+     "weight": 3,
+     "met": false,
+     "evidence": "URL 级引用，无行号",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "M9",
+     "weight": 3,
+     "met": true,
+     "evidence": "knowledge_storm/storm_wiki/engine.py:396-418",
+     "ref_checks": [
+      {
+       "ref": "knowledge_storm/storm_wiki/engine.py:396-418",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/engine.py",
+       "start": 396,
+       "end": 418,
+       "file_lines": 441
+      }
+     ],
+     "content_support": "source_ref"
+    },
+    {
+     "id": "M10",
+     "weight": 3,
+     "met": false,
+     "evidence": "setup.py:17-37; examples/storm_examples/run_storm_wiki_gpt.py:24-44; LICENSE:1-2; setup.py:17-37; examples/storm_examples/run_storm_wiki_gpt.py:24-44",
+     "ref_checks": [
+      {
+       "ref": "setup.py:17-37",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "setup.py",
+       "start": 17,
+       "end": 37,
+       "file_lines": 38
+      },
+      {
+       "ref": "examples/storm_examples/run_storm_wiki_gpt.py:24-44",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "examples/storm_examples/run_storm_wiki_gpt.py",
+       "start": 24,
+       "end": 44,
+       "file_lines": 242
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 21
+      },
+      {
+       "ref": "setup.py:17-37",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "setup.py",
+       "start": 17,
+       "end": 37,
+       "file_lines": 38
+      },
+      {
+       "ref": "examples/storm_examples/run_storm_wiki_gpt.py:24-44",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "examples/storm_examples/run_storm_wiki_gpt.py",
+       "start": 24,
+       "end": 44,
+       "file_lines": 242
+      }
+     ],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "S1",
+     "weight": 1,
+     "met": false,
+     "evidence": "单流水线，不做多 Skill 编排",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "S2",
+     "weight": 1,
+     "met": false,
+     "evidence": "无测试目录",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "S3",
+     "weight": 1,
+     "met": false,
+     "evidence": "raw/candidate_raw.json#id=776854298 pushed_at=2025-09-30T18:07:21Z; snapshot=2026-12-06T12:41:36+08:00; LICENSE:1-2",
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=776854298 pushed_at=2025-09-30T18:07:21Z",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "LICENSE:1-2",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "LICENSE",
+       "start": 1,
+       "end": 2,
+       "file_lines": 21
+      }
+     ],
+     "content_support": "absence_statement"
+    },
+    {
+     "id": "S4",
+     "weight": 1,
+     "met": false,
+     "evidence": "未找到权限/域名约束",
+     "ref_checks": [],
+     "content_support": "absence_statement"
+    }
+   ],
+   "dimensions": [
+    {
+     "id": "D2",
+     "raw": 12,
+     "level": "E2",
+     "capped": 12,
+     "confidence": "medium",
+     "reason": "固定四阶段自动跑通，但不能动态改策略",
+     "evidence": [
+      "knowledge_storm/storm_wiki/engine.py:341-430"
+     ],
+     "deductions": [
+      {
+       "points": 2,
+       "reason": "阶段与顺序硬编码，不能按调研目标重组",
+       "evidence": "knowledge_storm/storm_wiki/engine.py:341-351"
+      },
+      {
+       "points": 1,
+       "reason": "对话终止依赖固定话术匹配",
+       "evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:67-68"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "knowledge_storm/storm_wiki/engine.py:341-430",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/engine.py",
+       "start": 341,
+       "end": 430,
+       "file_lines": 441
+      },
+      {
+       "ref": "knowledge_storm/storm_wiki/engine.py:341-351",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/engine.py",
+       "start": 341,
+       "end": 351,
+       "file_lines": 441
+      },
+      {
+       "ref": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:67-68",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/modules/knowledge_curation.py",
+       "start": 67,
+       "end": 68,
+       "file_lines": 393
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D3",
+     "raw": 11,
+     "level": "E2",
+     "capped": 11,
+     "confidence": "medium",
+     "reason": "检索/问答主要是 prompt 链，确定性处理少",
+     "evidence": [
+      "knowledge_storm/storm_wiki/modules/knowledge_curation.py:204-222"
+     ],
+     "deductions": [
+      {
+       "points": 3,
+       "reason": "问题生成、回答均由 LLM 完成，无规则兜底",
+       "evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:207-231"
+      },
+      {
+       "points": 1,
+       "reason": "无仓库源码审查",
+       "evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:181"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:204-222",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/modules/knowledge_curation.py",
+       "start": 204,
+       "end": 222,
+       "file_lines": 393
+      },
+      {
+       "ref": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:207-231",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/modules/knowledge_curation.py",
+       "start": 207,
+       "end": 231,
+       "file_lines": 393
+      },
+      {
+       "ref": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:181",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/modules/knowledge_curation.py",
+       "start": 181,
+       "end": 181,
+       "file_lines": 393
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D4",
+     "raw": 8,
+     "level": "E2",
+     "capped": 8,
+     "confidence": "medium",
+     "reason": "URL+snippet 可追溯，但无行号与等级",
+     "evidence": [
+      "knowledge_storm/storm_wiki/modules/storm_dataclass.py:65-80"
+     ],
+     "deductions": [
+      {
+       "points": 5,
+       "reason": "证据粒度是网页片段，不能定位到源码行",
+       "evidence": "knowledge_storm/storm_wiki/modules/storm_dataclass.py:73-79"
+      },
+      {
+       "points": 2,
+       "reason": "无证据等级/未验证标注",
+       "evidence": "knowledge_storm/storm_wiki/modules/storm_dataclass.py:93-97"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "knowledge_storm/storm_wiki/modules/storm_dataclass.py:65-80",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/modules/storm_dataclass.py",
+       "start": 65,
+       "end": 80,
+       "file_lines": 504
+      },
+      {
+       "ref": "knowledge_storm/storm_wiki/modules/storm_dataclass.py:73-79",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/modules/storm_dataclass.py",
+       "start": 73,
+       "end": 79,
+       "file_lines": 504
+      },
+      {
+       "ref": "knowledge_storm/storm_wiki/modules/storm_dataclass.py:93-97",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/modules/storm_dataclass.py",
+       "start": 93,
+       "end": 97,
+       "file_lines": 504
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D5",
+     "raw": 5,
+     "level": "E1",
+     "capped": 5,
+     "confidence": "low",
+     "reason": "无测试目录，本轮未运行",
+     "evidence": [
+      "facts.tests.present=false; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false"
+     ],
+     "deductions": [
+      {
+       "points": 6,
+       "reason": "无自动化测试",
+       "evidence": "facts.tests.present=false"
+      },
+      {
+       "points": 4,
+       "reason": "未安装依赖/未跑主流程",
+       "evidence": "knowledge_storm/storm_wiki/engine.py:341"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "facts.tests.present=false; test_command_executed=false; exit_code=null; test_result=not_run; main_flow_executed=false; workbuddy_executed=false",
+       "type": "fact",
+       "exists": true,
+       "line_valid": null
+      },
+      {
+       "ref": "knowledge_storm/storm_wiki/engine.py:341",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/engine.py",
+       "start": 341,
+       "end": 341,
+       "file_lines": 441
+      }
+     ],
+     "content_support": "partial_absence"
+    },
+    {
+     "id": "D6",
+     "raw": 3,
+     "level": "E2",
+     "capped": 3,
+     "confidence": "medium",
+     "reason": "pushed_at 2025-09-30；距基准 14.2 个月",
+     "evidence": [
+      "raw/candidate_raw.json#id=776854298 pushed_at=2025-09-30T18:07:21Z; snapshot=2026-12-06T12:41:36+08:00",
+      "raw/facts/stanford-oval__storm.facts.json commit_date"
+     ],
+     "deductions": [
+      {
+       "points": 7,
+       "reason": "14.2 个月无提交，依赖与服务兼容性风险高",
+       "evidence": "facts.commit_date=2025-09-30"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "raw/candidate_raw.json#id=776854298 pushed_at=2025-09-30T18:07:21Z; snapshot=2026-12-06T12:41:36+08:00",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/candidate_raw.json"
+      },
+      {
+       "ref": "raw/facts/stanford-oval__storm.facts.json commit_date",
+       "type": "raw",
+       "exists": true,
+       "line_valid": null,
+       "path": "raw/facts/stanford-oval__storm.facts.json"
+      }
+     ],
+     "content_support": "metadata_only"
+    },
+    {
+     "id": "D7",
+     "raw": 7,
+     "level": "E2",
+     "capped": 7,
+     "confidence": "medium",
+     "reason": "Python 包可安装，但依赖 dspy/检索服务",
+     "evidence": [
+      "requirements.txt:1-12"
+     ],
+     "deductions": [
+      {
+       "points": 3,
+       "reason": "安装链较重，需 LLM 与检索后端",
+       "evidence": "requirements.txt:1-12"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "requirements.txt:1-12",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "requirements.txt",
+       "start": 1,
+       "end": 12,
+       "file_lines": 12
+      },
+      {
+       "ref": "requirements.txt:1-12",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "requirements.txt",
+       "start": 1,
+       "end": 12,
+       "file_lines": 12
+      }
+     ],
+     "content_support": "supported"
+    },
+    {
+     "id": "D8",
+     "raw": 3,
+     "level": "E1",
+     "capped": 2.5,
+     "confidence": "low",
+     "reason": "默认联网检索，依赖面未审计",
+     "evidence": [
+      "knowledge_storm/storm_wiki/modules/knowledge_curation.py:214"
+     ],
+     "deductions": [
+      {
+       "points": 1,
+       "reason": "默认联网检索任意 URL",
+       "evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:214"
+      },
+      {
+       "points": 1,
+       "reason": "依赖面未完整审计",
+       "evidence": "knowledge_storm/storm_wiki/engine.py:21"
+      }
+     ],
+     "ref_checks": [
+      {
+       "ref": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:214",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/modules/knowledge_curation.py",
+       "start": 214,
+       "end": 214,
+       "file_lines": 393
+      },
+      {
+       "ref": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:214",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/modules/knowledge_curation.py",
+       "start": 214,
+       "end": 214,
+       "file_lines": 393
+      },
+      {
+       "ref": "knowledge_storm/storm_wiki/engine.py:21",
+       "type": "source",
+       "exists": true,
+       "line_valid": true,
+       "path": "knowledge_storm/storm_wiki/engine.py",
+       "start": 21,
+       "end": 21,
+       "file_lines": 441
+      }
+     ],
+     "content_support": "supported"
+    }
+   ],
+   "m10_subitems": {
+    "entry": {
+     "met": false,
+     "evidence": [
+      "setup.py:17-37",
+      "examples/storm_examples/run_storm_wiki_gpt.py:24-44"
+     ],
+     "symbol": "无 entry_points/console_scripts；示例仅 main(args)",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "入口静态存在；未在 Windows 实机执行"
+     ]
+    },
+    "license": {
+     "met": true,
+     "evidence": [
+      "LICENSE:1-2"
+     ],
+     "spdx": "MIT",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "仅核对 LICENSE 文件头；未做 SPDX 工具扫描"
+     ],
+     "symbol": "SPDX: MIT"
+    },
+    "windows_path": {
+     "met": false,
+     "evidence": [
+      "setup.py:17-37",
+      "examples/storm_examples/run_storm_wiki_gpt.py:24-44"
+     ],
+     "path": "无 CLI/MCP 入口；示例脚本不是安装入口",
+     "evidence_level": "E2",
+     "actually_run": false,
+     "unverified": [
+      "无 Windows 本地入口；未实机运行"
+     ],
+     "symbol": "no CLI/MCP entry"
+    },
+    "all_three_met": false,
+    "actually_run": false,
+    "unverified": [
+     "未提供可安装的 Windows CLI/MCP 入口；未实机运行"
+    ],
+    "evidence_scope": "静态入口/许可/本地路径审查；未安装、未启动、未在 WorkBuddy 运行"
+   },
+   "s3": {
+    "repo_id": "776854298",
+    "pushed_at": "2025-09-30T18:07:21Z",
+    "snapshot_at": "2026-12-06T12:41:36+08:00",
+    "baseline": "2026-12-06",
+    "threshold": "2026-06-06",
+    "months_since_push": 14.2,
+    "source": "raw/candidate_raw.json generated_at=2026-12-06T12:41:36+08:00",
+    "source_queries": [
+     "S1-Q3"
+    ],
+    "met": false,
+    "evidence_level": "E2",
+    "unverified": [
+     "pushed_at 是 2026-12-06 搜索快照；未在 2026-12-06 之后重新查询"
+    ]
+   },
+   "d5": {
+    "test_files_present": false,
+    "test_file_evidence": [
+     "facts.tests.present=false"
+    ],
+    "test_command_executed": false,
+    "test_command": null,
+    "exit_code": null,
+    "test_result": "not_run",
+    "main_flow_executed": false,
+    "workbuddy_executed": false,
+    "score_treatment": "no score increase; D5 raw retained; confidence lowered to low"
+   },
+   "arithmetic": {
+    "issues": [],
+    "raw_total": 51.15,
+    "normalized": 51.1,
+    "applicable_max": 100
+   },
+   "m10_ref_checks": [
+    {
+     "subitem": "entry",
+     "ref": "setup.py:17-37",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "setup.py",
+     "start": 17,
+     "end": 37,
+     "file_lines": 38
+    },
+    {
+     "subitem": "entry",
+     "ref": "examples/storm_examples/run_storm_wiki_gpt.py:24-44",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "examples/storm_examples/run_storm_wiki_gpt.py",
+     "start": 24,
+     "end": 44,
+     "file_lines": 242
+    },
+    {
+     "subitem": "license",
+     "ref": "LICENSE:1-2",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "LICENSE",
+     "start": 1,
+     "end": 2,
+     "file_lines": 21
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "setup.py:17-37",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "setup.py",
+     "start": 17,
+     "end": 37,
+     "file_lines": 38
+    },
+    {
+     "subitem": "windows_path",
+     "ref": "examples/storm_examples/run_storm_wiki_gpt.py:24-44",
+     "type": "source",
+     "exists": true,
+     "line_valid": true,
+     "path": "examples/storm_examples/run_storm_wiki_gpt.py",
+     "start": 24,
+     "end": 44,
+     "file_lines": 242
+    }
+   ]
+  }
+ ],
+ "score_changes": {
+  "raw_scores_changed": false,
+  "ranking_changed": false,
+  "metadata_changes": [
+   "applicable_max 75 -> 100 (stale field; normalized/rank unchanged)",
+   "D5 confidence -> low for all projects",
+   "M10/S3/D5 evidence blocks added"
+  ],
+  "note": "No D1–D8 weight, E0–E3 cap, or raw score was changed in this final evidence pass; D5 is explicitly marked not executed."
+ }
+}

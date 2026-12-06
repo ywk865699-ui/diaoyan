@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-06T00:00:00+08:00",
- "source": "raw/candidate_raw.json + tiers.json; repo_id/aliases/fork/archived/source_queries are copied verbatim from candidate_raw.json",
+ "generated_at": "2026-12-06T14:45:47+08:00",
+ "source": "raw/candidate_raw.json + raw/tiers.json; repo_id/aliases/fork/archived/source_queries are copied verbatim from candidate_raw.json",
  "total_unique": 499,
  "candidate": 398,
  "tiers": {

@@ -1,19 +1,189 @@
 {
- "generated_at": "2026-12-06T00:00:00+08:00",
+ "generated_at": "2026-12-06T14:45:47+08:00",
  "source": {
-  "search_raw": "raw/search_raw/*.json (38 files)",
-  "search_log": "raw/search_log.jsonl (38 records)",
-  "candidate_raw": "raw/candidate_raw.json",
-  "tiers": "tiers.json",
-  "recompute_script": "raw/scripts/recompute_stats.py"
+  "search_raw": "raw/search_raw/*.json (38 files; one file per qid)",
+  "search_log": "raw/search_log.jsonl (38 records; taken/status/time)",
+  "candidate_raw": "raw/candidate_raw.json (499 unique repos; status/aliases/queries)",
+  "tiers": "raw/tiers.json (499 tiers; same content as benchmark/tiers.json)",
+  "recompute_script": "raw/scripts/recompute_stats.py",
+  "source_hashes": {
+   "search_raw": {
+    "S1-Q1": {
+     "path": "search_raw/S1-Q1.json",
+     "sha256": "6967b8fb9dab4cc84491ac36799fa46157bb62cc769e166da8cb0f675915934f"
+    },
+    "S1-Q2": {
+     "path": "search_raw/S1-Q2.json",
+     "sha256": "3637a287eb2215bc539ff5235e2bddc8c293b4f006aa460ffa99bd2239fa69b3"
+    },
+    "S1-Q3": {
+     "path": "search_raw/S1-Q3.json",
+     "sha256": "3db626cf897cee1ca3f1cbaaa014c3ec4dede23df4a4f696dcc7e2391d85d262"
+    },
+    "S1-Q4": {
+     "path": "search_raw/S1-Q4.json",
+     "sha256": "7869be0bff8f79ff1f4e7574d285459fd28cc4d6d560c3ddd69830d208d9e543"
+    },
+    "S1-Q5": {
+     "path": "search_raw/S1-Q5.json",
+     "sha256": "25263d10c98a80d328a12da8e078ffc44814e2d740add72f541a1d602352a82d"
+    },
+    "S2-Q1": {
+     "path": "search_raw/S2-Q1.json",
+     "sha256": "44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49"
+    },
+    "S2-Q2": {
+     "path": "search_raw/S2-Q2.json",
+     "sha256": "7a43fb806b8c23d35e3c6cffe474a0a6b5879cd4122ba60b1686e8e3b86961a3"
+    },
+    "S2-Q3": {
+     "path": "search_raw/S2-Q3.json",
+     "sha256": "46aa562bfadc4cc3b15f59b951071b60cd0d0e77d23a3aa688c91025ac56c91c"
+    },
+    "S2-Q4": {
+     "path": "search_raw/S2-Q4.json",
+     "sha256": "d4aab907f6198e376a01893929be5b1f8b35bfa1f154ffaa3a77d9f354a6e6d1"
+    },
+    "S2-Q5": {
+     "path": "search_raw/S2-Q5.json",
+     "sha256": "c861924b486994cebafb431379fb459de0f916a41dda270e5f5e2c03a785daf9"
+    },
+    "S2-Q6": {
+     "path": "search_raw/S2-Q6.json",
+     "sha256": "fd5fb8ce15a369151b418caf5f5b49ab1c21db102008523e9a6c735f8c940a26"
+    },
+    "S3-Q1": {
+     "path": "search_raw/S3-Q1.json",
+     "sha256": "eede63b6be9fcaba4954c0fa281497a4113d570061b5502b59349ef8bda64381"
+    },
+    "S3-Q2": {
+     "path": "search_raw/S3-Q2.json",
+     "sha256": "44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49"
+    },
+    "S3-Q3": {
+     "path": "search_raw/S3-Q3.json",
+     "sha256": "5209c3f57d6ed38bbf569261f63ec2b12f4dd713e54891d5e617a7bc7eb1ea1f"
+    },
+    "S3-Q4": {
+     "path": "search_raw/S3-Q4.json",
+     "sha256": "ae45c415d4e5c8d936381bde6606bfaacaec0b8baebfb377cad52472b8fd9833"
+    },
+    "S4-Q1": {
+     "path": "search_raw/S4-Q1.json",
+     "sha256": "44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49"
+    },
+    "S4-Q2": {
+     "path": "search_raw/S4-Q2.json",
+     "sha256": "44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49"
+    },
+    "S4-Q3": {
+     "path": "search_raw/S4-Q3.json",
+     "sha256": "023d919cf9d57637a32aa4df1145ac956f2e7f263356ce7c5bbf302cb2dd85c2"
+    },
+    "S4-Q4": {
+     "path": "search_raw/S4-Q4.json",
+     "sha256": "d9663b284b47b25d3b9c020a17c794f0a9a1a5bbb4f57be2a549979548c09357"
+    },
+    "S5-Q1": {
+     "path": "search_raw/S5-Q1.json",
+     "sha256": "0382a61dd376ff587e35a29411c15c492950c9c0439286f3a915d2c2dbaa4362"
+    },
+    "S5-Q2": {
+     "path": "search_raw/S5-Q2.json",
+     "sha256": "44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49"
+    },
+    "S5-Q3": {
+     "path": "search_raw/S5-Q3.json",
+     "sha256": "4eabc26009253eec2adb91c3ad8567f40012a29d0119f9dcc1806c45e94a526e"
+    },
+    "S5-Q4": {
+     "path": "search_raw/S5-Q4.json",
+     "sha256": "44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49"
+    },
+    "S6-Q1": {
+     "path": "search_raw/S6-Q1.json",
+     "sha256": "91081b44247f1e796ecdc32bea1bd0f5e9a49596da9d2ebbc59ac961a6839376"
+    },
+    "S6-Q2": {
+     "path": "search_raw/S6-Q2.json",
+     "sha256": "22f7edcc5e538a14269ab2c6cb61b04feb9c085b352c89b925b939e2e5d7f7f0"
+    },
+    "S6-Q3": {
+     "path": "search_raw/S6-Q3.json",
+     "sha256": "0c0f175da23bd24bd3081560675d53c668e6a467991fc24861a5c44a5a46292b"
+    },
+    "S6-Q4": {
+     "path": "search_raw/S6-Q4.json",
+     "sha256": "32bb3b2c8638bae2e90bdc097b2a30c8344ffcdba8b811295db2e865174464f9"
+    },
+    "S6-Q5": {
+     "path": "search_raw/S6-Q5.json",
+     "sha256": "00ac8548f9172de79c0d9b26064ea3d9053a75a623d53005df712009a6f4fa3a"
+    },
+    "S7-Q1": {
+     "path": "search_raw/S7-Q1.json",
+     "sha256": "44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49"
+    },
+    "S7-Q2": {
+     "path": "search_raw/S7-Q2.json",
+     "sha256": "215094ca756a642c144296384754c6c5bcd8f221f5d6db1ee46e99e7db1e9169"
+    },
+    "S7-Q3": {
+     "path": "search_raw/S7-Q3.json",
+     "sha256": "ff15f01d15fa6e395a0bff1a42d433c9b0b88e0aa9a54ed5bf44d05552b6610f"
+    },
+    "S7-Q4": {
+     "path": "search_raw/S7-Q4.json",
+     "sha256": "44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49"
+    },
+    "S7-Q5": {
+     "path": "search_raw/S7-Q5.json",
+     "sha256": "086b1a1043cd16725d83632b5edd04abeb1b334a75b600f111f9a1e3a57e5242"
+    },
+    "S7-Q6": {
+     "path": "search_raw/S7-Q6.json",
+     "sha256": "2e0fecd9eb4a026622cc3248dec342f69f4ffe302c65d77a6834489f56dd698f"
+    },
+    "S8-Q1": {
+     "path": "search_raw/S8-Q1.json",
+     "sha256": "44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49"
+    },
+    "S8-Q2": {
+     "path": "search_raw/S8-Q2.json",
+     "sha256": "44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49"
+    },
+    "S8-Q3": {
+     "path": "search_raw/S8-Q3.json",
+     "sha256": "8890db54d471d858685f54791c33c3edb4ed05cb7488078cc4fc36d9d88916d9"
+    },
+    "S8-Q4": {
+     "path": "search_raw/S8-Q4.json",
+     "sha256": "76053733795b88c9d451214c10ddca3aa5e83ce9c46c5303d94b86a37438e360"
+    }
+   },
+   "search_log": {
+    "path": "search_log.jsonl",
+    "sha256": "03b8d3eb04149f965ce9c40e3c27748e4901b4ce8c4a1b89d44a52f8cb5aafb7"
+   },
+   "candidate_raw": {
+    "path": "candidate_raw.json",
+    "sha256": "49b6ca2b3aa3ca2ab1039457ab6c945c66e8f78778a80b838525826ad01d4cba"
+   },
+   "tiers": {
+    "path": "tiers.json",
+    "sha256": "31ce9cff6f3d5619493b5bcb055e8c6d8982158217d080406f062a4a46896289"
+   }
+  }
  },
  "definitions": {
   "api_total_count": "GitHub Search API total_count: total hits reported by GitHub for one query; not the number of fetched items, and duplicated across queries.",
   "api_returned": "len(response.items) for one query; capped by per_page=30 in search*.py.",
   "logged_taken": "min(len(items),20) written by search*.py. It is a human-inspection display cap only; it is NOT the number of items entering the candidate pipeline.",
-  "processed": "Items actually iterated by pool.py. pool.py loops over all response.items; therefore processed == api_returned for every query.",
+  "processed": "Items actually iterated by pool.py. pool.py loops over every response item, so processed == api_returned for every query.",
   "unique": "Distinct GitHub repository id across all 571 returned items after cross-query dedup.",
-  "candidate": "Unique repositories remaining after pool.py prefilter exclusions."
+  "prefilter_excluded": "Unique repositories excluded by pool.py before the candidate pool: archived/domain/list/nodesc/old.",
+  "candidate": "Unique repositories remaining after pool.py prefilter exclusions.",
+  "tiers": "Tier labels in raw/tiers.json, covering all 499 unique repositories; not only the 398 candidates."
  },
  "totals": {
   "queries": 38,
@@ -23,6 +193,7 @@
   "api_returned_sum": 571,
   "logged_taken_sum": 410,
   "processed_sum": 571,
+  "first_seen_sum": 499,
   "duplicates_removed": 72,
   "unique_repos": 499,
   "prefilter_excluded": 101,
@@ -37,14 +208,24 @@
  },
  "consistency": {
   "returned_minus_unique": 72,
-  "returned_equals_processed": true,
+  "returned_minus_unique_equals_duplicates": true,
+  "processed_equals_returned": true,
   "taken_is_not_processed": true,
+  "taken_matches_min20_all_queries": true,
+  "taken_mismatch_qids": [],
   "unique_claimed": 499,
   "unique_recomputed": 499,
   "unique_match": true,
   "candidate_claimed": 398,
+  "candidate_equals_unique_minus_excluded": true,
   "tier_sum": 499,
-  "tier_sum_equals_unique": true
+  "tier_sum_equals_unique": true,
+  "status_sum_equals_unique": true,
+  "per_strategy_returned_sum": 571,
+  "per_strategy_taken_sum": 410,
+  "per_strategy_processed_sum": 571,
+  "per_strategy_first_seen_sum": 499,
+  "per_strategy_duplicates_sum": 72
  },
  "per_query": [
   {
@@ -56,6 +237,8 @@
    "api_total_count": 42,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 30,
    "duplicates": 0,
@@ -70,6 +253,8 @@
    "api_total_count": 4,
    "api_returned": 4,
    "logged_taken": 4,
+   "taken_cap_min20": 4,
+   "taken_matches_cap": true,
    "processed": 4,
    "first_seen": 2,
    "duplicates": 2,
@@ -84,6 +269,8 @@
    "api_total_count": 1056,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 21,
    "duplicates": 9,
@@ -98,6 +285,8 @@
    "api_total_count": 56,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 17,
    "duplicates": 13,
@@ -112,6 +301,8 @@
    "api_total_count": 716,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 27,
    "duplicates": 3,
@@ -126,6 +317,8 @@
    "api_total_count": 0,
    "api_returned": 0,
    "logged_taken": 0,
+   "taken_cap_min20": 0,
+   "taken_matches_cap": true,
    "processed": 0,
    "first_seen": 0,
    "duplicates": 0,
@@ -140,6 +333,8 @@
    "api_total_count": 5859,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 30,
    "duplicates": 0,
@@ -154,6 +349,8 @@
    "api_total_count": 59,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 29,
    "duplicates": 1,
@@ -168,6 +365,8 @@
    "api_total_count": 11,
    "api_returned": 11,
    "logged_taken": 11,
+   "taken_cap_min20": 11,
+   "taken_matches_cap": true,
    "processed": 11,
    "first_seen": 10,
    "duplicates": 1,
@@ -182,6 +381,8 @@
    "api_total_count": 3,
    "api_returned": 3,
    "logged_taken": 3,
+   "taken_cap_min20": 3,
+   "taken_matches_cap": true,
    "processed": 3,
    "first_seen": 3,
    "duplicates": 0,
@@ -196,6 +397,8 @@
    "api_total_count": 8,
    "api_returned": 8,
    "logged_taken": 8,
+   "taken_cap_min20": 8,
+   "taken_matches_cap": true,
    "processed": 8,
    "first_seen": 7,
    "duplicates": 1,
@@ -210,6 +413,8 @@
    "api_total_count": 2,
    "api_returned": 2,
    "logged_taken": 2,
+   "taken_cap_min20": 2,
+   "taken_matches_cap": true,
    "processed": 2,
    "first_seen": 2,
    "duplicates": 0,
@@ -224,6 +429,8 @@
    "api_total_count": 0,
    "api_returned": 0,
    "logged_taken": 0,
+   "taken_cap_min20": 0,
+   "taken_matches_cap": true,
    "processed": 0,
    "first_seen": 0,
    "duplicates": 0,
@@ -238,6 +445,8 @@
    "api_total_count": 13109,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 27,
    "duplicates": 3,
@@ -252,6 +461,8 @@
    "api_total_count": 2,
    "api_returned": 2,
    "logged_taken": 2,
+   "taken_cap_min20": 2,
+   "taken_matches_cap": true,
    "processed": 2,
    "first_seen": 2,
    "duplicates": 0,
@@ -266,6 +477,8 @@
    "api_total_count": 0,
    "api_returned": 0,
    "logged_taken": 0,
+   "taken_cap_min20": 0,
+   "taken_matches_cap": true,
    "processed": 0,
    "first_seen": 0,
    "duplicates": 0,
@@ -280,6 +493,8 @@
    "api_total_count": 0,
    "api_returned": 0,
    "logged_taken": 0,
+   "taken_cap_min20": 0,
+   "taken_matches_cap": true,
    "processed": 0,
    "first_seen": 0,
    "duplicates": 0,
@@ -294,6 +509,8 @@
    "api_total_count": 12,
    "api_returned": 12,
    "logged_taken": 12,
+   "taken_cap_min20": 12,
+   "taken_matches_cap": true,
    "processed": 12,
    "first_seen": 12,
    "duplicates": 0,
@@ -308,6 +525,8 @@
    "api_total_count": 16,
    "api_returned": 16,
    "logged_taken": 16,
+   "taken_cap_min20": 16,
+   "taken_matches_cap": true,
    "processed": 16,
    "first_seen": 16,
    "duplicates": 0,
@@ -322,6 +541,8 @@
    "api_total_count": 7,
    "api_returned": 7,
    "logged_taken": 7,
+   "taken_cap_min20": 7,
+   "taken_matches_cap": true,
    "processed": 7,
    "first_seen": 7,
    "duplicates": 0,
@@ -336,6 +557,8 @@
    "api_total_count": 0,
    "api_returned": 0,
    "logged_taken": 0,
+   "taken_cap_min20": 0,
+   "taken_matches_cap": true,
    "processed": 0,
    "first_seen": 0,
    "duplicates": 0,
@@ -350,6 +573,8 @@
    "api_total_count": 1932,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 29,
    "duplicates": 1,
@@ -364,6 +589,8 @@
    "api_total_count": 0,
    "api_returned": 0,
    "logged_taken": 0,
+   "taken_cap_min20": 0,
+   "taken_matches_cap": true,
    "processed": 0,
    "first_seen": 0,
    "duplicates": 0,
@@ -378,6 +605,8 @@
    "api_total_count": 21,
    "api_returned": 21,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 21,
    "first_seen": 20,
    "duplicates": 1,
@@ -392,6 +621,8 @@
    "api_total_count": 42,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 26,
    "duplicates": 4,
@@ -406,6 +637,8 @@
    "api_total_count": 1173,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 19,
    "duplicates": 11,
@@ -420,6 +653,8 @@
    "api_total_count": 4,
    "api_returned": 4,
    "logged_taken": 4,
+   "taken_cap_min20": 4,
+   "taken_matches_cap": true,
    "processed": 4,
    "first_seen": 2,
    "duplicates": 2,
@@ -434,6 +669,8 @@
    "api_total_count": 1341,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 23,
    "duplicates": 7,
@@ -448,6 +685,8 @@
    "api_total_count": 0,
    "api_returned": 0,
    "logged_taken": 0,
+   "taken_cap_min20": 0,
+   "taken_matches_cap": true,
    "processed": 0,
    "first_seen": 0,
    "duplicates": 0,
@@ -462,6 +701,8 @@
    "api_total_count": 1,
    "api_returned": 1,
    "logged_taken": 1,
+   "taken_cap_min20": 1,
+   "taken_matches_cap": true,
    "processed": 1,
    "first_seen": 1,
    "duplicates": 0,
@@ -476,6 +717,8 @@
    "api_total_count": 68,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 28,
    "duplicates": 2,
@@ -490,6 +733,8 @@
    "api_total_count": 0,
    "api_returned": 0,
    "logged_taken": 0,
+   "taken_cap_min20": 0,
+   "taken_matches_cap": true,
    "processed": 0,
    "first_seen": 0,
    "duplicates": 0,
@@ -504,6 +749,8 @@
    "api_total_count": 7785,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 29,
    "duplicates": 1,
@@ -518,6 +765,8 @@
    "api_total_count": 46,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 27,
    "duplicates": 3,
@@ -532,6 +781,8 @@
    "api_total_count": 0,
    "api_returned": 0,
    "logged_taken": 0,
+   "taken_cap_min20": 0,
+   "taken_matches_cap": true,
    "processed": 0,
    "first_seen": 0,
    "duplicates": 0,
@@ -546,6 +797,8 @@
    "api_total_count": 0,
    "api_returned": 0,
    "logged_taken": 0,
+   "taken_cap_min20": 0,
+   "taken_matches_cap": true,
    "processed": 0,
    "first_seen": 0,
    "duplicates": 0,
@@ -560,6 +813,8 @@
    "api_total_count": 643,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 30,
    "duplicates": 0,
@@ -574,6 +829,8 @@
    "api_total_count": 800,
    "api_returned": 30,
    "logged_taken": 20,
+   "taken_cap_min20": 20,
+   "taken_matches_cap": true,
    "processed": 30,
    "first_seen": 23,
    "duplicates": 7,
@@ -662,6 +919,7 @@
   "excluded_nodesc": 5,
   "excluded_old": 1
  },
+ "prefilter_excluded_total": 101,
  "candidate_quality": {
   "candidate": 398,
   "stale": 81,
@@ -682,8 +940,18 @@
    "MPL-2.0": 1
   }
  },
+ "tiers": {
+  "scope": "all 499 unique repositories in raw/tiers.json",
+  "counts": {
+   "S": 7,
+   "A": 19,
+   "B": 27,
+   "C": 186,
+   "D": 260
+  }
+ },
  "dedup": {
-  "method": "GitHub repo id; first occurrence in sorted qid order (same order as pool.py's sorted(glob)).",
+  "method": "GitHub repository id; first occurrence in sorted qid order (same order as pool.py's sorted(glob)).",
   "raw_occurrences": 571,
   "unique": 499,
   "occurrences": [

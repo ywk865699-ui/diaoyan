@@ -1,0 +1,2 @@
+validate_exit=0
+unittest_exit=0

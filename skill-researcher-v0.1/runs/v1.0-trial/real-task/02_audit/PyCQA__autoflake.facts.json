@@ -1,0 +1,164 @@
+{
+  "repo": "PyCQA/autoflake",
+  "url": "https://github.com/PyCQA/autoflake",
+  "slug": "PyCQA__autoflake",
+  "method": "git clone --depth 1",
+  "local_path": "D:\\Temp\\sr_publish\\diaoyan\\skill-researcher-v0.1\\runs\\v1.0-trial\\real-task\\evidence\\source\\PyCQA__autoflake",
+  "commit": "8b019503c6fdb4e59df8293ec7d3115b4ebaec0b",
+  "commit_date": "2026-08-23T10:29:54+08:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": 953,
+    "forks": 103,
+    "license": "MIT",
+    "pushed_at": "2026-11-04T18:52:16Z",
+    "archived": false,
+    "desc": "Removes unused imports and unused variables as reported by pyflakes",
+    "type_guess": "unknown"
+  },
+  "tree": {
+    "file_count": 17,
+    "dir_count": 2,
+    "total_kb": 188.0,
+    "top_level": [
+      ".git-blame-ignore-revs",
+      ".github",
+      ".gitignore",
+      ".pre-commit-config.yaml",
+      ".pre-commit-hooks.yaml",
+      "AUTHORS.rst",
+      "LICENSE",
+      "README.md",
+      "autoflake.py",
+      "py.typed",
+      "pyproject.toml",
+      "test_autoflake.py",
+      "test_fuzz.py",
+      "uv.lock"
+    ],
+    "loc_total": 6062,
+    "loc_by_ext": {
+      ".py": 5634,
+      ".md": 223,
+      ".yaml": 105,
+      ".yml": 60,
+      ".toml": 40
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "autoflake.py",
+      "kind": "script"
+    },
+    {
+      "path": "test_autoflake.py",
+      "kind": "script"
+    },
+    {
+      "path": "test_fuzz.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml"
+    ],
+    "python": [
+      "pyflakes",
+      "tomli"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "test_autoflake.py",
+      "test_fuzz.py"
+    ],
+    "count": 2,
+    "ci": [
+      ".github/workflows/main.yaml",
+      ".github/workflows/upload-to-pypi.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "Copyright (C) Steven Myint"
+  },
+  "risk": {
+    "hits": [],
+    "scanned_files": 11,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-08-22|style: fix remaining ruff 0.16 lints (#368)"
+  ],
+  "key_files": [
+    "README.md",
+    "autoflake.py",
+    "test_autoflake.py",
+    "test_fuzz.py",
+    "pyproject.toml",
+    "LICENSE"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "autoflake.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "test_autoflake.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "test_fuzz.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "test_autoflake.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "autoflake.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "test_fuzz.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "test_autoflake.py",
+      "why": "测试样例"
+    }
+  ]
+}

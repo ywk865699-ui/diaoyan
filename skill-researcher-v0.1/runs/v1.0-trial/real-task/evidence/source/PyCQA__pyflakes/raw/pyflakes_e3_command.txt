@@ -1,0 +1,2 @@
+cd D:\Temp\sr_v1_task\clones\PyCQA__pyflakes
+python -m pyflakes D:\Temp\sr_publish\diaoyan\skill-researcher-v0.1\runs\v1.0-trial\real-task\evidence\source\PyCQA__pyflakes\raw\sample_unused.py

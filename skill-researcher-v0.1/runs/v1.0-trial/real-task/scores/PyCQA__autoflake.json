@@ -1,0 +1,106 @@
+{
+  "repo": "PyCQA/autoflake",
+  "commit": "8b019503c6fdb4e59df8293ec7d3115b4ebaec0b",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "weight": 3,
+      "met": true,
+      "evidence": "autoflake.py:563-610"
+    },
+    {
+      "id": "M2",
+      "weight": 3,
+      "met": false,
+      "evidence": ""
+    },
+    {
+      "id": "M3",
+      "weight": 3,
+      "met": true,
+      "evidence": "pyproject.toml:21-30"
+    },
+    {
+      "id": "M4",
+      "weight": 1,
+      "met": true,
+      "evidence": "autoflake.py:1177-1186"
+    },
+    {
+      "id": "M5",
+      "weight": 1,
+      "met": true,
+      "evidence": "LICENSE:1-5"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "raw": 8,
+      "level": "E2",
+      "reason": "CLI 能递归处理并修改文件，但不是自主调研代理；自动修复范围有限。",
+      "evidence": [
+        "autoflake.py:1177-1186",
+        "autoflake.py:1358-1390"
+      ]
+    },
+    {
+      "id": "D3",
+      "raw": 12,
+      "level": "E2",
+      "reason": "未使用 import 的过滤和修复逻辑可在单文件主实现中定位。",
+      "evidence": [
+        "autoflake.py:563-610"
+      ]
+    },
+    {
+      "id": "D4",
+      "raw": 10,
+      "level": "E2",
+      "reason": "源码证据明确；但没有运行输出，退出码语义只有代码阅读。",
+      "evidence": [
+        "autoflake.py:1358-1390",
+        "test_autoflake.py:50-60"
+      ]
+    },
+    {
+      "id": "D5",
+      "raw": 9,
+      "level": "E2",
+      "reason": "有 CLI 与测试源码，但本轮未安装依赖、未执行；不能称为已验证。",
+      "evidence": [
+        "pyproject.toml:21-30",
+        "test_autoflake.py:50-60"
+      ]
+    },
+    {
+      "id": "D6",
+      "raw": 8,
+      "level": "E2",
+      "reason": "仓库近期有提交；本轮未核对 issue 或发布节奏。",
+      "evidence": [
+        "facts.commit_date=2026-08-23"
+      ]
+    },
+    {
+      "id": "D7",
+      "raw": 8,
+      "level": "E2",
+      "reason": "纯 Python CLI、依赖 pyflakes；未在 WorkBuddy 内调用。",
+      "evidence": [
+        "pyproject.toml:21-30"
+      ]
+    },
+    {
+      "id": "D8",
+      "raw": 5,
+      "level": "E2",
+      "reason": "MIT 许可证；自动修改文件有风险，但工具提供 --check 模式。",
+      "evidence": [
+        "LICENSE:1-5",
+        "autoflake.py:1358-1390"
+      ]
+    }
+  ],
+  "notes": "自动修复是加分项，但 M2 未定义名称检查不满足；未执行，D5 保持 E2。"
+}

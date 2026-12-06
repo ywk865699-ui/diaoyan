@@ -1,0 +1,209 @@
+{
+  "repo": "PyCQA/flake8",
+  "url": "https://github.com/PyCQA/flake8",
+  "slug": "PyCQA__flake8",
+  "method": "git clone --depth 1",
+  "local_path": "D:\\Temp\\sr_publish\\diaoyan\\skill-researcher-v0.1\\runs\\v1.0-trial\\real-task\\evidence\\source\\PyCQA__flake8",
+  "commit": "1a50f8923b5aec2bef0f3e5ee84cf78ffc821fd5",
+  "commit_date": "2026-11-05T05:14:33+08:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": 3837,
+    "forks": 498,
+    "license": "NOASSERTION",
+    "pushed_at": "2026-11-04T21:14:35Z",
+    "archived": false,
+    "desc": "flake8 is a python tool that glues together pycodestyle, pyflakes, mccabe, and third-party plugins to check the style and quality of some python code.",
+    "type_guess": "unknown"
+  },
+  "tree": {
+    "file_count": 218,
+    "dir_count": 26,
+    "total_kb": 524.0,
+    "top_level": [
+      ".bandit.yml",
+      ".github",
+      ".gitignore",
+      ".mailmap",
+      ".pre-commit-config.yaml",
+      ".pre-commit-hooks.yaml",
+      ".pylintrc",
+      ".readthedocs.yaml",
+      "CONTRIBUTING.rst",
+      "CONTRIBUTORS.txt",
+      "LICENSE",
+      "README.rst",
+      "bin",
+      "dev-requirements.txt",
+      "docs",
+      "example-plugin",
+      "pytest.ini",
+      "setup.cfg",
+      "setup.py",
+      "src",
+      "tests",
+      "tox.ini"
+    ],
+    "loc_total": 10443,
+    "loc_by_ext": {
+      ".py": 9982,
+      ".yml": 155,
+      ".ini": 131,
+      ".cfg": 74,
+      ".yaml": 63,
+      ".txt": 33,
+      ".md": 5
+    }
+  },
+  "entry_points": [
+    {
+      "path": "setup.py",
+      "kind": "manifest"
+    },
+    {
+      "path": "setup.cfg",
+      "kind": "manifest"
+    },
+    {
+      "path": "example-plugin/setup.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "tests/conftest.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "setup.cfg",
+      "setup.py",
+      "example-plugin/setup.py"
+    ],
+    "python": [],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "tests/conftest.py",
+      "tests/__init__.py",
+      "tests/integration/test_aggregator.py",
+      "tests/integration/test_api_legacy.py",
+      "tests/integration/test_checker.py",
+      "tests/integration/test_main.py",
+      "tests/integration/test_plugins.py",
+      "tests/integration/__init__.py",
+      "tests/integration/plugins/test_pyflakes.py",
+      "tests/integration/subdir/aplugin.py",
+      "tests/integration/subdir/__init__.py",
+      "tests/unit/conftest.py",
+      "tests/unit/test_application.py",
+      "tests/unit/test_base_formatter.py",
+      "tests/unit/test_checker_manager.py",
+      "tests/unit/test_debug.py",
+      "tests/unit/test_decision_engine.py",
+      "tests/unit/test_defaults.py",
+      "tests/unit/test_discover_files.py",
+      "tests/unit/test_exceptions.py",
+      "tests/unit/test_filenameonly_formatter.py",
+      "tests/unit/test_file_checker.py",
+      "tests/unit/test_file_processor.py",
+      "tests/unit/test_legacy_api.py",
+      "tests/unit/test_main_options.py"
+    ],
+    "count": 39,
+    "ci": [
+      ".github/workflows/main.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "== Flake8 License (MIT) =="
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": ".bandit.yml",
+        "line": 4,
+        "snippet": "- B603  # Ignore warnings about calling subprocess.Popen without shell=True"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "tests/unit/test_exceptions.py",
+        "line": 32,
+        "snippet": "new_err = pickle.loads(pickle.dumps(err, protocol=proto))"
+      }
+    ],
+    "scanned_files": 94,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-11-04|Merge pull request #2072 from PyCQA/filenames-in-syntax-warnings"
+  ],
+  "key_files": [
+    "example-plugin/setup.py",
+    "tests/__init__.py",
+    "tests/conftest.py",
+    "setup.cfg",
+    "setup.py",
+    "LICENSE",
+    "tests/unit/plugins/finder_test.py",
+    "src/flake8/checker.py",
+    "src/flake8/processor.py",
+    "src/flake8/style_guide.py",
+    "tests/unit/test_file_processor.py"
+  ],
+  "read_priority": [
+    {
+      "path": "example-plugin/setup.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/conftest.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "tests/unit/plugins/finder_test.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/flake8/checker.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/flake8/processor.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "setup.cfg",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "setup.py",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "tests/conftest.py",
+      "why": "测试样例"
+    }
+  ]
+}

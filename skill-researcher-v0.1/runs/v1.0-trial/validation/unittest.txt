@@ -1,0 +1,31 @@
+cd D:\Temp\sr_publish\diaoyan\skill-researcher-v0.1\skill-researcher
+python -m unittest discover -s tests -v
+EXIT=0
+test_absolute_path_fails (test_evidence_guard.TestEvidenceGuard.test_absolute_path_fails) ... ok
+test_empty_reference_fails (test_evidence_guard.TestEvidenceGuard.test_empty_reference_fails) ... ok
+test_line_out_of_range_fails (test_evidence_guard.TestEvidenceGuard.test_line_out_of_range_fails) ... ok
+test_missing_directory_fails (test_evidence_guard.TestEvidenceGuard.test_missing_directory_fails) ... ok
+test_missing_file_fails (test_evidence_guard.TestEvidenceGuard.test_missing_file_fails) ... ok
+test_missing_local_path_fails_closed (test_evidence_guard.TestEvidenceGuard.test_missing_local_path_fails_closed) ... ok
+test_path_traversal_fails (test_evidence_guard.TestEvidenceGuard.test_path_traversal_fails) ... ok
+test_readme_cannot_be_runtime_evidence (test_evidence_guard.TestEvidenceGuard.test_readme_cannot_be_runtime_evidence) ... ok
+test_readme_explicit_run_log_rejected (test_evidence_guard.TestEvidenceGuard.test_readme_explicit_run_log_rejected) ... ok
+test_reverse_line_range_fails (test_evidence_guard.TestEvidenceGuard.test_reverse_line_range_fails) ... ok
+test_static_source_is_not_runtime (test_evidence_guard.TestEvidenceGuard.test_static_source_is_not_runtime) ... ok
+test_test_source_is_not_test_pass (test_evidence_guard.TestEvidenceGuard.test_test_source_is_not_test_pass) ... ok
+test_unreadable_file_fails (test_evidence_guard.TestEvidenceGuard.test_unreadable_file_fails) ... ok
+test_valid_e3_with_scoped_run_passes (test_evidence_guard.TestEvidenceGuard.test_valid_e3_with_scoped_run_passes) ... ok
+test_valid_file_and_line_passes (test_evidence_guard.TestEvidenceGuard.test_valid_file_and_line_passes) ... ok
+test_valid_multiline_passes (test_evidence_guard.TestEvidenceGuard.test_valid_multiline_passes) ... ok
+test_existing_candidate_only_gets_source (test_gh_search_expansion.TestDiscoveryExpansion.test_existing_candidate_only_gets_source) ... ok
+test_expansion_cap_is_ten (test_gh_search_expansion.TestDiscoveryExpansion.test_expansion_cap_is_ten) ... ok
+test_extract_links_dedupes_and_skips_reserved (test_gh_search_expansion.TestDiscoveryExpansion.test_extract_links_dedupes_and_skips_reserved) ... ok
+test_readme_org_and_manifest_sources (test_gh_search_expansion.TestDiscoveryExpansion.test_readme_org_and_manifest_sources) ... ok
+test_met_without_evidence_fails (test_scoring_guard.TestScoringGuard.test_met_without_evidence_fails) ... ok
+test_missing_evidence_file_fails (test_scoring_guard.TestScoringGuard.test_missing_evidence_file_fails) ... ok
+test_ok_path_produces_report (test_scoring_guard.TestScoringGuard.test_ok_path_produces_report) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 3.325s
+
+OK

@@ -1,0 +1,11 @@
+python scripts/score.py --run-dir D:\Temp\sr_publish\diaoyan\skill-researcher-v0.1\runs\v1.0-trial\real-task --no-db
+EXIT=0
+[warn] PyCQA__autoflake/D6: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.commit_date=2026-08-23'
+[ok] PyCQA/autoflake: raw=70.4 norm=70.4 verdict=C evidence_cov=100%
+[warn] PyCQA__flake8/D6: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.commit_date=2026-11-05'
+[ok] PyCQA/flake8: raw=79.0 norm=79.0 verdict=A evidence_cov=100%
+[warn] PyCQA__pyflakes/D6: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.commit_date=2026-10-29'
+[ok] PyCQA/pyflakes: raw=84.5 norm=84.5 verdict=A evidence_cov=100%
+
+[done] D:\Temp\sr_publish\diaoyan\skill-researcher-v0.1\runs\v1.0-trial\real-task\03_evaluation.md
+[done] D:\Temp\sr_publish\diaoyan\skill-researcher-v0.1\runs\v1.0-trial\real-task\03_ranking.md

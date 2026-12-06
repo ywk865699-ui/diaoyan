@@ -1,0 +1,107 @@
+{
+  "repo": "PyCQA/flake8",
+  "commit": "1a50f8923b5aec2bef0f3e5ee84cf78ffc821fd5",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "weight": 3,
+      "met": true,
+      "evidence": "src/flake8/plugins/pyflakes.py:70-90"
+    },
+    {
+      "id": "M2",
+      "weight": 3,
+      "met": true,
+      "evidence": "src/flake8/plugins/pyflakes.py:70-90"
+    },
+    {
+      "id": "M3",
+      "weight": 3,
+      "met": true,
+      "evidence": "setup.cfg:41-42"
+    },
+    {
+      "id": "M4",
+      "weight": 1,
+      "met": true,
+      "evidence": "src/flake8/discover_files.py:30-50"
+    },
+    {
+      "id": "M5",
+      "weight": 1,
+      "met": true,
+      "evidence": "LICENSE:1-5"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "raw": 10,
+      "level": "E2",
+      "reason": "通过插件组合 pyflakes + pycodestyle，并在 Application 中汇总结果；无自主动态研究，但执行链完整。",
+      "evidence": [
+        "src/flake8/main/cli.py:10-24",
+        "src/flake8/checker.py:482-500"
+      ]
+    },
+    {
+      "id": "D3",
+      "raw": 13,
+      "level": "E2",
+      "reason": "入口、插件适配和检查器均有明确源码位置。",
+      "evidence": [
+        "src/flake8/plugins/pyflakes.py:70-90",
+        "src/flake8/checker.py:482-500"
+      ]
+    },
+    {
+      "id": "D4",
+      "raw": 11,
+      "level": "E2",
+      "reason": "证据以源码为主；未执行，无法验证退出码和真实输出格式。",
+      "evidence": [
+        "src/flake8/main/cli.py:10-24",
+        "tests/integration/plugins/test_pyflakes.py:6-19"
+      ]
+    },
+    {
+      "id": "D5",
+      "raw": 10,
+      "level": "E2",
+      "reason": "有入口和集成测试源码，但本轮未安装依赖、未运行；不能称为已验证。",
+      "evidence": [
+        "src/flake8/main/cli.py:10-24",
+        "tests/integration/plugins/test_pyflakes.py:6-19"
+      ]
+    },
+    {
+      "id": "D6",
+      "raw": 8,
+      "level": "E2",
+      "reason": "仓库近期仍有提交；本轮未验证维护响应时间。",
+      "evidence": [
+        "facts.commit_date=2026-11-05"
+      ]
+    },
+    {
+      "id": "D7",
+      "raw": 8,
+      "level": "E2",
+      "reason": "纯 Python CLI，无强制 Docker；但依赖 pyflakes/pycodestyle，且未在 WorkBuddy 内实际调用。",
+      "evidence": [
+        "setup.cfg:30-43"
+      ]
+    },
+    {
+      "id": "D8",
+      "raw": 4,
+      "level": "E2",
+      "reason": "MIT 许可证；插件机制需要额外依赖，未做安全扫描。",
+      "evidence": [
+        "LICENSE:1-5",
+        "setup.cfg:30-43"
+      ]
+    }
+  ],
+  "notes": "只做源码审查，未安装依赖或执行；D5 不得升格为 E3。"
+}

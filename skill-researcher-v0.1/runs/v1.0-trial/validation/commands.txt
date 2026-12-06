@@ -1,0 +1,37 @@
+# V1.0 Trial 验证命令
+
+执行目录：`D:\Temp\sr_publish\diaoyan\skill-researcher-v0.1\skill-researcher`
+
+```powershell
+python scripts/validate_package.py .
+# exit 0；18/18 passed
+
+python -m unittest discover -s tests -v
+# exit 0；Ran 23 tests；OK
+
+$run = "D:\Temp\sr_publish\diaoyan\skill-researcher-v0.1\runs\v1.0-trial\real-task"
+python scripts/score.py --run-dir $run --no-db
+# exit 0；3 个候选，2 个 A / 1 个 C，生成 03_evaluation.md / 03_ranking.md
+```
+
+原始输出：
+
+- `validation/validate_package.txt`
+- `validation/unittest.txt`
+- `validation/score_real_task.txt`
+- `validation/workbuddy_index.txt`
+- `validation/install.txt`
+- `validation/installed_validate.txt`
+- `validation/installed_unittest.txt`
+
+安装目录：
+
+```text
+C:\Users\yan27\.workbuddy\skills\skill-researcher\
+```
+
+安装验证：源 28 个文件、目标 28 个文件，SHA-256 差异 0；`workbuddy.db` 的 `local_skills` 表能查到 `override_key=skill-researcher`。
+
+安装副本也执行了同一组自检和单元测试（`installed_validate.txt` / `installed_unittest.txt`），均 exit 0。
+
+未验证：WorkBuddy UI 内实际对话触发。

@@ -1,0 +1,106 @@
+{
+  "repo": "PyCQA/pyflakes",
+  "commit": "5324946c5d8602697f5df6d98ad162920b3e5d61",
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "未使用 import 由 checker.py 的 Importation/UnusedImport 逻辑报告",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pyflakes/checker.py:876-885"
+      ]
+    },
+    {
+      "id": "C2",
+      "claim": "未定义名称由 UndefinedName 报告",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pyflakes/checker.py:1110-1114"
+      ]
+    },
+    {
+      "id": "C3",
+      "claim": "pyflakes 提供 console_scripts 入口，指向 pyflakes.api:main",
+      "verdict": "Confirmed",
+      "evidence": [
+        "setup.py:14-17"
+      ]
+    },
+    {
+      "id": "C4",
+      "claim": "CLI 接受多个路径并递归检查",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pyflakes/api.py:115-135"
+      ]
+    },
+    {
+      "id": "C5",
+      "claim": "测试中存在 UnusedImport 场景",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pyflakes/test/test_imports.py:109-124"
+      ]
+    },
+    {
+      "id": "C6",
+      "claim": "仓库许可证为 MIT",
+      "verdict": "Confirmed",
+      "evidence": [
+        "LICENSE:1-5"
+      ]
+    }
+  ],
+  "files_read": [
+    {
+      "path": "pyflakes/api.py",
+      "lines": "1-185"
+    },
+    {
+      "path": "pyflakes/checker.py",
+      "lines": "700-900,1021-1116"
+    },
+    {
+      "path": "pyflakes/__main__.py",
+      "lines": "1-5"
+    },
+    {
+      "path": "setup.py",
+      "lines": "1-20"
+    },
+    {
+      "path": "pyflakes/test/test_imports.py",
+      "lines": "1-130"
+    },
+    {
+      "path": "LICENSE",
+      "lines": ""
+    },
+    {
+      "path": "raw/sample_unused.py",
+      "lines": "1-5"
+    },
+    {
+      "path": "raw/pyflakes_e3.txt",
+      "lines": "1-3"
+    },
+    {
+      "path": "raw/pyflakes_e3_command.txt",
+      "lines": "1-2"
+    }
+  ],
+  "verification": [
+    {
+      "id": "V1",
+      "what": "cd D:\\Temp\\sr_v1_task\\clones\\PyCQA__pyflakes; python -m pyflakes D:\\Temp\\sr_publish\\diaoyan\\skill-researcher-v0.1\\runs\\v1.0-trial\\real-task\\evidence\\source\\PyCQA__pyflakes\\raw\\sample_unused.py",
+      "exit": 1,
+      "scope": "local",
+      "output": "raw/pyflakes_e3.txt:1-3",
+      "note": "退出码 1 表示发现告警，不是测试失败；未运行完整 test suite。"
+    }
+  ],
+  "unverified": [
+    "未运行 pyflakes 完整测试套件，只运行最小样例。",
+    "未验证 Windows 下 stdin、编码和所有 argparse 边界。"
+  ]
+}

@@ -1,20 +1,20 @@
 # WorkBuddy 适配性参考
 
-本文记录**实测**得到的平台约束，以及本 Skill 为此做的取舍。数据采集时间：2026-12-05，环境：Windows 本机。
+本文记录**实测**得到的平台约束，以及本 Skill 为此做的取舍。数据采集时间：2026-12-06，环境：Windows 本机。
 
-## 一、Skill 文件规范（来源：本机已安装的 `skill-creator-for-work/SKILL.md`）
+## 一、Skill 文件规范（来源：本机已安装的 `skill-creator-for-work/SKILL.md` 与 WorkBuddy 配置）
 
 | 规范 | 要求 | 实测佐证 |
 |---|---|---|
-| 必需文件 | 每个 Skill 目录必须有 `SKILL.md` | 137 个已安装 Skill 目录 = 137 个 `SKILL.md`，全部命中 |
-| frontmatter | 只写 `name` + `description`；`description` 同时承担"做什么"和"何时触发" | 该文档第 335–345 行明确要求"不要包含其他字段"；少数已安装 Skill 额外带 `license`/`metadata`，属历史遗留，不效仿 |
-| 正文长度 | < 500 行；接近上限就拆到子文件 | 同上第 149 行 |
-| 渐进披露 | 元数据 → SKILL.md → 资源文件，三级加载；资源文件从 SKILL.md 一级链出 | 同上第 139–151 行 |
-| 资源目录 | 官方解剖为 `scripts/` `references/` `assets/`；**实测非标准目录同样可用** | 已安装 Skill 的顶层目录统计：references 84、scripts 41、assets 27、agents 22、tests 11、templates 1、scenes 4、sub-skills 2 |
-| 不该有 | README.md / CHANGELOG.md / INSTALLATION_GUIDE.md 等过程性文档 | 同上第 127–137 行（实测仍有 3 个 Skill 带 README.md，属个别情况） |
-| 安装位置 | `<环境>/workspace/.user_skills/<skill-name>/` | 本机 `…\agent_mode\workspace\.user_skills` 存在且为空；内置 Skill 在 `…\workspace\.skills` |
+| 必需文件 | 每个 Skill 目录必须有 `SKILL.md` | 检查时 WorkBuddy `~/.workbuddy/skills/` 有 24 个 Skill 目录；V1.0 安装后目标目录存在 `SKILL.md` |
+| frontmatter | 只写 `name` + `description`；`description` 同时承担"做什么"和"何时触发" | `skill-creator-for-work` 明确要求不要包含其他字段；本 Skill 遵守 |
+| 正文长度 | < 500 行；接近上限就拆到子文件 | `SKILL.md` 当前正文 187 行 |
+| 渐进披露 | 元数据 → SKILL.md → 资源文件，三级加载；资源文件从 SKILL.md 一级链出 | `SKILL.md` 已链接 `modules/`、`references/`、`templates/`；`validate_package.py` 会检查相对链接 |
+| 资源目录 | 官方解剖为 `scripts/` `references/` `assets/`；**实测非标准目录同样可用** | 已安装 Skill 的顶层目录统计包含 `tests/`、`templates/` 等非标准目录 |
+| 文档 | 官方建议不要过程性 README/CHANGELOG | V1.0 Trial 按用户产品化要求保留 `README.md` / `CHANGELOG.md`，仅作开发与安装说明；运行时触发仍只由 `SKILL.md` frontmatter 负责 |
+| 安装位置 | WorkBuddy 实际用户 Skill 根目录：`~/.workbuddy/skills/<skill-name>/` | `~/.workbuddy/settings.json` 的 file preset 明确列出 `~/.workbuddy/skills/`；agent workspace 的 `.user_skills/` 是另一个目录，不作为 WorkBuddy 安装证据 |
 
-**本 Skill 的取舍**：保留 `modules/` 与 `templates/` 两个非标准目录（有 20+ 已安装 Skill 使用非标准目录，实测可用），因为它们承担的是"方法论分册"和"产物模板"，混进 `references/` 会让渐进披露失效。不建 `README.md`、`CHANGELOG.md`。
+**本 Skill 的取舍**：保留 `modules/` 与 `templates/` 两个非标准目录，因为它们承担"方法论分册"和"产物模板"；`scripts/` 只放确定性脚本；`tests/` 随包发布，便于安装后复核。`README.md` 与 `CHANGELOG.md` 是 V1.0 Trial 的产品文档，不参与触发，也不改变 `SKILL.md` 的 frontmatter。
 
 ## 二、运行时能力（实测）
 

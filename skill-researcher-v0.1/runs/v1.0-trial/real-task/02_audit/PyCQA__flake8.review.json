@@ -1,0 +1,91 @@
+{
+  "repo": "PyCQA/flake8",
+  "commit": "1a50f8923b5aec2bef0f3e5ee84cf78ffc821fd5",
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "flake8 通过 flake8.plugins.pyflakes.FlakesChecker 复用 pyflakes 检查器",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/flake8/plugins/pyflakes.py:70-90",
+        "setup.cfg:40-43"
+      ]
+    },
+    {
+      "id": "C2",
+      "claim": "console_scripts 入口为 flake8 = flake8.main.cli:main",
+      "verdict": "Confirmed",
+      "evidence": [
+        "setup.cfg:41-42"
+      ]
+    },
+    {
+      "id": "C3",
+      "claim": "CLI main 创建 Application 并返回退出码",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/flake8/main/cli.py:10-24"
+      ]
+    },
+    {
+      "id": "C4",
+      "claim": "路径发现使用 os.walk 递归展开目录",
+      "verdict": "Confirmed",
+      "evidence": [
+        "src/flake8/discover_files.py:30-50"
+      ]
+    },
+    {
+      "id": "C5",
+      "claim": "集成测试包含 F821 未定义名称断言",
+      "verdict": "Confirmed",
+      "evidence": [
+        "tests/integration/plugins/test_pyflakes.py:6-19"
+      ]
+    },
+    {
+      "id": "C6",
+      "claim": "仓库许可证为 MIT",
+      "verdict": "Confirmed",
+      "evidence": [
+        "LICENSE:1-5"
+      ]
+    }
+  ],
+  "files_read": [
+    {
+      "path": "src/flake8/main/cli.py",
+      "lines": "1-19"
+    },
+    {
+      "path": "src/flake8/plugins/pyflakes.py",
+      "lines": "60-100"
+    },
+    {
+      "path": "src/flake8/checker.py",
+      "lines": "470-505"
+    },
+    {
+      "path": "src/flake8/discover_files.py",
+      "lines": "30-50"
+    },
+    {
+      "path": "setup.cfg",
+      "lines": "30-48"
+    },
+    {
+      "path": "tests/integration/plugins/test_pyflakes.py",
+      "lines": "1-19"
+    },
+    {
+      "path": "LICENSE",
+      "lines": ""
+    }
+  ],
+  "verification": [],
+  "unverified": [
+    "未安装 flake8 依赖，未执行 flake8 CLI。",
+    "未运行 flake8 测试；测试源码只能证明测试存在。",
+    "未检查插件生态和版本兼容性。"
+  ]
+}

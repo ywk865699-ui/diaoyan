@@ -1,0 +1,213 @@
+{
+  "repo": "PyCQA/pyflakes",
+  "url": "https://github.com/PyCQA/pyflakes",
+  "slug": "PyCQA__pyflakes",
+  "method": "git clone --depth 1",
+  "local_path": "D:\\Temp\\sr_publish\\diaoyan\\skill-researcher-v0.1\\runs\\v1.0-trial\\real-task\\evidence\\source\\PyCQA__pyflakes",
+  "commit": "5324946c5d8602697f5df6d98ad162920b3e5d61",
+  "commit_date": "2026-10-29T04:09:06+08:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": 1467,
+    "forks": 213,
+    "license": "MIT",
+    "pushed_at": "2026-10-28T20:10:20Z",
+    "archived": false,
+    "desc": "A simple program which checks Python source files for errors",
+    "type_guess": "unknown"
+  },
+  "tree": {
+    "file_count": 35,
+    "dir_count": 6,
+    "total_kb": 322.3,
+    "top_level": [
+      ".github",
+      ".gitignore",
+      "AUTHORS",
+      "LICENSE",
+      "MANIFEST.in",
+      "NEWS.rst",
+      "README.rst",
+      "bin",
+      "pyflakes",
+      "requirements-dev.txt",
+      "setup.cfg",
+      "setup.py",
+      "tox.ini"
+    ],
+    "loc_total": 10300,
+    "loc_by_ext": {
+      ".py": 10248,
+      ".yml": 21,
+      ".ini": 16,
+      ".cfg": 12,
+      ".txt": 3
+    }
+  },
+  "entry_points": [
+    {
+      "path": "setup.py",
+      "kind": "manifest"
+    },
+    {
+      "path": "setup.cfg",
+      "kind": "manifest"
+    },
+    {
+      "path": "pyflakes/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyflakes/__main__.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyflakes/api.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyflakes/checker.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyflakes/messages.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyflakes/reporter.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "requirements-dev.txt",
+      "setup.cfg",
+      "setup.py"
+    ],
+    "python": [],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "pyflakes/test/harness.py",
+      "pyflakes/test/test_api.py",
+      "pyflakes/test/test_builtin.py",
+      "pyflakes/test/test_code_segment.py",
+      "pyflakes/test/test_custom_builtins.py",
+      "pyflakes/test/test_dict.py",
+      "pyflakes/test/test_doctests.py",
+      "pyflakes/test/test_imports.py",
+      "pyflakes/test/test_is_literal.py",
+      "pyflakes/test/test_lazy_imports.py",
+      "pyflakes/test/test_match.py",
+      "pyflakes/test/test_other.py",
+      "pyflakes/test/test_type_annotations.py",
+      "pyflakes/test/test_undefined_names.py",
+      "pyflakes/test/__init__.py"
+    ],
+    "count": 15,
+    "ci": [
+      ".github/workflows/main.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "Copyright 2005-2011 Divmod, Inc."
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "pyflakes/test/test_imports.py",
+        "line": 695,
+        "snippet": "exec_stmt = 'exec(\"print(1)\", fu.bar)'"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "setup.py",
+        "line": 24,
+        "snippet": "return eval(line.split('=')[-1])"
+      }
+    ],
+    "scanned_files": 28,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-10-28|Release 4.1.0"
+  ],
+  "key_files": [
+    "pyflakes/__init__.py",
+    "pyflakes/__main__.py",
+    "pyflakes/api.py",
+    "pyflakes/checker.py",
+    "pyflakes/messages.py",
+    "pyflakes/reporter.py",
+    "requirements-dev.txt",
+    "setup.cfg",
+    "setup.py",
+    "LICENSE",
+    "pyflakes/test/test_other.py",
+    "pyflakes/test/test_imports.py"
+  ],
+  "read_priority": [
+    {
+      "path": "pyflakes/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyflakes/__main__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyflakes/api.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyflakes/checker.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyflakes/messages.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyflakes/reporter.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyflakes/checker.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyflakes/test/test_other.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyflakes/test/test_imports.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "setup.cfg",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "pyflakes/test/harness.py",
+      "why": "测试样例"
+    }
+  ]
+}

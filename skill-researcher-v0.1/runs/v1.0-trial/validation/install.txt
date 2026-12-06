@@ -1,0 +1,8 @@
+src=D:\Temp\sr_publish\diaoyan\skill-researcher-v0.1\skill-researcher
+dst=C:\Users\yan27\.workbuddy\skills\skill-researcher
+src_files=28
+dst_files=28
+diff=0
+dirs=database,modules,references,scripts,templates,tests
+backup=D:\Temp\sr_v1_task\backup\skill-researcher-installed-20261206-201817
+skill_dirs=25

@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-06T20:04:01+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "python unused imports linter cli stars:>=10 archived:false",
+      "at": "2026-12-06T20:04:01+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    },
+    {
+      "query": "pyflakes stars:>=10 archived:false",
+      "at": "2026-12-06T20:04:01+08:00",
+      "status": 200,
+      "total_count": 24,
+      "returned": 8,
+      "taken": 8
+    },
+    {
+      "query": "flake8 stars:>=10 archived:false",
+      "at": "2026-12-06T20:04:01+08:00",
+      "status": 200,
+      "total_count": 191,
+      "returned": 8,
+      "taken": 6
+    },
+    {
+      "query": "ruff python linter stars:>=10 archived:false",
+      "at": "2026-12-06T20:04:01+08:00",
+      "status": 200,
+      "total_count": 17,
+      "returned": 8,
+      "taken": 8
+    }
+  ],
+  "total_candidates": 22,
+  "added_this_run": 22,
+  "expansion": {
+    "enabled": false,
+    "seed_limit": 5,
+    "max_added": 10,
+    "added": 0,
+    "candidates": [],
+    "seeds": []
+  }
+}

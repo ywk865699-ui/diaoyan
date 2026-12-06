@@ -1,0 +1,8 @@
+[quota] search 10/10  core 21/60  token=no
+[ok] python unused imports linter cli stars:>=10 archived:false  total=0  returned=0  new=0
+[ok] pyflakes stars:>=10 archived:false  total=24  returned=8  new=8
+[ok] flake8 stars:>=10 archived:false  total=191  returned=8  new=6
+[ok] ruff python linter stars:>=10 archived:false  total=17  returned=8  new=8
+[done] candidates=22 (+22 search, +0 expansion) -> D:\Temp\sr_v1_task\search\01_candidates.jsonl
+[done] log -> D:\Temp\sr_v1_task\search\search_log.json
+[quota] remaining search 10/10

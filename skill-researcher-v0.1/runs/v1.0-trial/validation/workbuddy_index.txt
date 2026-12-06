@@ -1,0 +1,2 @@
+ROW=('C:\\Users\\yan27\\.workbuddy\\skills\\skill-researcher\\SKILL.md', 'skill-researcher', 'skill-researcher', 'userSettings', None, 0, 1796559572038)
+MATCHES=1

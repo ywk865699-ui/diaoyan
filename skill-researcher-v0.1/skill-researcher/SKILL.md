@@ -10,7 +10,7 @@ description: 证据型开源方案调研 Skill。从用户真实需求出发，�
 ## 五条不可让步的规则
 
 1. **README 不是证据。** README/官网/Star 数只能产生线索，不能产生结论。能力判断必须落到源码。
-2. **证据分级，不许升格。** 读过代码 ≠ 跑过代码。静态审查一律记为 `E2`，只有真的执行并捕获输出才算 `E3`。
+2. **证据分级，不许升格。** 读过代码 ≠ 跑过代码。静态审查一律记为 `E2`，只有真的执行并捕获输出才算 `E3`。README/文档声明只能到 `E1`；测试源码只能证明“测试存在”，不能证明“测试通过”；`E3` 必须带 `verification` 的 `exit` 与 `scope`（`local` / `workbuddy` / `target`），不能拿 README 或静态源码冒充。
 3. **分数受证据封顶。** 某维度的证据只到 `E1`，该维度最多拿 50% 分值；全项满分必须项项 `E3`（见 `references/scoring-rubric.md`）。
 4. **不虚构。** 不存在的仓库、没读到的文件、没跑通的命令、没测出的数字，一律写"未核实"。
 5. **用户反馈改的是标准和方向，不只是结论。** 否决理由要回写成评分口径或筛选门槛。
@@ -56,7 +56,7 @@ python -c "import urllib.request,json;print(json.load(urllib.request.urlopen(url
 
 读 `modules/github-discovery.md`。
 
-至少 4 组不同角度的查询（能力词 / 制品类型 / 生态聚合 / 代码级特征），记录查询语句、时间、结果数、筛选理由。不要只搜名字里带 "skill" 的仓库。用户点名或上一轮已确认的项目走**种子渠道**（直接按 `owner/name` 核实元数据入库），不要指望关键词能召回它们。
+至少 4 组不同角度的查询（能力词 / 制品类型 / 生态聚合 / 代码级特征），记录查询语句、时间、结果数、筛选理由。不要只搜名字里带 "skill" 的仓库。用户点名或上一轮已确认的项目走**种子渠道**（直接按 `owner/name` 核实元数据入库），不要指望关键词能召回它们。搜索后可用 `gh_search.py --expand` 做一跳扩展：读 seed README 的外部 GitHub 链接、同组织相关仓库、可选 manifest 依赖链接；扩展只增加候选，不短名单、不评分，单轮额外候选硬上限 10 个，并必须记录 `discovery_source` / `discovered_from` / `discovery_evidence`。
 检查点：候选 15–60 个、去重、每个都有"待验证问题"；明显不相关的已剔除并写明理由；深审预算 4–8 个（再多单轮上下文会紧张）。
 
 ### 阶段 3 · 源码审查 → `02_audit/<owner>__<repo>.facts.json` + `.review.json` + `02_source_audit.md`
@@ -71,7 +71,7 @@ python -c "import urllib.request,json;print(json.load(urllib.request.urlopen(url
 读 `modules/capability-evaluation.md` 与 `references/scoring-rubric.md`。
 
 先为每个仓库写 `scores/<owner>__<repo>.json`（判断），再由 `scripts/score.py` 合并 `audit/`（事实）计算总分与覆盖率。
-检查点：脚本校验通过（无证据引用、越级打分会被拒绝）；未验证能力数量已统计。
+检查点：脚本校验通过（文件不存在、行号越界/反向、路径穿越、空引用、README 冒充 E3 都会被拒绝）；未验证能力数量已统计。
 
 ### 阶段 5 · 横向比较与决策 → `04_recommendation.md`
 
@@ -123,12 +123,12 @@ Skill-Research/
 
 | 脚本 | 作用 | 典型调用 |
 |---|---|---|
-| `scripts/gh_search.py` | 按多组查询搜索仓库、去重、落 JSONL、报配额 | `python scripts/gh_search.py --query "..." --query "..." --out 01_candidates.jsonl` |
+| `scripts/gh_search.py` | 按多组查询搜索仓库、可选一跳扩展、去重、落 JSONL、报配额 | `python scripts/gh_search.py --query "..." --query "..." --out 01_candidates.jsonl --expand` |
 | `scripts/audit_repo.py` | 浅克隆 + 结构/依赖/许可证/风险模式扫描，产出事实 JSON | `python scripts/audit_repo.py --repo owner/name --workdir <tmp> --out-dir 02_audit` |
 | `scripts/score.py` | 校验证据引用、按证据封顶算分、算覆盖率、出排名 | `python scripts/score.py --run-dir <run>` |
 | `scripts/validate_package.py` | 自检本 Skill：frontmatter、链接、JSONL、脚本可执行 | `python scripts/validate_package.py .` |
 
-改动脚本后至少跑两项：`python scripts/validate_package.py .`（18 项）与 `python -m unittest discover -s tests`（3 条硬约束回归：证据文件缺失必须报错、空口命中必须报错、合法输入必须出报告）。
+改动脚本后至少跑两项：`python scripts/validate_package.py .`（18 项）与 `python -m unittest discover -s tests`（23 条回归：证据路径/行号/角色/E3 + 搜索扩展）。
 
 脚本只依赖 Python 标准库；不改网络代理、不装包、不执行仓库代码。
 

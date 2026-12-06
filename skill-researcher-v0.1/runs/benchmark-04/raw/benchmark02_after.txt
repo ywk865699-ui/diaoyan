@@ -1,0 +1,57 @@
+[warn] Future-House__paper-qa/D6: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] Future-House__paper-qa/D8: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[ok] Future-House/paper-qa: raw=62.5 norm=62.5 verdict=D evidence_cov=100%
+[warn] HiLab-git__PyMIC/D6: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] HiLab-git__PyMIC/D8: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[ok] HiLab-git/PyMIC: raw=57.8 norm=57.8 verdict=D evidence_cov=100%
+[warn] MIC-DKFZ__nnUNet/D6: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[ok] MIC-DKFZ/nnUNet: raw=68.8 norm=68.8 verdict=D evidence_cov=100%
+[warn] PrathamLearnsToCode__paper2code/D2: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] PrathamLearnsToCode__paper2code/D6: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] PrathamLearnsToCode__paper2code/D7: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] PrathamLearnsToCode__paper2code/D8: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[ok] PrathamLearnsToCode/paper2code: raw=56.0 norm=56.0 verdict=D evidence_cov=100%
+[warn] Project-MONAI__MONAI/D6: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] Project-MONAI__MONAI/D8: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[ok] Project-MONAI/MONAI: raw=76.8 norm=76.8 verdict=C evidence_cov=100%
+[warn] SamuelSchmidgall__AgentLaboratory/D5: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] SamuelSchmidgall__AgentLaboratory/D6: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[ok] SamuelSchmidgall/AgentLaboratory: raw=41.8 norm=41.8 verdict=D evidence_cov=100%
+[warn] hydra-ecosystem__hydra/D6: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] hydra-ecosystem__hydra/D8: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[ok] hydra-ecosystem/hydra: raw=71.0 norm=71.0 verdict=D evidence_cov=100%
+[warn] mlflow__mlflow/D6: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] mlflow__mlflow/D8: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[ok] mlflow/mlflow: raw=66.8 norm=66.8 verdict=D evidence_cov=100%
+[warn] trapoom555__claude-paperloom/D2: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] trapoom555__claude-paperloom/D5: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] trapoom555__claude-paperloom/D6: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] trapoom555__claude-paperloom/D7: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] trapoom555__claude-paperloom/D8: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[ok] trapoom555/claude-paperloom: raw=52.0 norm=52.0 verdict=D evidence_cov=80%
+[warn] xihaian251__experiment-doctor/D6: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] xihaian251__experiment-doctor/D8: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[ok] xihaian251/experiment-doctor: raw=69.8 norm=69.8 verdict=D evidence_cov=100%
+[warn] xihaian251__paper-doctor/D6: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] xihaian251__paper-doctor/D8: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[ok] xihaian251/paper-doctor: raw=64.0 norm=64.0 verdict=D evidence_cov=100%
+[warn] xihaian251__result-doctor/D6: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[warn] xihaian251__result-doctor/D8: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核
+[ok] xihaian251/result-doctor: raw=67.2 norm=67.2 verdict=D evidence_cov=100%
+
+=== 校验失败，未生成报告 ===
+ - HiLab-git__PyMIC/D5: 证据文件不存在或不是普通文件 -> tests/__init__.py
+ - hydra-ecosystem__hydra/D5: E3 缺少带 scope/exit 的实际运行或测试记录；静态审查最多 E2
+ - hydra-ecosystem__hydra/D7: E3 缺少带 scope/exit 的实际运行或测试记录；静态审查最多 E2
+ - mlflow__mlflow/D8: 证据文件不存在或不是普通文件 -> LICENSE
+ - xihaian251__experiment-doctor/D5: README/文档声明只能到 E1，不能支撑 E3 运行验证
+ - xihaian251__experiment-doctor/D5: E3 缺少带 scope/exit 的实际运行或测试记录；静态审查最多 E2
+ - xihaian251__experiment-doctor/D7: E3 缺少带 scope/exit 的实际运行或测试记录；静态审查最多 E2
+ - xihaian251__paper-doctor/D5: README/文档声明只能到 E1，不能支撑 E3 运行验证
+ - xihaian251__paper-doctor/D5: E3 缺少带 scope/exit 的实际运行或测试记录；静态审查最多 E2
+ - xihaian251__paper-doctor/D7: E3 缺少带 scope/exit 的实际运行或测试记录；静态审查最多 E2
+ - xihaian251__result-doctor/D5: README/文档声明只能到 E1，不能支撑 E3 运行验证
+ - xihaian251__result-doctor/D5: E3 缺少带 scope/exit 的实际运行或测试记录；静态审查最多 E2
+ - xihaian251__result-doctor/D7: E3 缺少带 scope/exit 的实际运行或测试记录；静态审查最多 E2
+
+共 13 处。请修正证据或分数后重跑；不要修改脚本迁就结论。

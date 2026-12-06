@@ -1,0 +1,20 @@
+[PASS] 存在 SKILL.md
+[PASS] 存在 modules
+[PASS] 存在 references
+[PASS] 存在 templates
+[PASS] 存在 scripts
+[PASS] 存在 database
+[PASS] frontmatter 有 name
+[PASS] frontmatter 有 description
+[PASS] description 足够长以承担触发
+[PASS] frontmatter 仅含 name/description（多余：[]）
+[PASS] name 为 kebab-case（skill-researcher）
+[PASS] SKILL.md 正文 150 行 < 500
+[PASS] name 与目录名一致
+[PASS] Markdown 相对链接全部可解析
+[PASS] database/*.jsonl 每行均为合法 JSON
+[PASS] scripts 下有 4 个脚本
+[PASS] 脚本可编译
+[PASS] 脚本 --help 可执行
+
+18/18 passed -> D:\Temp\sr_publish\diaoyan\skill-researcher-v0.1\skill-researcher

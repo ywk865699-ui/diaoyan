@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-06T19:39:02+08:00",
+  "has_token": false,
+  "queries": [],
+  "total_candidates": 79,
+  "added_this_run": 0,
+  "expansion": {
+    "enabled": true,
+    "seed_limit": 5,
+    "max_added": 10,
+    "added": 6,
+    "candidates": [
+      "rpatrik96/hallmark",
+      "liamdugan/raid",
+      "harshaneel/humanize",
+      "distil-labs/distil-ai-slop-detector",
+      "ahans30/Binoculars",
+      "baoguangsheng/fast-detect-gpt"
+    ],
+    "seeds": [
+      {
+        "seed": "tobiasosDev/citecheck",
+        "readme": "README.md",
+        "readme_links": 1,
+        "org_repos": 32,
+        "manifest_links": 1,
+        "added": 0
+      },
+      {
+        "seed": "amos689/paper-preflight",
+        "readme": "README.md",
+        "readme_links": 2,
+        "org_repos": 30,
+        "manifest_links": 1,
+        "added": 1
+      },
+      {
+        "seed": "markrussinovich/refchecker",
+        "readme": "README.md",
+        "readme_links": 6,
+        "org_repos": 38,
+        "manifest_links": 1,
+        "added": 5
+      },
+      {
+        "seed": "merfanian/Bibtex-Verifier",
+        "readme": "README.md",
+        "readme_links": 1,
+        "org_repos": 20,
+        "manifest_links": 0,
+        "added": 0
+      },
+      {
+        "seed": "thinkwee/BibGuard",
+        "readme": "README.md",
+        "readme_links": 0,
+        "org_repos": 48,
+        "manifest_links": 0,
+        "added": 0
+      }
+    ]
+  }
+}

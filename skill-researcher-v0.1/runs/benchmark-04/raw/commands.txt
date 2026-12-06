@@ -1,0 +1,37 @@
+# 本轮实际执行的验证命令
+
+工作目录：`skill-researcher-v0.1/skill-researcher`
+
+```powershell
+python -m unittest discover -s tests -v
+# exit=0，22 tests OK，原始输出 raw/unit_tests.txt
+
+python scripts/validate_package.py .
+# exit=0，18/18 passed，原始输出 raw/validate_package.txt
+```
+
+兼容性复核（在 `D:\Temp\bench04_final_benchmark-01`、`D:\Temp\bench04_final_benchmark-02` 两个临时副本上执行；未修改仓库历史目录）：
+
+```powershell
+python scripts/score.py --run-dir D:\Temp\bench04_final_benchmark-01 --no-db
+# exit=0，原始输出 raw/benchmark01_after.txt
+
+python scripts/score.py --run-dir D:\Temp\bench04_final_benchmark-02 --no-db
+# exit=1，13 处历史证据问题，原始输出 raw/benchmark02_after.txt
+```
+
+真实搜索扩展回归：
+
+```powershell
+python scripts/gh_search.py `
+  --expand-from D:\Temp\bench03_expansion_manifest\seeds.jsonl `
+  --out D:\Temp\bench03_expansion_manifest\candidates.jsonl `
+  --expand-seeds 5 --expand-max 10 --expand-manifests `
+  --log D:\Temp\bench03_expansion_manifest\search_log.json
+# exit=0
+# [expand] seeds=5 added=6 (hard cap 10)
+# [done] candidates=79 (+0 search, +6 expansion)
+# 原始输出 raw/expansion_run.txt；来源日志 raw/expansion_search_log.json
+```
+
+说明：扩展回归的 73 条底稿来自 Benchmark-03 的只读 `raw/s2_keyword_expansion.jsonl`；输出写入独立临时目录，未覆盖历史文件。

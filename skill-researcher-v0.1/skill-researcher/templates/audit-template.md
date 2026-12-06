@@ -29,9 +29,9 @@
 
 **主张台账**
 
-| # | 宣传主张 | 裁决 | 证据 | 备注 |
-|---|---|---|---|---|
-| C1 |  | Confirmed/Partial/Contradicted/Absent/Unverified | `path:line` |  |
+| # | 宣传主张 | 裁决 | 证据 | 证据角色 | 备注 |
+|---|---|---|---|---|---|
+| C1 |  | Confirmed/Partial/Contradicted/Absent/Unverified | `path:line` | source/readme/test_source/run_log |  |
 
 **依赖与运行要求**
 {{需要什么运行时、是否要 Key、是否要容器/GPU}}
@@ -53,6 +53,6 @@
 
 ## 4. 执行记录
 
-| 仓库 | 命令 | 退出码 | 输出摘要 | 判定 |
-|---|---|---|---|---|
-|  |  |  |  |  |
+| 仓库 | 命令 | 退出码 | 输出摘要 | 运行范围 | 判定 |
+|---|---|---|---|---|---|
+|  |  |  |  | local/workbuddy/target |  |

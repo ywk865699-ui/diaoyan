@@ -32,6 +32,18 @@ cap = { E0: 0.20, E1: 0.50, E2: 0.90, E3: 1.00 }
 - 想要 100%，必须 `E3`：真的执行了入口，捕获了退出码与输出，并说明输入是什么。
 - 封顶不是惩罚，是把"不知道"如实折算成分数。
 
+### 2.1 证据角色（不改变 E0–E3 定义）
+
+| 角色 | 典型引用 | 最高等级 |
+|---|---|---|
+| `readme` | `README.md:1-80`、`docs/*.md` | `E1` |
+| `source` | `src/core.py:41-88` | `E2` |
+| `config` | `pyproject.toml:1-40` | `E2` |
+| `test_source` | `tests/test_core.py:1-40` | `E2`（存在 ≠ 通过） |
+| `run_log` / `test_output` / `workbuddy_output` | `raw/run.log:1-20`、测试输出、WorkBuddy 输出 | `E3` |
+
+`E3` 维度必须引用 `review.json` 中带 `id`、`exit`、`scope`（`local` / `workbuddy` / `target`）的 `verification` 记录，并在维度里写 `verification_scope` 与 `verification_ids`。README、静态源码、测试文件存在都不构成 `E3`；`score.py` 会拒绝并降级。
+
 ## 三、档位锚点（每个维度通用）
 
 | 占比 | 含义 | 典型证据 |

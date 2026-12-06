@@ -1,0 +1,36 @@
+[warn] The-PR-Agent__pr-agent/S2: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.tests.present=true'
+[warn] The-PR-Agent__pr-agent/S3: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.license.spdx_guess=MIT; facts.commit_date=2026-12-05'
+[warn] The-PR-Agent__pr-agent/D5: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.tests.present=true'
+[warn] The-PR-Agent__pr-agent/D6: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.commit_date=2026-12-05'
+[warn] The-PR-Agent__pr-agent/C8: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.file_count=831'
+[ok] The-PR-Agent/pr-agent: raw=66.5 norm=66.5 verdict=D evidence_cov=100%
+[warn] alibaba__open-code-review/S2: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.tests.present=true'
+[warn] alibaba__open-code-review/S3: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.license.spdx_guess=Apache-2.0; facts.commit_date=2026-12-04'
+[warn] alibaba__open-code-review/D5: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.tests.present=true'
+[warn] alibaba__open-code-review/D6: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.commit_date=2026-12-04'
+[ok] alibaba/open-code-review: raw=74.6 norm=74.6 verdict=D evidence_cov=88%
+[warn] assafelovic__gpt-researcher/S3: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.license.spdx_guess=Apache-2.0; facts.commit_date=2026-11-28'
+[warn] assafelovic__gpt-researcher/D5: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.tests.present=true'
+[warn] assafelovic__gpt-researcher/D6: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.commit_date=2026-11-28'
+[ok] assafelovic/gpt-researcher: raw=62.6 norm=62.6 verdict=D evidence_cov=88%
+[warn] github__github-mcp-server/S3: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.license.spdx_guess=MIT; facts.commit_date=2026-12-04'
+[warn] github__github-mcp-server/D5: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.tests.present=true'
+[warn] github__github-mcp-server/D6: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.commit_date=2026-12-04'
+[ok] github/github-mcp-server: raw=60.0 norm=60.0 verdict=D evidence_cov=88%
+[warn] langchain-ai__langgraph/S3: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.license.spdx_guess=MIT; facts.commit_date=2026-12-04'
+[warn] langchain-ai__langgraph/D5: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.tests.present=true'
+[warn] langchain-ai__langgraph/D6: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.commit_date=2026-12-04'
+[ok] langchain-ai/langgraph: raw=65.5 norm=65.5 verdict=D evidence_cov=83%
+[warn] stanford-oval__storm/S3: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.license.spdx_guess=MIT; facts.commit_date=2025-09-30'
+[warn] stanford-oval__storm/D5: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.tests.present=false'
+[warn] stanford-oval__storm/D6: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.commit_date=2025-09-30'
+[warn] stanford-oval__storm/C8: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.tests.present=false'
+[ok] stanford-oval/storm: raw=52.9 norm=52.9 verdict=D evidence_cov=100%
+[warn] yusufkaraaslan__Skill_Seekers/S3: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.license.spdx_guess=MIT; facts.commit_date=2026-11-27'
+[warn] yusufkaraaslan__Skill_Seekers/D5: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.tests.present=true'
+[warn] yusufkaraaslan__Skill_Seekers/D6: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.commit_date=2026-11-27'
+[warn] yusufkaraaslan__Skill_Seekers/C5: facts.* 是机器事实引用，不是文件行号证据 -> 'facts.file_count=3152'
+[ok] yusufkaraaslan/Skill_Seekers: raw=52.1 norm=52.1 verdict=D evidence_cov=83%
+
+[done] D:\Temp\bench04_final3_benchmark-01\03_evaluation.md
+[done] D:\Temp\bench04_final3_benchmark-01\03_ranking.md

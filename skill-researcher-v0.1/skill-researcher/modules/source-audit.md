@@ -59,6 +59,20 @@ python scripts/audit_repo.py --repo owner/name --workdir "$env:TEMP\sr" --out-di
 `Absent` 必须附搜索证据：`"searched": "grep -ri 'batch' src/ → 仅命中日志文案"`。
 一条主张最多算一条证据；不要把同一个文件的不同行拆成多条来"充实"证据量。
 
+### 4.1 证据角色与运行范围
+
+`score.py` 会校验每条证据的文件存在性、行号范围和路径穿越，并按角色限制等级：
+
+| 角色 | 写法 | 最高等级 | 说明 |
+|---|---|---|---|
+| `readme` | `README.md:1-80` 或显式 `{"ref":"README.md:1-80","role":"readme"}` | `E1` | README/文档只能证明“它声称什么” |
+| `source` | `src/core.py:41-88` | `E2` | 源码确认能力实现 |
+| `config` | `pyproject.toml:1-40` | `E2` | 依赖/配置 |
+| `test_source` | `tests/test_core.py:1-40` | `E2` | 只证明测试代码存在，不证明测试通过 |
+| `run_log` / `test_output` / `workbuddy_output` | `raw/run.log:1-20` | `E3` | 真实执行/测试/WorkBuddy 输出；需配合 `verification` |
+
+`review.json` 的 `verification` 每条必须有 `id`、`what`、`command`、`exit`、`output_excerpt`、`scope`（`local` / `workbuddy` / `target`）和可选 `kind`（`run` / `test` / `probe`）。`scores/*.json` 中声明 `E3` 的维度要写 `verification_scope` 与 `verification_ids`；没有带 `scope` + `exit` 的运行记录，`score.py` 会拒绝 `E3` 或降级。
+
 ## 五、什么时候真的去跑（E3）
 
 静态审查拿不到的三件事：**能不能装上、跑起来会不会崩、输出是不是它说的样子**。所以只要满足以下全部条件，就应该跑一次最小验证：
@@ -71,7 +85,7 @@ python scripts/audit_repo.py --repo owner/name --workdir "$env:TEMP\sr" --out-di
 
 1. 先说明将运行什么命令、预期副作用，再执行；
 2. 只在临时目录跑，输入用仓库自带样例或你自造的最小样例；
-3. 记录**命令 + 退出码 + 关键输出片段**，写进 `review.json` 的 `verification`；
+3. 记录**命令 + 退出码 + 关键输出片段 + 运行范围**，写进 `review.json` 的 `verification`；范围只能写 `local`（本机）、`workbuddy`（WorkBuddy 环境）或 `target`（目标环境），不能笼统写“实机验证”；
 4. 仓库里的脚本视为不可信代码，先读后跑；有网络上传、删文件、改系统配置的行为，一律不跑；
 5. 跑失败也是证据：记 `exit_code` 与报错首行，判 `Contradicted` 或降级，不要"再试几次直到成功"然后隐去失败。
 
@@ -103,7 +117,8 @@ python scripts/audit_repo.py --repo owner/name --workdir "$env:TEMP\sr" --out-di
   ],
   "claims": [ {"id": "C1", "claim": "...", "verdict": "Confirmed", "evidence": ["path:41-58"], "note": "..."} ],
   "verification": [
-    {"what": "python scripts/x.py --help", "exit": 0, "output_excerpt": "usage: ..."}
+    {"id": "V1", "what": "python scripts/x.py --help", "command": "python scripts/x.py --help",
+     "exit": 0, "output_excerpt": "usage: ...", "scope": "local", "kind": "run"}
   ],
   "risk_disposition": [
     {"pattern": "subprocess shell=True", "file": "x.py:88", "judgement": "正常用途：仅拼装固定参数"}

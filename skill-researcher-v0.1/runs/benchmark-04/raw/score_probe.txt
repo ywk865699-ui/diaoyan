@@ -1,0 +1,23 @@
+== 旧版 root=None（原 fail-open）==
+越界行号       'src/cli.ts:99999'               => True errors=0
+不存在目录      'no/such/dir/cli.ts:1'           => True errors=0
+合法多行       'src/quick-check.ts:10-20'       => True errors=0
+README 越界  'README.md:9999'                 => True errors=0
+路径穿越       '../secret.txt:1'                => True errors=0
+空引用        ''                               => True errors=0
+
+== 旧版 root=repo（只查文件，不查行号）==
+越界行号       'src/cli.ts:99999'               => True errors=0
+不存在目录      'no/such/dir/cli.ts:1'           => True errors=0
+合法多行       'src/quick-check.ts:10-20'       => True errors=0
+README 越界  'README.md:9999'                 => True errors=0
+路径穿越       '../secret.txt:1'                => False errors=1
+空引用        ''                               => True errors=1
+
+== 新版 root=repo（文件 + 行号 + 穿越 + 空引用）==
+越界行号       'src/cli.ts:99999'               => False probe: 行号越界：文件共 10 行，引用 99999-99999 -> 'src/cli.ts:99999'
+不存在目录      'no/such/dir/cli.ts:1'           => False probe: 证据文件不存在或不是普通文件 -> no/such/dir/cli.ts
+合法多行       'src/quick-check.ts:10-20'       => True
+README 越界  'README.md:9999'                 => False probe: 行号越界：文件共 3 行，引用 9999-9999 -> 'README.md:9999'
+路径穿越       '../secret.txt:1'                => False probe: 路径穿越被拒绝 -> ../secret.txt
+空引用        ''                               => False probe: 空引用或不是可校验的文件引用 -> ''

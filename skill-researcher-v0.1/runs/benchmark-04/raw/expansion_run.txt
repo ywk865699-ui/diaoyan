@@ -1,0 +1,5 @@
+[quota] search 10/10  core 36/60  token=no
+[expand] seeds=5 added=6 (hard cap 10)
+[done] candidates=79 (+0 search, +6 expansion) -> D:\Temp\bench03_expansion_manifest\candidates.jsonl
+[done] log -> D:\Temp\bench03_expansion_manifest\search_log.json
+[quota] remaining search 10/10

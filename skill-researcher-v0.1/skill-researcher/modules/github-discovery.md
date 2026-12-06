@@ -18,6 +18,30 @@
 - **反向依赖**：找到 1 个相关项目后，看它的 fork / used-by / 相似仓库。
 - **论文实现**：如果需求里有具体方法名，搜 `paper title + github` 或仓库 README 里的 arXiv 号。
 
+### 1.1 一跳扩展（轻量、可选）
+
+搜索得到有价值 seed 后，用同一条流程做一次一跳扩展，不要新建搜索系统：
+
+```powershell
+python scripts/gh_search.py `
+  --expand-from 01_candidates.jsonl `
+  --out 01_candidates.jsonl `
+  --expand-seeds 5 --expand-max 10
+```
+
+扩展来源只允许三类：
+
+1. seed README 中指向 GitHub 仓库的外部链接（记录 `README.md:行号`）；
+2. seed 所属 GitHub 组织的相关仓库（按名称/描述/topic 与 seed 共享关键词过滤，避免把同组织无关仓库全量倒入）；
+3. 可选：`pyproject.toml` / `package.json` / `requirements.txt` 中的 GitHub 链接（加 `--expand-manifests`）。
+
+规则：
+
+- 单轮最多额外增加 **10** 个候选；硬上限在脚本内执行，不靠人工计数。
+- 每个候选写 `discovery_source`、`discovery_sources`、`discovered_from`、`discovery_evidence`；重复命中只补来源，不重复计数。
+- 扩展结果只是候选，**不进入短名单、不自动评分**，仍走原有硬门槛、源码审查和 D1–D8。
+- 扩展发现不了就写“无”，不要为了凑数保留无关仓库；如果 GitHub 无 token 导致 code search 401，明确记录限制，不要声称已做代码搜索。
+
 ## 二、查询语法速查（GitHub 仓库搜索）
 
 ```text
@@ -82,6 +106,8 @@ python scripts/gh_search.py `
 | `match_prelim` | `high/medium/low`，初判，允许后续被推翻 |
 | `open_questions` | 待验证问题，2–3 条，直接变成模块 3 的审查清单 |
 | `query` / `fetched_at` | 来源与时间，保证可复现 |
+| `discovery_source` / `discovery_sources` | 首次/全部发现来源；搜索写 `search:<query>`，扩展写 `readme_link:<seed>`、`org:<owner>` 或 `manifest:<file>:<seed>` |
+| `discovered_from` / `discovery_evidence` | 扩展来源的 seed 与证据位置（如 `README.md:243`）；普通搜索为空 |
 
 ## 六、去重与配额分配
 

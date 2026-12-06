@@ -40,6 +40,40 @@ CAP = {"E0": 0.20, "E1": 0.50, "E2": 0.90, "E3": 1.00}
 LEVEL_ORDER = ["E0", "E1", "E2", "E3"]
 CONF = {"E0": "none", "E1": "low", "E2": "medium", "E3": "high"}
 
+# 证据角色决定“这条引用最多能证明到哪一级”。角色可以由 evidence 字符串推断，
+# 也可以写成 {"ref": "src/x.py:10-20", "role": "source"} 显式标注。
+EVIDENCE_ROLE_MAX = {
+    "readme": "E1",
+    "source": "E2",
+    "config": "E2",
+    "test_source": "E2",
+    "run_log": "E3",
+    "test_output": "E3",
+    "workbuddy_output": "E3",
+}
+EVIDENCE_ROLE_LABEL = {
+    "readme": "README/文档声明",
+    "source": "源码",
+    "config": "配置/依赖",
+    "test_source": "测试源码",
+    "run_log": "运行日志",
+    "test_output": "测试输出",
+    "workbuddy_output": "WorkBuddy 实测输出",
+}
+E3_ROLES = {"run_log", "test_output", "workbuddy_output"}
+VERIFICATION_SCOPES = {"local", "workbuddy", "target"}
+SOURCE_EXT = (
+    "py|md|json|jsonl|toml|sh|ps1|js|mjs|cjs|ts|tsx|jsx|txt|yml|yaml|cfg|ini|"
+    "go|rs|java|kt|kts|c|cc|cpp|h|hpp|cs|rb|php|vue|svelte|sql|html|htm|css|"
+    "scss|sass|less|xml|ipynb|r|jl|bat|cmd|lock|gradle|proto|lua|swift|m|mm|"
+    "pl|ex|exs|dart|scala|clj|cljs|fs|fsx|vb|asm|s|v|sv|vhd|vhdl|tex|bib|ris|"
+    "csv|tsv|mod|sum|mk|dockerfile"
+)
+SPECIAL_FILES = {
+    "dockerfile", "makefile", "license", "licence", "notice", "copying",
+    "gemfile", "rakefile", "procfile", "vagrantfile", "jenkinsfile",
+}
+
 
 def load_json(path: str) -> dict | None:
     try:
@@ -50,55 +84,282 @@ def load_json(path: str) -> dict | None:
 
 
 def norm_path(p: str) -> str:
-    return p.replace("\\", "/").lstrip("./")
+    """Normalize a repo-relative path without destroying '..' (for traversal checks)."""
+    p = p.replace("\\", "/").strip()
+    while p.startswith("./"):
+        p = p[2:]
+    return p
 
 
 def strip_ref(ref: str) -> tuple[str, str] | None:
-    """'path/to.py:12-34 more prose' -> ('path/to.py','12-34'); non-file refs -> None."""
-    ref = ref.strip().strip("`")
+    """'path/to.py:12-34 more prose' -> ('path/to.py','12-34'); non-file refs -> None.
+
+    Only explicit file-like references are accepted. Free prose such as
+    "测试未执行" is not silently treated as a file path.
+    """
+    ref = str(ref or "").strip().strip("`").strip()
+    if not ref:
+        return None
     low = ref.lower()
     if low.startswith(("facts.", "verification", "null", "n/a", "-")) or "://" in ref:
         return None
-    m = re.match(r"^([^:：\s]+)[:：](\d+(?:-\d+)?)", ref)
+    m = re.match(
+        r"^(?P<path>.+?)[:：](?P<lines>\d+(?:-\d+)?(?:\s*,\s*\d+(?:-\d+)?)*)(?=\s|$|（|\()",
+        ref,
+    )
     if m:
-        return norm_path(m.group(1)), m.group(2)
-    m2 = re.match(r"^([A-Za-z0-9_./\\-]+\.(?:py|md|json|jsonl|toml|sh|ps1|js|ts|txt|yml|yaml|cfg|ini))", ref)
+        return norm_path(m.group("path")), m.group("lines")
+    m2 = re.match(rf"^(?P<path>[^\s]+\.(?:{SOURCE_EXT}))(?=\s|$)", ref, re.IGNORECASE)
     if m2:
-        return norm_path(m2.group(1)), ""
-    if "/" in ref or "." in ref:
-        return norm_path(ref.split()[0]), ""
+        return norm_path(m2.group("path")), ""
+    token = ref.split()[0]
+    if os.path.basename(token).lower() in SPECIAL_FILES:
+        return norm_path(token), ""
     return None
 
 
+def infer_evidence_role(path: str) -> str:
+    """Infer a conservative role from the file path. Explicit role still wins."""
+    low = path.lower().replace("\\", "/")
+    base = low.split("/")[-1]
+    if (
+        low.startswith(("docs/", "doc/"))
+        or base.startswith(("readme", "changelog", "contributing", "license",
+                            "licence", "notice", "copying", "skill.md",
+                            "agents.md", "claude.md"))
+        or base in ("license", "licence", "notice", "copying")
+    ):
+        return "readme"
+    if (
+        low.startswith(("tests/", "test/", "spec/", "__tests__/"))
+        or "/tests/" in "/" + low
+        or re.search(r"(^|/)(test_.*\.py|.*_test\.py|.*\.(test|spec)\.[^.]+)$", low)
+    ):
+        return "test_source"
+    if base.endswith((".log", ".out")) or low.startswith(("logs/", "raw/")):
+        return "run_log"
+    return "source"
+
+
+def parse_evidence(item: object) -> tuple[str, str, str] | None:
+    """Return (path, lines, role) from a string or an explicit evidence object."""
+    role = ""
+    if isinstance(item, dict):
+        role = str(item.get("role") or item.get("evidence_role") or item.get("kind") or "").strip().lower()
+        if item.get("ref"):
+            ref = str(item["ref"])
+        elif item.get("path"):
+            ref = str(item["path"])
+            if item.get("lines"):
+                ref += ":" + str(item["lines"])
+        else:
+            return None
+    else:
+        ref = str(item or "")
+    parsed = strip_ref(ref)
+    if parsed is None:
+        return None
+    path, lines = parsed
+    if not role:
+        role = infer_evidence_role(path)
+    return path, lines, role
+
+
+def role_ceiling(roles: list[str]) -> str:
+    """Highest evidence level that a set of static evidence roles can support."""
+    if not roles:
+        return "E0"
+    rank = max(LEVEL_ORDER.index(EVIDENCE_ROLE_MAX.get(r, "E0")) for r in roles)
+    return LEVEL_ORDER[rank]
+
+
+def level_min(a: str, b: str) -> str:
+    return a if LEVEL_ORDER.index(a) <= LEVEL_ORDER.index(b) else b
+
+
 class Checker:
-    def __init__(self, root: str | None):
-        self.root = root
+    def __init__(self, root: str | None, facts: dict | None = None):
+        self.root = os.path.realpath(root) if root else None
+        self.facts = facts or {}
         self.errors: list[str] = []
+        self.warnings: list[str] = []
+        self.last_role = ""
 
-    def file_ok(self, path: str) -> bool:
-        p = norm_path(path)
-        if not p:
+    def _err(self, where: str, msg: str) -> None:
+        self.errors.append(f"{where}: {msg}")
+
+    def _read_head(self, full: str) -> bytes:
+        with open(full, "rb") as f:
+            return f.read(1)
+
+    def _resolve(self, path: str, where: str) -> str | None:
+        if not self.root:
+            self._err(where, "facts.local_path 缺失或不是目录，无法校验证据路径")
+            return None
+        raw = path.replace("\\", "/").strip()
+        if not raw:
+            self._err(where, "空引用")
+            return None
+        if raw.startswith("/") or re.match(r"^[A-Za-z]:", raw):
+            self._err(where, f"证据路径必须是项目内相对路径，收到绝对路径 -> {path}")
+            return None
+        norm = os.path.normpath(raw)
+        norm_cmp = norm.replace("\\", "/")
+        if norm_cmp == ".." or norm_cmp.startswith("../"):
+            self._err(where, f"路径穿越被拒绝 -> {path}")
+            return None
+        full = os.path.realpath(os.path.join(self.root, norm.replace("/", os.sep)))
+        try:
+            inside = os.path.normcase(os.path.commonpath([self.root, full])) == os.path.normcase(self.root)
+        except ValueError:
+            inside = False
+        if not inside:
+            self._err(where, f"路径解析后超出项目根目录 -> {path}")
+            return None
+        if not os.path.isfile(full):
+            self._err(where, f"证据文件不存在或不是普通文件 -> {path}")
+            return None
+        try:
+            self._read_head(full)
+        except OSError as e:
+            self._err(where, f"证据文件无法读取 -> {path}（{e}）")
+            return None
+        return full
+
+    def _line_count(self, full: str, where: str) -> int | None:
+        try:
+            with open(full, "r", encoding="utf-8", errors="replace") as f:
+                return sum(1 for _ in f)
+        except OSError as e:
+            self._err(where, f"证据文件无法读取 -> {full}（{e}）")
+            return None
+
+    def file_ok(self, path: str, where: str = "files_read") -> bool:
+        return self._resolve(path, where) is not None
+
+    def _check_facts_ref(self, ref: str, where: str) -> bool:
+        if not self.facts:
+            self._err(where, "facts.* 引用存在，但当前没有可读取的 facts 数据")
             return False
-        if self.root:
-            full = os.path.join(self.root, p.replace("/", os.sep))
-            if os.path.isfile(full):
-                return True
-            base = p.split("/")[-1]
-            for dirpath, _, filenames in os.walk(self.root):
-                if base in filenames:
-                    return True
-            return False
+        for token in re.split(r"\s*;\s*", ref):
+            token = token.strip()
+            m = re.match(r"^facts\.([A-Za-z0-9_.]+)(?:\s*=\s*(.*))?$", token)
+            if not m:
+                self._err(where, f"facts 引用格式非法 -> {ref!r}")
+                return False
+            keys = m.group(1).split(".")
+            cur: object = self.facts
+            for key in keys:
+                if not isinstance(cur, dict) or key not in cur:
+                    # 兼容早期记录的简写：facts.file_count == facts.tree.file_count
+                    if key == "file_count" and isinstance(cur, dict):
+                        cur = cur.get("tree", {})
+                        if isinstance(cur, dict) and "file_count" in cur:
+                            cur = cur["file_count"]
+                            continue
+                    self._err(where, f"facts 引用键不存在 -> {ref!r}")
+                    return False
+                cur = cur[key]
+            expected = m.group(2)
+            if expected is not None:
+                actual = "" if cur is None else str(cur)
+                exp = expected.strip().strip('"')
+                # 日期允许只写 YYYY-MM-DD；其他值要求完整一致。
+                if not (actual.lower() == exp.lower() or actual.lower().startswith(exp.lower())):
+                    self._err(where, f"facts 值与引用不一致 -> {ref!r}（实际 {actual!r}）")
+                    return False
+        self.last_role = "config"
+        self.warnings.append(f"{where}: facts.* 是机器事实引用，不是文件行号证据 -> {ref!r}")
         return True
 
-    def check_ref(self, ref: str, where: str) -> bool:
-        parsed = strip_ref(ref)
+    def check_ref(self, ref: object, where: str, require_lines: bool = True) -> bool:
+        if isinstance(ref, str) and ref.strip().lower().startswith("facts."):
+            return self._check_facts_ref(ref.strip(), where)
+        parsed = parse_evidence(ref)
         if parsed is None:
-            return True
-        path, _lines = parsed
-        if not self.file_ok(path):
-            self.errors.append(f"{where}: 证据文件不存在 -> {ref}")
+            self._err(where, f"空引用或不是可校验的文件引用 -> {ref!r}")
             return False
+        path, lines, role = parsed
+        self.last_role = role
+        if role not in EVIDENCE_ROLE_MAX:
+            self._err(where, f"未知 evidence role -> {role!r}")
+            return False
+        inferred = infer_evidence_role(path)
+        if role in E3_ROLES and inferred == "readme":
+            self._err(where, f"README/文档不能标记为运行或测试输出证据 -> {ref!r}")
+            return False
+        if role == "source" and inferred == "readme":
+            self._err(where, f"README/文档不能标记为源码证据 -> {ref!r}")
+            return False
+
+        full = self._resolve(path, where)
+        if full is None:
+            return False
+        if not lines:
+            # 整文件引用只允许文档/测试源码/特殊文件；源码必须给行号。
+            base = os.path.basename(path).lower()
+            if role in ("readme", "test_source") or base in SPECIAL_FILES:
+                return True
+            if require_lines:
+                self._err(where, f"证据引用缺少行号（格式 path:line）-> {ref!r}")
+                return False
+            return True
+
+        total = self._line_count(full, where)
+        if total is None:
+            return False
+        for part in re.split(r"\s*,\s*", lines):
+            m = re.fullmatch(r"(\d+)(?:-(\d+))?", part)
+            if not m:
+                self._err(where, f"行号格式非法 -> {ref!r}")
+                return False
+            start = int(m.group(1))
+            end = int(m.group(2) or start)
+            if start < 1 or end < 1:
+                self._err(where, f"行号必须从 1 开始 -> {ref!r}")
+                return False
+            if end < start:
+                self._err(where, f"起止行号反向（{start}-{end}）-> {ref!r}")
+                return False
+            if start > total or end > total:
+                self._err(where, f"行号越界：文件共 {total} 行，引用 {start}-{end} -> {ref!r}")
+                return False
         return True
+
+
+def verification_records(review: dict) -> list[dict]:
+    records = review.get("verification") or []
+    return [v for v in records if isinstance(v, dict)]
+
+
+def check_e3_support(ck: Checker, review: dict, dim: dict, where: str) -> bool:
+    """E3 needs a captured run/test record and an explicit environment scope."""
+    scope = str(dim.get("verification_scope") or "").strip().lower()
+    if scope and scope not in VERIFICATION_SCOPES:
+        ck._err(where, f"verification_scope 必须是 {sorted(VERIFICATION_SCOPES)}，收到 {scope!r}")
+        return False
+    wanted = [str(x) for x in (dim.get("verification_ids") or [])]
+    found = []
+    for v in verification_records(review):
+        if wanted and str(v.get("id", "")) not in wanted:
+            continue
+        if v.get("exit") is None:
+            continue
+        vscope = str(v.get("scope") or "").strip().lower()
+        if vscope not in VERIFICATION_SCOPES:
+            continue
+        if scope and vscope != scope:
+            continue
+        found.append(v)
+    if not found:
+        ck._err(where, "E3 缺少带 scope/exit 的实际运行或测试记录；静态审查最多 E2")
+        return False
+    if wanted:
+        missing = set(wanted) - {str(v.get("id", "")) for v in found}
+        if missing:
+            ck._err(where, f"verification_ids 未找到带 scope/exit 的运行记录 -> {sorted(missing)}")
+            return False
+    return True
 
 
 def compute_coverage(facts: dict, review: dict, dims: list[dict]) -> dict:
@@ -204,9 +465,11 @@ def main() -> int:
             continue
 
         root = facts.get("local_path")
-        if root and not os.path.isdir(root):
-            root = None
-        ck = Checker(root)
+        if not root:
+            all_errors.append(f"{slug}: facts.local_path 缺失，无法校验证据路径（不按 fail-open 放行）")
+        elif not os.path.isdir(root):
+            all_errors.append(f"{slug}: facts.local_path 不是目录 -> {root}")
+        ck = Checker(root if root and os.path.isdir(root) else None, facts)
 
         # --- criteria (D1) ---
         hits = s.get("criteria_hits") or []
@@ -222,12 +485,13 @@ def main() -> int:
             w = float(h.get("weight", 0) or 0)
             den += w
             met = bool(h.get("met"))
-            if met and not (h.get("evidence") or "").strip():
+            h_ev = h.get("evidence")
+            if met and not h_ev:
                 all_errors.append(f"{slug}/{hid}: met=true 但没有 evidence，按未命中计")
                 met = False
             if met:
                 num += w
-                ck.check_ref(str(h.get("evidence")), f"{slug}/{hid}")
+                ck.check_ref(h_ev, f"{slug}/{hid}")
         d1 = round(15 * (num / den), 2) if den else 0.0
 
         # --- dimensions ---
@@ -257,8 +521,33 @@ def main() -> int:
             ev = d.get("evidence") or []
             if not ev:
                 all_errors.append(f"{slug}/{did}: evidence 为空，不允许无证据打分")
+            roles: list[str] = []
             for ref in ev:
-                ck.check_ref(str(ref), f"{slug}/{did}")
+                parsed = parse_evidence(ref)
+                if parsed:
+                    roles.append(parsed[2])
+                ck.check_ref(ref, f"{slug}/{did}")
+
+            static_ceiling = role_ceiling(roles)
+            effective = level
+            if level == "E3":
+                run_ok = check_e3_support(ck, review, d, f"{slug}/{did}")
+                if static_ceiling == "E1":
+                    all_errors.append(
+                        f"{slug}/{did}: README/文档声明只能到 E1，不能支撑 E3 运行验证")
+                    effective = "E1"
+                elif run_ok and static_ceiling >= "E2":
+                    effective = "E3"
+                else:
+                    effective = level_min(level, static_ceiling)
+            elif level == "E2" and static_ceiling == "E1":
+                # 旧记录常见：D6 维护性用 README 说明版本节奏。保留分数，
+                # 但明确标注“这是文档声明，不是源码确认”，不静默升格。
+                ck.warnings.append(
+                    f"{slug}/{did}: 证据只有 README/文档，严格说只到 E1；当前 E2 记录需人工复核")
+            if effective != level:
+                level = effective
+
             ded = d.get("deductions") or []
             if not na and ded:
                 ssum = sum(float(x.get("points", 0) or 0) for x in ded)
@@ -271,20 +560,33 @@ def main() -> int:
             detail.append({"id": did, "name": spec["name"], "max": spec["max"], "raw": raw,
                            "level": level, "capped": capped, "na": na,
                            "reason": d.get("reason", ""), "evidence": ev,
-                           "deductions": ded, "confidence": d.get("confidence", CONF[level]),
+                           "evidence_roles": roles,
+                           "verification_scope": d.get("verification_scope", ""),
+                           "deductions": ded, "confidence": CONF[level],
                            "na_reason": d.get("na_reason", "")})
 
         # --- claims referenced from scores must exist in review ---
         known_claims = {c.get("id") for c in (review.get("claims") or [])}
         for c in (review.get("claims") or []):
-            if c.get("verdict") in ("Confirmed", "Partial", "Contradicted") and not c.get("evidence"):
-                all_errors.append(f"{slug}/{c.get('id')}: verdict={c.get('verdict')} 但无 evidence")
-            for ref in (c.get("evidence") or []):
-                ck.check_ref(str(ref), f"{slug}/{c.get('id')}")
+            verdict = c.get("verdict")
+            evs = c.get("evidence") or []
+            if verdict in ("Confirmed", "Partial", "Contradicted") and not evs:
+                all_errors.append(f"{slug}/{c.get('id')}: verdict={verdict} 但无 evidence")
+            for ref in evs:
+                if verdict in ("Confirmed", "Partial", "Contradicted"):
+                    ck.check_ref(ref, f"{slug}/{c.get('id')}")
+                elif parse_evidence(ref):
+                    # Unverified / Absent 允许“搜索范围说明”这类文字；
+                    # 但如果写成了文件引用，仍然要能定位到真实文件。
+                    ck.check_ref(ref, f"{slug}/{c.get('id')}", require_lines=False)
 
         for f in (review.get("files_read") or []):
-            if not ck.file_ok(f.get("path", "")):
-                all_errors.append(f"{slug}: files_read 中的路径不存在 -> {f.get('path')}")
+            path = str(f.get("path", "") or "")
+            lines = str(f.get("lines", "") or "")
+            if lines:
+                ck.check_ref(f"{path}:{lines}", f"{slug}/files_read")
+            elif not ck.file_ok(path, f"{slug}/files_read"):
+                all_errors.append(f"{slug}: files_read 中的路径不存在 -> {path}")
 
         # --- totals ---
         na_ids = [d["id"] for d in detail if d["na"]]
@@ -323,6 +625,8 @@ def main() -> int:
 
         if ck.errors:
             all_errors.extend(ck.errors)
+        for warning in ck.warnings:
+            print(f"[warn] {warning}")
         print(f"[ok] {row['repo']}: raw={raw_total:.1f} norm={normalized:.1f} "
               f"verdict={row['verdict']} evidence_cov={coverage['evidence_coverage']:.0%}")
 
@@ -356,7 +660,13 @@ def main() -> int:
         lines.append(f"| D1 需求匹配度 | — | — | {r['d1']:g}/15 | criteria_hits 命中率 | — | — |")
         for d in r["detail"]:
             ded = "；".join(f"-{x.get('points')} {x.get('reason')}" for x in d["deductions"]) or "—"
-            ev = "<br>".join(f"`{e}`" for e in d["evidence"]) or "—"
+            roles = d.get("evidence_roles") or []
+            ev = "<br>".join(
+                f"`{e}` [{roles[i] if i < len(roles) else '?'}]"
+                for i, e in enumerate(d["evidence"])
+            ) or "—"
+            if d.get("verification_scope"):
+                ev += f"<br>运行环境：{d['verification_scope']}"
             reason = (d["reason"] or "").replace("|", "/")
             lines.append(f"| {d['id']} {d['name']} | {d['raw']:g}/{d['max']} | {d['level']} | "
                          f"{d['capped']:g}/{d['max']} | {ev}<br>{reason} | {ded} | {d['confidence']} |")
@@ -401,7 +711,7 @@ def main() -> int:
     if all_dims:
         e3 = [f"{repo}/{d['id']}" for repo, d in all_dims if d["level"] == "E3"]
         e2 = sum(1 for _, d in all_dims if d["level"] == "E2")
-        note = f"> 共 {len(all_dims)} 个评分维度：E3（实机验证）{len(e3)} 处"
+        note = f"> 共 {len(all_dims)} 个评分维度：E3（有 scope/exit 的实机验证）{len(e3)} 处"
         if e3:
             note += f"（{', '.join(e3)}），其余按 E2 封顶 90%"
         else:

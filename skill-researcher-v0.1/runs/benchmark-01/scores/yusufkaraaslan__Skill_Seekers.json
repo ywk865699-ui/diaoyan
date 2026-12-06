@@ -1,0 +1,239 @@
+{
+  "repo": "yusufkaraaslan/Skill_Seekers",
+  "commit": "4aed91194d309e0323d5a5904f09a3ef0a3bf07e",
+  "notes": "典型的“功能很多、承诺大于实现”：resume 是打印占位，不能作为续跑底座。",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "text": "多源候选发现：至少覆盖 GitHub 仓库/代码/Issue/PR 中两类检索面",
+      "weight": 3,
+      "met": false,
+      "evidence": "无 GitHub 候选发现"
+    },
+    {
+      "id": "M2",
+      "text": "查询规划与迭代扩展：能自动生成、改写并执行多轮查询",
+      "weight": 3,
+      "met": false,
+      "evidence": "无查询规划"
+    },
+    {
+      "id": "M3",
+      "text": "候选去重、分类与优先级排序",
+      "weight": 3,
+      "met": false,
+      "evidence": "无候选分层"
+    },
+    {
+      "id": "M4",
+      "text": "固定 commit 的仓库级源码审查：clone、读文件、定位符号",
+      "weight": 3,
+      "met": true,
+      "evidence": "src/skill_seekers/cli/unified_codebase_analyzer.py:1-45"
+    },
+    {
+      "id": "M5",
+      "text": "README/依赖/提交历史/Issue/PR 的综合事实提取",
+      "weight": 3,
+      "met": false,
+      "evidence": "未综合提交历史/Issue/PR"
+    },
+    {
+      "id": "M6",
+      "text": "把项目能力拆成可复用机制/工作流的结构化产物",
+      "weight": 3,
+      "met": false,
+      "evidence": "能生成 skill 文档，但不是机制卡提取"
+    },
+    {
+      "id": "M7",
+      "text": "统一量表评分与 A/B/C/D 决策",
+      "weight": 3,
+      "met": false,
+      "evidence": "无统一量表评分"
+    },
+    {
+      "id": "M8",
+      "text": "证据台账：path:line、证据等级、未验证标记",
+      "weight": 3,
+      "met": false,
+      "evidence": "无证据台账"
+    },
+    {
+      "id": "M9",
+      "text": "中断续跑与失败恢复",
+      "weight": 3,
+      "met": false,
+      "evidence": "resume 分支未实现"
+    },
+    {
+      "id": "M10",
+      "text": "WorkBuddy 适配：Windows 本地可运行、CLI/MCP 入口、License 允许",
+      "weight": 3,
+      "met": true,
+      "evidence": "src/skill_seekers/cli/main.py:90-136"
+    },
+    {
+      "id": "S1",
+      "text": "多 Agent/Skill 编排能力",
+      "weight": 1,
+      "met": false,
+      "evidence": "无多 Skill 编排"
+    },
+    {
+      "id": "S2",
+      "text": "独立验证或测试机制",
+      "weight": 1,
+      "met": false,
+      "evidence": "测试未执行"
+    },
+    {
+      "id": "S3",
+      "text": "维护活跃且 License 清晰",
+      "weight": 1,
+      "met": true,
+      "evidence": "facts.license.spdx_guess=MIT; facts.commit_date=2026-11-27"
+    },
+    {
+      "id": "S4",
+      "text": "最小权限、低副作用",
+      "weight": 1,
+      "met": false,
+      "evidence": "抓取任意站点、写文件面大"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "raw": 9,
+      "level": "E2",
+      "reason": "需指定来源与命令，编排有限",
+      "evidence": [
+        "src/skill_seekers/cli/main.py:90-136"
+      ],
+      "deductions": [
+        {
+          "points": 4,
+          "reason": "需人工指定抓取源与参数",
+          "evidence": "src/skill_seekers/cli/main.py:136"
+        },
+        {
+          "points": 2,
+          "reason": "resume 未实现，长任务中断不可恢复",
+          "evidence": "src/skill_seekers/cli/resume_command.py:85"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "raw": 11,
+      "level": "E2",
+      "reason": "抓取/解析实现多，质量依赖模板与 LLM",
+      "evidence": [
+        "src/skill_seekers/cli/unified_codebase_analyzer.py:1-45"
+      ],
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "产物质量依赖模板/LLM，缺确定性校验",
+          "evidence": "src/skill_seekers/cli/quality_checker.py:207"
+        },
+        {
+          "points": 1,
+          "reason": "代码审查深度有限",
+          "evidence": "src/skill_seekers/cli/unified_codebase_analyzer.py:1-45"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "raw": 6,
+      "level": "E2",
+      "reason": "产出 skill 文档，无来源级证据台账",
+      "evidence": [
+        "src/skill_seekers/cli/quality_checker.py:207"
+      ],
+      "deductions": [
+        {
+          "points": 6,
+          "reason": "无 path:line 证据链",
+          "evidence": "src/skill_seekers/cli/quality_checker.py:207"
+        },
+        {
+          "points": 3,
+          "reason": "无未验证标注",
+          "evidence": "src/skill_seekers/cli/unified_codebase_analyzer.py:1-45"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "raw": 5,
+      "level": "E2",
+      "reason": "测试存在，但主链路未跑通",
+      "evidence": [
+        "facts.tests.present=true"
+      ],
+      "deductions": [
+        {
+          "points": 5,
+          "reason": "测试未执行",
+          "evidence": "facts.tests.present=true"
+        },
+        {
+          "points": 5,
+          "reason": "未安装依赖/未生成 skill",
+          "evidence": "src/skill_seekers/cli/main.py:136"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "raw": 8,
+      "level": "E2",
+      "reason": "更新活跃，但模块膨胀",
+      "evidence": [
+        "facts.commit_date=2026-11-27"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "3152 文件、cli 百余模块，维护成本高",
+          "evidence": "facts.file_count=3152"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "raw": 7,
+      "level": "E2",
+      "reason": "Python CLI 可接入，但依赖重",
+      "evidence": [
+        "src/skill_seekers/cli/main.py:90-136"
+      ],
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "依赖多、安装重",
+          "evidence": "src/skill_seekers/cli/main.py:90"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "raw": 3,
+      "level": "E2",
+      "reason": "抓取任意站点、文件写入面大",
+      "evidence": [
+        "src/skill_seekers/cli/main.py:136"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "默认抓取外部站点并写大量文件",
+          "evidence": "src/skill_seekers/cli/main.py:136"
+        }
+      ]
+    }
+  ]
+}

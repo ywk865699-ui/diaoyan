@@ -1,0 +1,223 @@
+{
+  "repo": "alibaba/open-code-review",
+  "commit": "22cfc246eec3436e19716c3f2af8a3d7a4bbbf38",
+  "notes": "本轮最接近“可恢复证据型审查”的项目：resume identity + fingerprint 复用值得直接借鉴。",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "text": "多源候选发现：至少覆盖 GitHub 仓库/代码/Issue/PR 中两类检索面",
+      "weight": 3,
+      "met": false,
+      "evidence": "无 GitHub 候选发现"
+    },
+    {
+      "id": "M2",
+      "text": "查询规划与迭代扩展：能自动生成、改写并执行多轮查询",
+      "weight": 3,
+      "met": false,
+      "evidence": "无查询规划"
+    },
+    {
+      "id": "M3",
+      "text": "候选去重、分类与优先级排序",
+      "weight": 3,
+      "met": false,
+      "evidence": "无候选分层"
+    },
+    {
+      "id": "M4",
+      "text": "固定 commit 的仓库级源码审查：clone、读文件、定位符号",
+      "weight": 3,
+      "met": true,
+      "evidence": "internal/reviewtask/task.go:118-159"
+    },
+    {
+      "id": "M5",
+      "text": "README/依赖/提交历史/Issue/PR 的综合事实提取",
+      "weight": 3,
+      "met": false,
+      "evidence": "未综合 README/依赖/提交历史/Issue"
+    },
+    {
+      "id": "M6",
+      "text": "把项目能力拆成可复用机制/工作流的结构化产物",
+      "weight": 3,
+      "met": false,
+      "evidence": "无机制提取"
+    },
+    {
+      "id": "M7",
+      "text": "统一量表评分与 A/B/C/D 决策",
+      "weight": 3,
+      "met": false,
+      "evidence": "无统一量表评分"
+    },
+    {
+      "id": "M8",
+      "text": "证据台账：path:line、证据等级、未验证标记",
+      "weight": 3,
+      "met": true,
+      "evidence": "internal/session/resume.go:21-60"
+    },
+    {
+      "id": "M9",
+      "text": "中断续跑与失败恢复",
+      "weight": 3,
+      "met": true,
+      "evidence": "cmd/opencodereview/review_cmd.go:85-86"
+    },
+    {
+      "id": "M10",
+      "text": "WorkBuddy 适配：Windows 本地可运行、CLI/MCP 入口、License 允许",
+      "weight": 3,
+      "met": true,
+      "evidence": "cmd/opencodereview/root.go:56-66"
+    },
+    {
+      "id": "S1",
+      "text": "多 Agent/Skill 编排能力",
+      "weight": 1,
+      "met": false,
+      "evidence": "单 CLI，多命令但无 Skill 编排"
+    },
+    {
+      "id": "S2",
+      "text": "独立验证或测试机制",
+      "weight": 1,
+      "met": true,
+      "evidence": "facts.tests.present=true"
+    },
+    {
+      "id": "S3",
+      "text": "维护活跃且 License 清晰",
+      "weight": 1,
+      "met": true,
+      "evidence": "facts.license.spdx_guess=Apache-2.0; facts.commit_date=2026-12-04"
+    },
+    {
+      "id": "S4",
+      "text": "最小权限、低副作用",
+      "weight": 1,
+      "met": true,
+      "evidence": "internal/agent/estimate.go:41-93"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "raw": 11,
+      "level": "E2",
+      "reason": "能自主跑一次评审，但选题/范围需人工给",
+      "evidence": [
+        "cmd/opencodereview/review_cmd.go:85-121"
+      ],
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "需人工给 diff/范围",
+          "evidence": "cmd/opencodereview/review_cmd.go:121"
+        },
+        {
+          "points": 1,
+          "reason": "重试有上限，无跨会话自愈",
+          "evidence": "internal/session/resume.go:279-301"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "raw": 13,
+      "level": "E2",
+      "reason": "评审流程/工具/会话实现深，结论由 LLM 生成",
+      "evidence": [
+        "internal/reviewtask/task.go:118-159"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "评审结论依赖 LLM，规则确定性有限",
+          "evidence": "internal/reviewtask/task.go:118-129"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "raw": 13,
+      "level": "E2",
+      "reason": "manifest/会话记录可追溯，但无证据等级",
+      "evidence": [
+        "internal/session/resume.go:21-60"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "无 E0–E3 证据等级",
+          "evidence": "internal/session/resume.go:21-60"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "raw": 10,
+      "level": "E2",
+      "reason": "测试多，但本轮未运行",
+      "evidence": [
+        "facts.tests.present=true"
+      ],
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "测试未执行",
+          "evidence": "facts.tests.present=true"
+        },
+        {
+          "points": 2,
+          "reason": "需 Go 构建/LLM key",
+          "evidence": "cmd/opencodereview/main.go:16-27"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "raw": 10,
+      "level": "E2",
+      "reason": "2026-12-04 仍有提交",
+      "evidence": [
+        "facts.commit_date=2026-12-04"
+      ],
+      "deductions": []
+    },
+    {
+      "id": "D7",
+      "raw": 8,
+      "level": "E2",
+      "reason": "Go 单二进制，跨平台；配置 provider 较重",
+      "evidence": [
+        "cmd/opencodereview/root.go:56-66"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "provider/model 配置成本高",
+          "evidence": "cmd/opencodereview/review_cmd.go:466-480"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "raw": 4,
+      "level": "E2",
+      "reason": "读本地仓库/写会话文件，权限面可控",
+      "evidence": [
+        "internal/session/resume.go:82-98"
+      ],
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "写会话文件与本地仓库状态，需目录约束",
+          "evidence": "internal/session/resume.go:82-98"
+        }
+      ]
+    }
+  ]
+}

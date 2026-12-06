@@ -1,0 +1,222 @@
+{
+  "repo": "langchain-ai/langgraph",
+  "url": "https://github.com/langchain-ai/langgraph",
+  "slug": "langchain-ai__langgraph",
+  "acquired_at": "2026-12-06T12:46:31+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\bench01\\clones\\langchain-ai__langgraph",
+  "commit": "1947e3b58703d9a1f62db6a29af3376c44ad0c25",
+  "commit_date": "2026-12-04T16:47:31-05:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 707,
+    "dir_count": 160,
+    "total_kb": 14132.4,
+    "top_level": [
+      ".github",
+      ".gitignore",
+      ".markdownlint.json",
+      "AGENTS.md",
+      "LICENSE",
+      "Makefile",
+      "README.md",
+      "docs",
+      "examples",
+      "libs"
+    ],
+    "loc_total": 221305,
+    "loc_by_ext": {
+      ".py": 210527,
+      ".json": 3732,
+      ".yml": 3156,
+      ".md": 2170,
+      ".toml": 1021,
+      ".txt": 300,
+      ".ts": 257,
+      ".cjs": 124,
+      ".js": 18
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "Makefile",
+      "kind": "manifest"
+    },
+    {
+      "path": "docs/generate_redirects.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [],
+    "python": [],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      ".github/scripts/run_langgraph_cli_test.py",
+      "libs/checkpoint/tests/embed_test_utils.py",
+      "libs/checkpoint/tests/test_encrypted.py",
+      "libs/checkpoint/tests/test_jsonplus.py",
+      "libs/checkpoint/tests/test_memory.py",
+      "libs/checkpoint/tests/test_redis_cache.py",
+      "libs/checkpoint/tests/test_store.py",
+      "libs/checkpoint/tests/__init__.py",
+      "libs/checkpoint-conformance/langgraph/checkpoint/conformance/test_utils.py",
+      "libs/checkpoint-conformance/langgraph/checkpoint/conformance/spec/test_copy_thread.py",
+      "libs/checkpoint-conformance/langgraph/checkpoint/conformance/spec/test_delete_for_runs.py",
+      "libs/checkpoint-conformance/langgraph/checkpoint/conformance/spec/test_delete_thread.py",
+      "libs/checkpoint-conformance/langgraph/checkpoint/conformance/spec/test_delta_channel_history.py",
+      "libs/checkpoint-conformance/langgraph/checkpoint/conformance/spec/test_get_tuple.py",
+      "libs/checkpoint-conformance/langgraph/checkpoint/conformance/spec/test_list.py",
+      "libs/checkpoint-conformance/langgraph/checkpoint/conformance/spec/test_prune.py",
+      "libs/checkpoint-conformance/langgraph/checkpoint/conformance/spec/test_put.py",
+      "libs/checkpoint-conformance/langgraph/checkpoint/conformance/spec/test_put_writes.py",
+      "libs/checkpoint-conformance/langgraph/checkpoint/conformance/spec/_delta_fixtures.py",
+      "libs/checkpoint-conformance/langgraph/checkpoint/conformance/spec/__init__.py",
+      "libs/checkpoint-conformance/tests/test_validate_memory.py",
+      "libs/checkpoint-postgres/tests/compose-postgres.yml",
+      "libs/checkpoint-postgres/tests/conftest.py",
+      "libs/checkpoint-postgres/tests/embed_test_utils.py",
+      "libs/checkpoint-postgres/tests/test_async.py"
+    ],
+    "count": 267,
+    "ci": [
+      ".github/workflows/baseline.yml",
+      ".github/workflows/bench.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/deploy-redirects.yml",
+      ".github/workflows/pr_lint.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/reopen_on_assignment.yml",
+      ".github/workflows/require_issue_link.yml",
+      ".github/workflows/tag-external-issues.yml",
+      ".github/workflows/tag-external-prs.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": ".github/THREAT_MODEL.md",
+        "line": 225,
+        "snippet": "- **Inside**: Config file parsed as JSON (`libs/cli/langgraph_cli/config.py:validate_config_file`). Docker subprocess invoked with list-based args via `asyncio."
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": ".github/THREAT_MODEL.md",
+        "line": 342,
+        "snippet": "- **Description**: When `pickle_fallback=True` is explicitly passed to `JsonPlusSerializer`, checkpoint data with type tag `\"pickle\"` is deserialized via `pickl"
+      },
+      {
+        "pattern": "shell_true",
+        "severity": "high",
+        "why": "subprocess 未转义",
+        "file": ".github/THREAT_MODEL.md",
+        "line": 449,
+        "snippet": "| D3 | Command injection via CLI subprocess execution | Traced CLI subprocess invocation path. `libs/cli/langgraph_cli/exec.py:subp_exec` uses `asyncio.create_s"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "libs/checkpoint/langgraph/checkpoint/serde/jsonplus.py",
+        "line": 310,
+        "snippet": "return pickle.loads(data_)"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "libs/langgraph/tests/test_subgraph_detection.py",
+        "line": 182,
+        "snippet": "exec("
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "libs/langgraph/tests/test_utils.py",
+        "line": 628,
+        "snippet": "lambda config: pickle.loads(pickle.dumps(config)),"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "libs/langgraph/Makefile",
+        "line": 31,
+        "snippet": "sudo uv run py-spy record -g -o out/profile.svg -- python $(GRAPH)"
+      }
+    ],
+    "scanned_files": 617,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-12-04|fix(cli): avoid Hadolint warnings for local Python packages (#10006)"
+  ],
+  "key_files": [
+    "README.md",
+    "docs/generate_redirects.py",
+    "LICENSE",
+    "libs/langgraph/tests/test_pregel.py",
+    "libs/langgraph/tests/test_pregel_async.py",
+    "libs/langgraph/tests/test_large_cases.py",
+    "libs/langgraph/langgraph/pregel/main.py",
+    "libs/cli/tests/unit_tests/test_config.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "docs/generate_redirects.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "libs/langgraph/tests/test_pregel.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "libs/langgraph/tests/test_pregel_async.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "libs/langgraph/tests/test_large_cases.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": ".github/scripts/run_langgraph_cli_test.py",
+      "why": "测试样例"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "repo": "github/github-mcp-server",
+  "commit": "0f01201313c2858dd127010aa04262747054463c",
+  "notes": "工具层项目：价值在 MCP 接口与只读权限模型，不在调研流程。",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "text": "多源候选发现：至少覆盖 GitHub 仓库/代码/Issue/PR 中两类检索面",
+      "weight": 3,
+      "met": true,
+      "evidence": "pkg/github/search.go:23-63"
+    },
+    {
+      "id": "M2",
+      "text": "查询规划与迭代扩展：能自动生成、改写并执行多轮查询",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到查询规划/改写循环"
+    },
+    {
+      "id": "M3",
+      "text": "候选去重、分类与优先级排序",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到去重/排序/分层实现"
+    },
+    {
+      "id": "M4",
+      "text": "固定 commit 的仓库级源码审查：clone、读文件、定位符号",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到 clone/文件树/符号定位实现"
+    },
+    {
+      "id": "M5",
+      "text": "README/依赖/提交历史/Issue/PR 的综合事实提取",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到 README/依赖/提交/Issue 综合逻辑"
+    },
+    {
+      "id": "M6",
+      "text": "把项目能力拆成可复用机制/工作流的结构化产物",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到机制提取产物"
+    },
+    {
+      "id": "M7",
+      "text": "统一量表评分与 A/B/C/D 决策",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到评分/决策实现"
+    },
+    {
+      "id": "M8",
+      "text": "证据台账：path:line、证据等级、未验证标记",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到证据台账"
+    },
+    {
+      "id": "M9",
+      "text": "中断续跑与失败恢复",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到续跑/恢复实现"
+    },
+    {
+      "id": "M10",
+      "text": "WorkBuddy 适配：Windows 本地可运行、CLI/MCP 入口、License 允许",
+      "weight": 3,
+      "met": true,
+      "evidence": "pkg/github/search.go:54-63"
+    },
+    {
+      "id": "S1",
+      "text": "多 Agent/Skill 编排能力",
+      "weight": 1,
+      "met": false,
+      "evidence": "未找到编排实现"
+    },
+    {
+      "id": "S2",
+      "text": "独立验证或测试机制",
+      "weight": 1,
+      "met": false,
+      "evidence": "未验证测试内容"
+    },
+    {
+      "id": "S3",
+      "text": "维护活跃且 License 清晰",
+      "weight": 1,
+      "met": true,
+      "evidence": "facts.license.spdx_guess=MIT; facts.commit_date=2026-12-04"
+    },
+    {
+      "id": "S4",
+      "text": "最小权限、低副作用",
+      "weight": 1,
+      "met": true,
+      "evidence": "pkg/github/search.go:58-63"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "raw": 8,
+      "level": "E2",
+      "reason": "单点工具层，无自主规划/循环",
+      "evidence": [
+        "pkg/github/search.go:70-107"
+      ],
+      "deductions": [
+        {
+          "points": 5,
+          "reason": "只提供搜索工具，没有目标分解、查询迭代或结果反思",
+          "evidence": "pkg/github/search.go:70-107"
+        },
+        {
+          "points": 2,
+          "reason": "无重试/空结果补救策略，错误直接上抛",
+          "evidence": "pkg/github/search.go:84-99"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "raw": 12,
+      "level": "E2",
+      "reason": "搜索实现真实且参数完整，但不做源码审查",
+      "evidence": [
+        "pkg/github/search.go:23-63"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "搜索是单次 REST 调用，无排序/聚合/去重逻辑",
+          "evidence": "pkg/github/search.go:70-107"
+        },
+        {
+          "points": 1,
+          "reason": "无仓库源码读取与符号分析",
+          "evidence": "pkg/github/search.go:260"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "raw": 5,
+      "level": "E1",
+      "reason": "返回原始 API 结果，无证据台账",
+      "evidence": [
+        "pkg/github/search.go:103-107"
+      ],
+      "deductions": [
+        {
+          "points": 6,
+          "reason": "无 path:line 级证据，只有 URL/JSON",
+          "evidence": "pkg/github/search.go:103-107"
+        },
+        {
+          "points": 4,
+          "reason": "无证据等级、未验证标记或来源映射",
+          "evidence": "pkg/github/search.go:103-107"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "raw": 9,
+      "level": "E2",
+      "reason": "有测试文件，但本轮未运行项目",
+      "evidence": [
+        "facts.tests.present=true"
+      ],
+      "deductions": [
+        {
+          "points": 4,
+          "reason": "测试存在但未执行，退出码未知",
+          "evidence": "facts.tests.present=true"
+        },
+        {
+          "points": 2,
+          "reason": "需 GitHub token/网络，未在本机跑通",
+          "evidence": "pkg/github/search.go:63"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "raw": 9,
+      "level": "E2",
+      "reason": "提交活跃（2026-12-04），工具面稳定",
+      "evidence": [
+        "facts.commit_date=2026-12-04"
+      ],
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "单点工具，扩展需改 Go 代码",
+          "evidence": "pkg/github/search.go:23"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "raw": 9,
+      "level": "E2",
+      "reason": "MCP 标准入口，MIT，可直接挂载",
+      "evidence": [
+        "pkg/github/search.go:54-63"
+      ],
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "Windows 本地需预编译二进制或 Docker，未实测",
+          "evidence": "facts.entry_points"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "raw": 5,
+      "level": "E2",
+      "reason": "只读注解 + public scope，权限最小",
+      "evidence": [
+        "pkg/github/search.go:54-63"
+      ],
+      "deductions": []
+    }
+  ]
+}

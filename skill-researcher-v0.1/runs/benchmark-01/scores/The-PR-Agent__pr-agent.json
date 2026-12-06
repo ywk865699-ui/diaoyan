@@ -1,0 +1,238 @@
+{
+  "repo": "The-PR-Agent/pr-agent",
+  "commit": "c5af43a14fc9830574e37edce3b7a85a31d68555",
+  "notes": "最强的是 diff 预算打包与指纹幂等，不是评审质量本身。",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "text": "多源候选发现：至少覆盖 GitHub 仓库/代码/Issue/PR 中两类检索面",
+      "weight": 3,
+      "met": false,
+      "evidence": "输入是 PR diff，不含 GitHub 候选发现"
+    },
+    {
+      "id": "M2",
+      "text": "查询规划与迭代扩展：能自动生成、改写并执行多轮查询",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到查询规划"
+    },
+    {
+      "id": "M3",
+      "text": "候选去重、分类与优先级排序",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到候选分层"
+    },
+    {
+      "id": "M4",
+      "text": "固定 commit 的仓库级源码审查：clone、读文件、定位符号",
+      "weight": 3,
+      "met": false,
+      "evidence": "不做仓库 clone/符号定位"
+    },
+    {
+      "id": "M5",
+      "text": "README/依赖/提交历史/Issue/PR 的综合事实提取",
+      "weight": 3,
+      "met": false,
+      "evidence": "只读 diff，未综合 README/依赖/提交历史"
+    },
+    {
+      "id": "M6",
+      "text": "把项目能力拆成可复用机制/工作流的结构化产物",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到机制提取"
+    },
+    {
+      "id": "M7",
+      "text": "统一量表评分与 A/B/C/D 决策",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到统一评分"
+    },
+    {
+      "id": "M8",
+      "text": "证据台账：path:line、证据等级、未验证标记",
+      "weight": 3,
+      "met": false,
+      "evidence": "有文件/行评论，但无证据台账与等级"
+    },
+    {
+      "id": "M9",
+      "text": "中断续跑与失败恢复",
+      "weight": 3,
+      "met": true,
+      "evidence": "pr_agent/algo/unchanged_diff.py:120-176"
+    },
+    {
+      "id": "M10",
+      "text": "WorkBuddy 适配：Windows 本地可运行、CLI/MCP 入口、License 允许",
+      "weight": 3,
+      "met": true,
+      "evidence": "pr_agent/commands/pr_reviewer.py:487-493"
+    },
+    {
+      "id": "S1",
+      "text": "多 Agent/Skill 编排能力",
+      "weight": 1,
+      "met": false,
+      "evidence": "单命令执行，无多 Skill 编排"
+    },
+    {
+      "id": "S2",
+      "text": "独立验证或测试机制",
+      "weight": 1,
+      "met": true,
+      "evidence": "facts.tests.present=true"
+    },
+    {
+      "id": "S3",
+      "text": "维护活跃且 License 清晰",
+      "weight": 1,
+      "met": true,
+      "evidence": "facts.license.spdx_guess=MIT; facts.commit_date=2026-12-05"
+    },
+    {
+      "id": "S4",
+      "text": "最小权限、低副作用",
+      "weight": 1,
+      "met": false,
+      "evidence": "会向 PR 写评论，存在外部副作用"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "raw": 12,
+      "level": "E2",
+      "reason": "能自动完成一次评审，但需平台上下文",
+      "evidence": [
+        "pr_agent/commands/pr_reviewer.py:487-520"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "需 PR 与平台 token，不能独立选题",
+          "evidence": "pr_agent/commands/pr_reviewer.py:487"
+        },
+        {
+          "points": 1,
+          "reason": "无跨仓库批量调研",
+          "evidence": "pr_agent/commands/pr_reviewer.py:338"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "raw": 12,
+      "level": "E2",
+      "reason": "diff 处理与平台适配实现深，结论仍由 LLM 生成",
+      "evidence": [
+        "pr_agent/algo/pr_processing.py:223-300"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "评审结论依赖 LLM，确定性规则少",
+          "evidence": "pr_agent/commands/pr_reviewer.py:338"
+        },
+        {
+          "points": 1,
+          "reason": "无源码语义索引",
+          "evidence": "pr_agent/algo/pr_processing.py:471"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "raw": 9,
+      "level": "E2",
+      "reason": "评论带文件/行，但无证据等级",
+      "evidence": [
+        "pr_agent/commands/pr_reviewer.py:568-580"
+      ],
+      "deductions": [
+        {
+          "points": 4,
+          "reason": "无 claim→证据 台账",
+          "evidence": "pr_agent/commands/pr_reviewer.py:568-580"
+        },
+        {
+          "points": 2,
+          "reason": "失败通知可追踪，但不构成证据链",
+          "evidence": "pr_agent/commands/pr_reviewer.py:522-530"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "raw": 10,
+      "level": "E2",
+      "reason": "测试多，但本轮未运行",
+      "evidence": [
+        "facts.tests.present=true"
+      ],
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "测试未执行",
+          "evidence": "facts.tests.present=true"
+        },
+        {
+          "points": 2,
+          "reason": "需 LLM key + Git 平台",
+          "evidence": "pr_agent/commands/pr_reviewer.py:487"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "raw": 10,
+      "level": "E2",
+      "reason": "2026-12-05 仍有提交",
+      "evidence": [
+        "facts.commit_date=2026-12-05"
+      ],
+      "deductions": []
+    },
+    {
+      "id": "D7",
+      "raw": 8,
+      "level": "E2",
+      "reason": "Python CLI，可接入；但平台/provider 配置重",
+      "evidence": [
+        "pr_agent/commands/pr_reviewer.py:338"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "provider/model 组合多，Windows 配置成本高",
+          "evidence": "pr_agent/git_providers/git_provider.py:1174"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "raw": 3,
+      "level": "E2",
+      "reason": "会写 PR 评论；代码面与供应链宽",
+      "evidence": [
+        "pr_agent/commands/pr_reviewer.py:568-580"
+      ],
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "默认向 PR 发布评论，副作用需约束",
+          "evidence": "pr_agent/commands/pr_reviewer.py:568-570"
+        },
+        {
+          "points": 1,
+          "reason": "831 文件、telemetry/servers 多入口，维护面大",
+          "evidence": "facts.file_count=831"
+        }
+      ]
+    }
+  ]
+}

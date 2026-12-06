@@ -1,0 +1,244 @@
+{
+  "repo": "stanford-oval/storm",
+  "url": "https://github.com/stanford-oval/storm",
+  "slug": "stanford-oval__storm",
+  "acquired_at": "2026-12-06T12:46:18+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\bench01\\clones\\stanford-oval__storm",
+  "commit": "fb951af7744dab086e34962e9bc6fe878e145f83",
+  "commit_date": "2025-09-30T11:07:17-07:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 74,
+    "dir_count": 18,
+    "total_kb": 6518.5,
+    "top_level": [
+      ".github",
+      ".gitignore",
+      ".pre-commit-config.yaml",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "MANIFEST.in",
+      "README.md",
+      "assets",
+      "examples",
+      "frontend",
+      "knowledge_storm",
+      "requirements.txt",
+      "setup.py"
+    ],
+    "loc_total": 15077,
+    "loc_by_ext": {
+      ".py": 14390,
+      ".md": 589,
+      ".yml": 56,
+      ".txt": 22,
+      ".yaml": 10,
+      ".toml": 10
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "setup.py",
+      "kind": "manifest"
+    },
+    {
+      "path": "knowledge_storm/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "knowledge_storm/dataclass.py",
+      "kind": "script"
+    },
+    {
+      "path": "knowledge_storm/encoder.py",
+      "kind": "script"
+    },
+    {
+      "path": "knowledge_storm/interface.py",
+      "kind": "script"
+    },
+    {
+      "path": "knowledge_storm/lm.py",
+      "kind": "script"
+    },
+    {
+      "path": "knowledge_storm/logging_wrapper.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "requirements.txt",
+      "setup.py"
+    ],
+    "python": [
+      "diskcache",
+      "dspy_ai",
+      "langchain-huggingface",
+      "langchain-qdrant",
+      "langchain-text-splitters",
+      "litellm",
+      "numpy",
+      "qdrant-client",
+      "sentence-transformers",
+      "toml",
+      "trafilatura",
+      "wikipedia"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": false,
+    "files": [],
+    "count": 0,
+    "ci": [
+      ".github/workflows/format-check.yml",
+      ".github/workflows/python-package.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "README.md",
+        "line": 229,
+        "snippet": "OPENAI_API_KEY=\"your_openai_api_key\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "README.md",
+        "line": 237,
+        "snippet": "BING_SEARCH_API_KEY=\"your_bing_search_api_key\" # if using bing search"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "knowledge_storm/utils.py",
+        "line": 630,
+        "snippet": "return pickle.load(f)"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "knowledge_storm/lm.py",
+        "line": 426,
+        "snippet": "response = requests.post("
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "knowledge_storm/lm.py",
+        "line": 674,
+        "snippet": "response = requests.post("
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "knowledge_storm/rm.py",
+        "line": 358,
+        "snippet": "response = requests.post("
+      }
+    ],
+    "scanned_files": 63,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2025-09-30|Merge pull request #400 from stanford-oval/patch/requirement-change"
+  ],
+  "key_files": [
+    "README.md",
+    "knowledge_storm/__init__.py",
+    "knowledge_storm/dataclass.py",
+    "knowledge_storm/encoder.py",
+    "knowledge_storm/interface.py",
+    "knowledge_storm/lm.py",
+    "knowledge_storm/logging_wrapper.py",
+    "requirements.txt",
+    "setup.py",
+    "LICENSE",
+    "knowledge_storm/rm.py",
+    "knowledge_storm/collaborative_storm/engine.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "knowledge_storm/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "knowledge_storm/dataclass.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "knowledge_storm/encoder.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "knowledge_storm/interface.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "knowledge_storm/lm.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "knowledge_storm/logging_wrapper.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "knowledge_storm/rm.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "knowledge_storm/lm.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "knowledge_storm/dataclass.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "requirements.txt",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "setup.py",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    }
+  ]
+}

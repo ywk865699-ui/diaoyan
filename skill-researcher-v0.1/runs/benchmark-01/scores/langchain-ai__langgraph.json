@@ -1,0 +1,223 @@
+{
+  "repo": "langchain-ai/langgraph",
+  "commit": "1947e3b58703d9a1f62db6a29af3376c44ad0c25",
+  "notes": "只作为状态机/检查点底座，不是调研系统。",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "text": "多源候选发现：至少覆盖 GitHub 仓库/代码/Issue/PR 中两类检索面",
+      "weight": 3,
+      "met": false,
+      "evidence": "无搜索/候选发现"
+    },
+    {
+      "id": "M2",
+      "text": "查询规划与迭代扩展：能自动生成、改写并执行多轮查询",
+      "weight": 3,
+      "met": false,
+      "evidence": "无查询规划"
+    },
+    {
+      "id": "M3",
+      "text": "候选去重、分类与优先级排序",
+      "weight": 3,
+      "met": false,
+      "evidence": "无候选筛选"
+    },
+    {
+      "id": "M4",
+      "text": "固定 commit 的仓库级源码审查：clone、读文件、定位符号",
+      "weight": 3,
+      "met": false,
+      "evidence": "无仓库审查"
+    },
+    {
+      "id": "M5",
+      "text": "README/依赖/提交历史/Issue/PR 的综合事实提取",
+      "weight": 3,
+      "met": false,
+      "evidence": "无 README/依赖/提交综合分析"
+    },
+    {
+      "id": "M6",
+      "text": "把项目能力拆成可复用机制/工作流的结构化产物",
+      "weight": 3,
+      "met": false,
+      "evidence": "无机制提取"
+    },
+    {
+      "id": "M7",
+      "text": "统一量表评分与 A/B/C/D 决策",
+      "weight": 3,
+      "met": false,
+      "evidence": "无统一评分"
+    },
+    {
+      "id": "M8",
+      "text": "证据台账：path:line、证据等级、未验证标记",
+      "weight": 3,
+      "met": false,
+      "evidence": "有状态快照，但不是证据台账"
+    },
+    {
+      "id": "M9",
+      "text": "中断续跑与失败恢复",
+      "weight": 3,
+      "met": true,
+      "evidence": "libs/langgraph/langgraph/pregel/main.py:1480-1503"
+    },
+    {
+      "id": "M10",
+      "text": "WorkBuddy 适配：Windows 本地可运行、CLI/MCP 入口、License 允许",
+      "weight": 3,
+      "met": true,
+      "evidence": "libs/langgraph/langgraph/pregel/main.py:457"
+    },
+    {
+      "id": "S1",
+      "text": "多 Agent/Skill 编排能力",
+      "weight": 1,
+      "met": true,
+      "evidence": "libs/langgraph/langgraph/pregel/main.py:457"
+    },
+    {
+      "id": "S2",
+      "text": "独立验证或测试机制",
+      "weight": 1,
+      "met": false,
+      "evidence": "测试未执行"
+    },
+    {
+      "id": "S3",
+      "text": "维护活跃且 License 清晰",
+      "weight": 1,
+      "met": true,
+      "evidence": "facts.license.spdx_guess=MIT; facts.commit_date=2026-12-04"
+    },
+    {
+      "id": "S4",
+      "text": "最小权限、低副作用",
+      "weight": 1,
+      "met": false,
+      "evidence": "未验证副作用边界"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "raw": 10,
+      "level": "E2",
+      "reason": "提供编排原语，不提供调研策略",
+      "evidence": [
+        "libs/langgraph/langgraph/pregel/main.py:457"
+      ],
+      "deductions": [
+        {
+          "points": 5,
+          "reason": "无搜索/评审策略，需使用者自建图",
+          "evidence": "libs/langgraph/langgraph/pregel/main.py:457"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "raw": 13,
+      "level": "E2",
+      "reason": "图执行与检查点实现深",
+      "evidence": [
+        "libs/langgraph/langgraph/pregel/main.py:1480-1503"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "无检索/审查能力",
+          "evidence": "libs/langgraph/langgraph/pregel/main.py:457"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "raw": 7,
+      "level": "E2",
+      "reason": "状态可追溯，但不记录外部证据来源",
+      "evidence": [
+        "libs/langgraph/langgraph/pregel/main.py:1480-1503"
+      ],
+      "deductions": [
+        {
+          "points": 6,
+          "reason": "无外部证据/来源台账",
+          "evidence": "libs/langgraph/langgraph/pregel/main.py:1480-1503"
+        },
+        {
+          "points": 2,
+          "reason": "无证据等级",
+          "evidence": "libs/langgraph/langgraph/pregel/main.py:1530"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "raw": 11,
+      "level": "E2",
+      "reason": "测试多，但本轮未运行",
+      "evidence": [
+        "facts.tests.present=true"
+      ],
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "测试未执行",
+          "evidence": "facts.tests.present=true"
+        },
+        {
+          "points": 1,
+          "reason": "需安装 LangChain 依赖",
+          "evidence": "libs/langgraph/langgraph/pregel/main.py:457"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "raw": 10,
+      "level": "E2",
+      "reason": "2026-12-04 仍有提交",
+      "evidence": [
+        "facts.commit_date=2026-12-04"
+      ],
+      "deductions": []
+    },
+    {
+      "id": "D7",
+      "raw": 8,
+      "level": "E2",
+      "reason": "Python 库，易接入；但要自己写图",
+      "evidence": [
+        "libs/langgraph/langgraph/pregel/main.py:457"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "库而非 agent 入口，需自建编排",
+          "evidence": "libs/langgraph/langgraph/pregel/main.py:457"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "raw": 4,
+      "level": "E2",
+      "reason": "无危险模式；依赖面较大",
+      "evidence": [
+        "libs/checkpoint/langgraph/checkpoint/base/__init__.py:200"
+      ],
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "依赖面较大",
+          "evidence": "libs/checkpoint/langgraph/checkpoint/base/__init__.py:200"
+        }
+      ]
+    }
+  ]
+}

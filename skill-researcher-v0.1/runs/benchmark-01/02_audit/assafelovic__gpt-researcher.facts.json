@@ -1,0 +1,473 @@
+{
+  "repo": "assafelovic/gpt-researcher",
+  "url": "https://github.com/assafelovic/gpt-researcher",
+  "slug": "assafelovic__gpt-researcher",
+  "acquired_at": "2026-12-06T12:46:06+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\bench01\\clones\\assafelovic__gpt-researcher",
+  "commit": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "commit_date": "2026-11-28T20:34:38+02:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 982,
+    "dir_count": 204,
+    "total_kb": 27564.2,
+    "top_level": [
+      ".claude",
+      ".codex-plugin",
+      ".cursorignore",
+      ".cursorrules",
+      ".dockerignore",
+      ".env.example",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".mcp.json",
+      ".python-version",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "CURSOR_RULES.md",
+      "Dockerfile",
+      "Dockerfile.fullstack",
+      "LICENSE",
+      "Procfile",
+      "README-ja_JP.md",
+      "README-ko_KR.md",
+      "README-ru_RU.md",
+      "README-zh_CN.md",
+      "README.md",
+      "SECURITY.md",
+      "backend",
+      "citation.cff",
+      "cli.py",
+      "deep_agents",
+      "docker-compose.yml",
+      "docs",
+      "evals",
+      "frontend",
+      "gpt_researcher",
+      "json_schema_generator.py",
+      "langgraph.json",
+      "main.py",
+      "mcp-server",
+      "multi_agents",
+      "poetry.toml",
+      "pyproject.toml"
+    ],
+    "loc_total": 128542,
+    "loc_by_ext": {
+      ".py": 45887,
+      ".json": 38390,
+      ".md": 18366,
+      ".tsx": 12083,
+      ".css": 5355,
+      ".js": 3579,
+      ".ts": 3282,
+      ".html": 449,
+      ".yml": 438,
+      ".toml": 212
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "Dockerfile",
+      "kind": "manifest"
+    },
+    {
+      "path": "main.py",
+      "kind": "cli"
+    },
+    {
+      "path": "cli.py",
+      "kind": "cli"
+    },
+    {
+      "path": "backend/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "backend/run_server.py",
+      "kind": "script"
+    },
+    {
+      "path": "backend/utils.py",
+      "kind": "script"
+    },
+    {
+      "path": "deep_agents/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "deep_agents/agent.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml",
+      "requirements.txt",
+      "backend/requirements.txt",
+      "deep_agents/requirements.txt",
+      "docs/package.json",
+      "multi_agents/package.json",
+      "multi_agents/requirements.txt"
+    ],
+    "python": [
+      ",",
+      "aiofiles",
+      "aiohappyeyeballs",
+      "aiohttp",
+      "aiosignal",
+      "annotated-types",
+      "anyio",
+      "arxiv",
+      "attrs",
+      "backoff",
+      "beautifulsoup4",
+      "brotli",
+      "certifi",
+      "cffi",
+      "chardet",
+      "charset-normalizer",
+      "click",
+      "colorama",
+      "cryptography",
+      "cssselect2",
+      "dataclasses-json",
+      "ddgs",
+      "deepagents",
+      "distro",
+      "docopt",
+      "duckduckgo-search",
+      "emoji",
+      "fastapi",
+      "feedparser",
+      "filelock",
+      "filetype",
+      "fonttools",
+      "frozenlist",
+      "fsspec",
+      "google-genai",
+      "greenlet",
+      "h11",
+      "html5lib",
+      "htmldocx",
+      "httpcore"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "tests/conftest.py",
+      "tests/documents-report-source.py",
+      "tests/gptr-logs-handler.py",
+      "tests/report-types.py",
+      "tests/research_test.py",
+      "tests/test-loaders.py",
+      "tests/test-openai-llm.py",
+      "tests/test-your-embeddings.py",
+      "tests/test-your-llm.py",
+      "tests/test-your-retriever.py",
+      "tests/test_add_references_order.py",
+      "tests/test_agent_creator_json_shape.py",
+      "tests/test_agent_discovery.py",
+      "tests/test_agent_visited_urls.py",
+      "tests/test_anthropic_cache_costs.py",
+      "tests/test_arxiv_null_fields.py",
+      "tests/test_arxiv_scraper.py",
+      "tests/test_arxiv_scraper_empty.py",
+      "tests/test_azure_document_loader.py",
+      "tests/test_bing_query_domains.py",
+      "tests/test_bing_retriever_malformed.py",
+      "tests/test_bocha_error_handling.py",
+      "tests/test_bocha_malformed_results.py",
+      "tests/test_bocha_retriever.py",
+      "tests/test_brave_malformed_results.py"
+    ],
+    "count": 225,
+    "ci": [
+      ".github/workflows/docker-build.yml",
+      ".github/workflows/docker-publish.yml",
+      ".github/workflows/llm-costs.yml",
+      ".github/workflows/plugin-quality-gate.yml",
+      ".github/workflows/tests.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "Apache-2.0",
+    "first_line": "                                 Apache License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "Dockerfile.fullstack",
+        "line": 75,
+        "snippet": "curl -fsSL --retry 3 --retry-delay 10 https://deb.nodesource.com/setup_20.x | bash - && \\"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "docs/docs/gpt-researcher/search-engines/retriever-plugins.md",
+        "line": 39,
+        "snippet": "export AUTOM_API_KEY=\"your-autom-api-key\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "docs/docs/gpt-researcher/search-engines/retriever-plugins.md",
+        "line": 90,
+        "snippet": "export PILOTERR_API_KEY=\"your-piloterr-api-key\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "docs/docs/gpt-researcher/search-engines/retriever-plugins.md",
+        "line": 114,
+        "snippet": "export SCIVERSE_API_TOKEN=\"your-sciverse-token\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "docs/docs/gpt-researcher/search-engines/retriever-plugins.md",
+        "line": 142,
+        "snippet": "export SPECSTREAM_API_KEY=\"your-specstream-key\""
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "docs/docs/proposals/local-server-deployment-guide.md",
+        "line": 133,
+        "snippet": "curl -fsSL https://get.docker.com | sh"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "docs/docs/proposals/local-server-deployment-guide.md",
+        "line": 329,
+        "snippet": "curl -fsSL https://ollama.com/install.sh | sh"
+      },
+      {
+        "pattern": "pickle",
+        "severity": "high",
+        "why": "反序列化执行面",
+        "file": "gpt_researcher/scraper/browser/browser.py",
+        "line": 140,
+        "snippet": "cookies = pickle.load(open(self.cookie_filename, \"rb\"))"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "tests/test_agent_creator_json_shape.py",
+        "line": 31,
+        "snippet": "exec(compile(src, str(path), \"exec\"), ns)"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "tests/test_filter_urls_guards.py",
+        "line": 28,
+        "snippet": "exec(compile(wrapper, \"filter_urls.py\", \"exec\"), ns)"
+      },
+      {
+        "pattern": "chmod777",
+        "severity": "medium",
+        "why": "宽松权限",
+        "file": "Dockerfile",
+        "line": 58,
+        "snippet": "chmod 777 /usr/src/app/outputs"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "docs/docs/gpt-researcher/context/data-ingestion.md",
+        "line": 60,
+        "snippet": "decoded_content = base64.b64decode(content.content).decode()"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "docs/docs/proposals/social-media-data-acquisition.md",
+        "line": 598,
+        "snippet": "response = requests.post(url, headers=headers, json=payload)"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "frontend/nextjs/lib/research/reports.ts",
+        "line": 96,
+        "snippet": "json(await fetch('/api/reports', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(report) }));"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "gpt_researcher/llm_provider/image/image_generator.py",
+        "line": 313,
+        "snippet": "image_bytes = base64.b64decode(image_data)"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "gpt_researcher/llm_provider/image/modelslab_image_generator.py",
+        "line": 219,
+        "snippet": "lambda: requests.post(TEXT2IMG_URL, json=payload, timeout=30).json()"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "gpt_researcher/retrievers/bocha/bocha.py",
+        "line": 58,
+        "snippet": "response = requests.post(url, headers=headers, json=data, timeout=10)"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/tests.yml",
+        "line": 102,
+        "snippet": "sudo apt-get update"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/tests.yml",
+        "line": 103,
+        "snippet": "sudo apt-get install -y --no-install-recommends \\"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "docs/docs/gpt-researcher/frontend/discord-bot.md",
+        "line": 72,
+        "snippet": "sudo apt-get install npm"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "docs/docs/gpt-researcher/getting-started/linux-deployment.md",
+        "line": 28,
+        "snippet": "sudo apt update"
+      }
+    ],
+    "scanned_files": 831,
+    "skipped_binary_or_large": 1
+  },
+  "recent_commits": [
+    "2026-11-28|Merge pull request #2376 from LowmistLMT/fix/bs-streaming-size-cap"
+  ],
+  "key_files": [
+    "README.md",
+    "main.py",
+    "cli.py",
+    "backend/__init__.py",
+    "backend/run_server.py",
+    "backend/utils.py",
+    "deep_agents/__init__.py",
+    "deep_agents/agent.py",
+    "pyproject.toml",
+    "requirements.txt",
+    "backend/requirements.txt",
+    "LICENSE"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "main.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "cli.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "backend/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "backend/run_server.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "backend/utils.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "deep_agents/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "deep_agents/agent.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "frontend/scripts.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "frontend/vendor/js/showdown.min.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "gpt_researcher/skills/researcher.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "requirements.txt",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "tests/conftest.py",
+      "why": "测试样例"
+    }
+  ]
+}

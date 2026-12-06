@@ -1,0 +1,244 @@
+{
+  "repo": "stanford-oval/storm",
+  "commit": "fb951af7744dab086e34962e9bc6fe878e145f83",
+  "notes": "机制价值高（多视角提问、阶段级续跑），但项目已停更，只能借鉴设计。",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "text": "多源候选发现：至少覆盖 GitHub 仓库/代码/Issue/PR 中两类检索面",
+      "weight": 3,
+      "met": false,
+      "evidence": "检索面是通用 web/语料，不含 GitHub 多检索面"
+    },
+    {
+      "id": "M2",
+      "text": "查询规划与迭代扩展：能自动生成、改写并执行多轮查询",
+      "weight": 3,
+      "met": true,
+      "evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:204-216"
+    },
+    {
+      "id": "M3",
+      "text": "候选去重、分类与优先级排序",
+      "weight": 3,
+      "met": false,
+      "evidence": "只有 URL/snippet 去重，无候选分层排序"
+    },
+    {
+      "id": "M4",
+      "text": "固定 commit 的仓库级源码审查：clone、读文件、定位符号",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到 clone/符号定位"
+    },
+    {
+      "id": "M5",
+      "text": "README/依赖/提交历史/Issue/PR 的综合事实提取",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到 README/依赖/提交/Issue 综合"
+    },
+    {
+      "id": "M6",
+      "text": "把项目能力拆成可复用机制/工作流的结构化产物",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到机制提取"
+    },
+    {
+      "id": "M7",
+      "text": "统一量表评分与 A/B/C/D 决策",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到统一评分"
+    },
+    {
+      "id": "M8",
+      "text": "证据台账：path:line、证据等级、未验证标记",
+      "weight": 3,
+      "met": false,
+      "evidence": "URL 级引用，无行号"
+    },
+    {
+      "id": "M9",
+      "text": "中断续跑与失败恢复",
+      "weight": 3,
+      "met": true,
+      "evidence": "knowledge_storm/storm_wiki/engine.py:396-418"
+    },
+    {
+      "id": "M10",
+      "text": "WorkBuddy 适配：Windows 本地可运行、CLI/MCP 入口、License 允许",
+      "weight": 3,
+      "met": true,
+      "evidence": "knowledge_storm/storm_wiki/engine.py:341-351"
+    },
+    {
+      "id": "S1",
+      "text": "多 Agent/Skill 编排能力",
+      "weight": 1,
+      "met": false,
+      "evidence": "单流水线，不做多 Skill 编排"
+    },
+    {
+      "id": "S2",
+      "text": "独立验证或测试机制",
+      "weight": 1,
+      "met": false,
+      "evidence": "无测试目录"
+    },
+    {
+      "id": "S3",
+      "text": "维护活跃且 License 清晰",
+      "weight": 1,
+      "met": true,
+      "evidence": "facts.license.spdx_guess=MIT; facts.commit_date=2025-09-30"
+    },
+    {
+      "id": "S4",
+      "text": "最小权限、低副作用",
+      "weight": 1,
+      "met": false,
+      "evidence": "未找到权限/域名约束"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "raw": 12,
+      "level": "E2",
+      "reason": "固定四阶段自动跑通，但不能动态改策略",
+      "evidence": [
+        "knowledge_storm/storm_wiki/engine.py:341-430"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "阶段与顺序硬编码，不能按调研目标重组",
+          "evidence": "knowledge_storm/storm_wiki/engine.py:341-351"
+        },
+        {
+          "points": 1,
+          "reason": "对话终止依赖固定话术匹配",
+          "evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:67-68"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "raw": 11,
+      "level": "E2",
+      "reason": "检索/问答主要是 prompt 链，确定性处理少",
+      "evidence": [
+        "knowledge_storm/storm_wiki/modules/knowledge_curation.py:204-222"
+      ],
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "问题生成、回答均由 LLM 完成，无规则兜底",
+          "evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:207-231"
+        },
+        {
+          "points": 1,
+          "reason": "无仓库源码审查",
+          "evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:181"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "raw": 8,
+      "level": "E2",
+      "reason": "URL+snippet 可追溯，但无行号与等级",
+      "evidence": [
+        "knowledge_storm/storm_wiki/modules/storm_dataclass.py:65-80"
+      ],
+      "deductions": [
+        {
+          "points": 5,
+          "reason": "证据粒度是网页片段，不能定位到源码行",
+          "evidence": "knowledge_storm/storm_wiki/modules/storm_dataclass.py:73-79"
+        },
+        {
+          "points": 2,
+          "reason": "无证据等级/未验证标注",
+          "evidence": "knowledge_storm/storm_wiki/modules/storm_dataclass.py:93-97"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "raw": 5,
+      "level": "E1",
+      "reason": "无测试目录，本轮未运行",
+      "evidence": [
+        "facts.tests.present=false"
+      ],
+      "deductions": [
+        {
+          "points": 6,
+          "reason": "无自动化测试",
+          "evidence": "facts.tests.present=false"
+        },
+        {
+          "points": 4,
+          "reason": "未安装依赖/未跑主流程",
+          "evidence": "knowledge_storm/storm_wiki/engine.py:341"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "raw": 3,
+      "level": "E2",
+      "reason": "最后提交 2025-09-30，已 14.2 个月",
+      "evidence": [
+        "facts.commit_date=2025-09-30"
+      ],
+      "deductions": [
+        {
+          "points": 7,
+          "reason": "14.2 个月无提交，依赖与服务兼容性风险高",
+          "evidence": "facts.commit_date=2025-09-30"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "raw": 7,
+      "level": "E2",
+      "reason": "Python 包可安装，但依赖 dspy/检索服务",
+      "evidence": [
+        "knowledge_storm/storm_wiki/engine.py:341"
+      ],
+      "deductions": [
+        {
+          "points": 3,
+          "reason": "安装链较重，需 LLM 与检索后端",
+          "evidence": "knowledge_storm/storm_wiki/engine.py:341"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "raw": 3,
+      "level": "E1",
+      "reason": "默认联网检索，依赖面未审计",
+      "evidence": [
+        "knowledge_storm/storm_wiki/modules/knowledge_curation.py:214"
+      ],
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "默认联网检索任意 URL",
+          "evidence": "knowledge_storm/storm_wiki/modules/knowledge_curation.py:214"
+        },
+        {
+          "points": 1,
+          "reason": "依赖面未完整审计",
+          "evidence": "knowledge_storm/storm_wiki/engine.py:21"
+        }
+      ]
+    }
+  ]
+}

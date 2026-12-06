@@ -1,0 +1,244 @@
+{
+  "repo": "assafelovic/gpt-researcher",
+  "commit": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "notes": "可借鉴的是查询规划与并发检索循环，不是它的引用/证据模型。",
+  "criteria_hits": [
+    {
+      "id": "M1",
+      "text": "多源候选发现：至少覆盖 GitHub 仓库/代码/Issue/PR 中两类检索面",
+      "weight": 3,
+      "met": false,
+      "evidence": "检索面是 web/local/vector，不含 GitHub 多检索面"
+    },
+    {
+      "id": "M2",
+      "text": "查询规划与迭代扩展：能自动生成、改写并执行多轮查询",
+      "weight": 3,
+      "met": true,
+      "evidence": "gpt_researcher/skills/researcher.py:395-428"
+    },
+    {
+      "id": "M3",
+      "text": "候选去重、分类与优先级排序",
+      "weight": 3,
+      "met": false,
+      "evidence": "只有 URL 去重，无候选分层排序"
+    },
+    {
+      "id": "M4",
+      "text": "固定 commit 的仓库级源码审查：clone、读文件、定位符号",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到 clone/符号定位"
+    },
+    {
+      "id": "M5",
+      "text": "README/依赖/提交历史/Issue/PR 的综合事实提取",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到 README/依赖/提交/Issue 综合"
+    },
+    {
+      "id": "M6",
+      "text": "把项目能力拆成可复用机制/工作流的结构化产物",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到机制提取"
+    },
+    {
+      "id": "M7",
+      "text": "统一量表评分与 A/B/C/D 决策",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到统一评分"
+    },
+    {
+      "id": "M8",
+      "text": "证据台账：path:line、证据等级、未验证标记",
+      "weight": 3,
+      "met": false,
+      "evidence": "引用仅 URL 级"
+    },
+    {
+      "id": "M9",
+      "text": "中断续跑与失败恢复",
+      "weight": 3,
+      "met": false,
+      "evidence": "未找到断点续跑"
+    },
+    {
+      "id": "M10",
+      "text": "WorkBuddy 适配：Windows 本地可运行、CLI/MCP 入口、License 允许",
+      "weight": 3,
+      "met": true,
+      "evidence": "gpt_researcher/agent.py:364"
+    },
+    {
+      "id": "S1",
+      "text": "多 Agent/Skill 编排能力",
+      "weight": 1,
+      "met": false,
+      "evidence": "有 subtopic 研究者，但不构成可复用 Skill 编排"
+    },
+    {
+      "id": "S2",
+      "text": "独立验证或测试机制",
+      "weight": 1,
+      "met": false,
+      "evidence": "测试未执行"
+    },
+    {
+      "id": "S3",
+      "text": "维护活跃且 License 清晰",
+      "weight": 1,
+      "met": true,
+      "evidence": "facts.license.spdx_guess=Apache-2.0; facts.commit_date=2026-11-28"
+    },
+    {
+      "id": "S4",
+      "text": "最小权限、低副作用",
+      "weight": 1,
+      "met": false,
+      "evidence": "默认联网抓取任意 URL，未做域名/权限约束"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D2",
+      "raw": 13,
+      "level": "E2",
+      "reason": "有规划→并发检索→汇总闭环",
+      "evidence": [
+        "gpt_researcher/skills/researcher.py:395-431"
+      ],
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "依赖外部搜索 API，缺 key 时能力受限",
+          "evidence": "gpt_researcher/skills/researcher.py:890"
+        },
+        {
+          "points": 1,
+          "reason": "子查询失败只过滤空结果，无重规划/自纠错",
+          "evidence": "gpt_researcher/skills/researcher.py:429-431"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "raw": 12,
+      "level": "E2",
+      "reason": "检索编排实现完整，但核心答案仍由 LLM 生成",
+      "evidence": [
+        "gpt_researcher/skills/researcher.py:551-695"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "无确定性候选筛选/评分，质量依赖 prompt 与模型",
+          "evidence": "gpt_researcher/skills/researcher.py:551"
+        },
+        {
+          "points": 1,
+          "reason": "无仓库源码审查",
+          "evidence": "gpt_researcher/skills/researcher.py:169-195"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "raw": 7,
+      "level": "E2",
+      "reason": "有 URL 级来源，无行号级证据",
+      "evidence": [
+        "gpt_researcher/agent.py:705-721"
+      ],
+      "deductions": [
+        {
+          "points": 5,
+          "reason": "引用只能追到网页，不能追到句/段/行",
+          "evidence": "gpt_researcher/agent.py:705-721"
+        },
+        {
+          "points": 3,
+          "reason": "无证据等级与未验证标注",
+          "evidence": "gpt_researcher/agent.py:721"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "raw": 9,
+      "level": "E2",
+      "reason": "有测试与 CLI，但本轮未运行",
+      "evidence": [
+        "facts.tests.present=true"
+      ],
+      "deductions": [
+        {
+          "points": 4,
+          "reason": "测试未执行",
+          "evidence": "facts.tests.present=true"
+        },
+        {
+          "points": 2,
+          "reason": "端到端需 LLM+搜索 key，未在 WorkBuddy 跑通",
+          "evidence": "gpt_researcher/agent.py:364"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "raw": 8,
+      "level": "E2",
+      "reason": "更新活跃，但抽象层随功能膨胀",
+      "evidence": [
+        "facts.commit_date=2026-11-28"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "retriever/MCP/skills 多层抽象，维护成本上升",
+          "evidence": "gpt_researcher/skills/researcher.py:342-393"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "raw": 8,
+      "level": "E2",
+      "reason": "Python 包 + CLI，可被 agent 调用",
+      "evidence": [
+        "gpt_researcher/agent.py:364"
+      ],
+      "deductions": [
+        {
+          "points": 2,
+          "reason": "依赖较多，且需要 LLM 与搜索服务 key",
+          "evidence": "gpt_researcher/skills/researcher.py:1065"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "raw": 3,
+      "level": "E1",
+      "reason": "默认联网抓取，依赖面较大",
+      "evidence": [
+        "gpt_researcher/skills/researcher.py:890"
+      ],
+      "deductions": [
+        {
+          "points": 1,
+          "reason": "默认可抓取任意 URL，缺域名白名单",
+          "evidence": "gpt_researcher/skills/researcher.py:890"
+        },
+        {
+          "points": 1,
+          "reason": "依赖面未完整审计",
+          "evidence": "gpt_researcher/agent.py:42"
+        }
+      ]
+    }
+  ]
+}

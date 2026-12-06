@@ -1,0 +1,257 @@
+{
+  "repo": "github/github-mcp-server",
+  "url": "https://github.com/github/github-mcp-server",
+  "slug": "github__github-mcp-server",
+  "acquired_at": "2026-12-06T12:45:58+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\bench01\\clones\\github__github-mcp-server",
+  "commit": "0f01201313c2858dd127010aa04262747054463c",
+  "commit_date": "2026-12-04T14:47:11+01:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 750,
+    "dir_count": 172,
+    "total_kb": 7723.0,
+    "top_level": [
+      ".dockerignore",
+      ".gemini-plugin",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".golangci.yml",
+      ".goreleaser.yaml",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "Dockerfile",
+      "LICENSE",
+      "README.md",
+      "SECURITY.md",
+      "SUPPORT.md",
+      "agent-plugin",
+      "cmd",
+      "docs",
+      "e2e",
+      "gemini-extension.json",
+      "go.mod",
+      "go.sum",
+      "internal",
+      "pkg",
+      "script",
+      "server.json",
+      "third-party",
+      "third-party-licenses.darwin.md",
+      "third-party-licenses.linux.md",
+      "third-party-licenses.windows.md",
+      "ui"
+    ],
+    "loc_total": 179107,
+    "loc_by_ext": {
+      ".go": 153396,
+      ".md": 11191,
+      ".yml": 5288,
+      ".tsx": 4519,
+      ".json": 3476,
+      ".txt": 487,
+      ".ts": 329,
+      ".html": 169,
+      ".css": 148,
+      ".sh": 46
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "Dockerfile",
+      "kind": "manifest"
+    },
+    {
+      "path": "go.mod",
+      "kind": "manifest"
+    }
+  ],
+  "deps": {
+    "files": [
+      "go.mod",
+      "ui/package.json"
+    ],
+    "python": [],
+    "node": [],
+    "other": [
+      "github.com/go-chi/chi/v5",
+      "github.com/go-viper/mapstructure/v2",
+      "github.com/google/go-github/v92",
+      "github.com/google/jsonschema-go",
+      "github.com/josephburnett/jd/v2",
+      "github.com/lithammer/fuzzysearch",
+      "github.com/microcosm-cc/bluemonday",
+      "github.com/modelcontextprotocol/go-sdk",
+      "github.com/muesli/cache2go",
+      "github.com/segmentio/encoding",
+      "github.com/shurcooL/githubv4",
+      "github.com/shurcooL/graphql",
+      "github.com/spf13/cobra",
+      "github.com/spf13/pflag",
+      "github.com/spf13/viper",
+      "github.com/stretchr/testify",
+      "github.com/yosida95/uritemplate/v3",
+      "go.yaml.in/yaml/v3",
+      "golang.org/x/net",
+      "golang.org/x/oauth2",
+      "github.com/aymerick/douceur",
+      "github.com/fsnotify/fsnotify",
+      "github.com/google/go-querystring",
+      "github.com/gorilla/css",
+      "github.com/inconshreveable/mousetrap",
+      "github.com/pelletier/go-toml/v2",
+      "github.com/sagikazarmark/locafero",
+      "github.com/segmentio/asm",
+      "github.com/sourcegraph/conc",
+      "github.com/spf13/afero",
+      "github.com/spf13/cast",
+      "github.com/stretchr/objx",
+      "github.com/subosito/gotenv",
+      "golang.org/x/sync",
+      "golang.org/x/sys",
+      "golang.org/x/text",
+      "golang.org/x/time"
+    ]
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "ui/src/lib/uiGetResult.test.ts"
+    ],
+    "count": 1,
+    "ci": [
+      ".github/workflows/close-inactive-issues.yml",
+      ".github/workflows/code-scanning.yml",
+      ".github/workflows/docker-publish.yml",
+      ".github/workflows/docs-check.yml",
+      ".github/workflows/go.yml",
+      ".github/workflows/goreleaser.yml",
+      ".github/workflows/issue-triage.lock.yml",
+      ".github/workflows/issue-triage.md",
+      ".github/workflows/license-check.yml",
+      ".github/workflows/lint.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "docs/installation-guides/install-codex.md",
+        "line": 67,
+        "snippet": "env = { GITHUB_PERSONAL_ACCESS_TOKEN = \"ghp_your_token_here\" }"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "internal/oauth/manager_test.go",
+        "line": 306,
+        "snippet": "f.deviceToken = \"gho_device_token\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "internal/oauth/manager_test.go",
+        "line": 327,
+        "snippet": "f.deviceToken = \"gho_device_token\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "internal/oauth/manager_test.go",
+        "line": 343,
+        "snippet": "f.deviceToken = \"gho_device_token\""
+      },
+      {
+        "pattern": "bypass_flag",
+        "severity": "medium",
+        "why": "绕过安全确认",
+        "file": "docs/feature-flags.md",
+        "line": 84,
+        "snippet": "consent even with `/allow-all` or `--yolo`. Discovery, command naming and consent"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "docs/toolsets-and-icons.md",
+        "line": 67,
+        "snippet": "- Ubuntu/Debian: `sudo apt-get install librsvg2-bin`"
+      }
+    ],
+    "scanned_files": 472,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-12-04|build(deps): bump the minor-actions-dependencies group with 5 updates (#4021)"
+  ],
+  "key_files": [
+    "README.md",
+    "go.mod",
+    "ui/package.json",
+    "LICENSE",
+    "pkg/github/issues_test.go",
+    "pkg/github/repositories_test.go",
+    "pkg/github/pullrequests_test.go",
+    "pkg/github/issues.go",
+    "pkg/github/repositories.go"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "pkg/github/issues_test.go",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pkg/github/repositories_test.go",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pkg/github/pullrequests_test.go",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "go.mod",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "ui/package.json",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "ui/src/lib/uiGetResult.test.ts",
+      "why": "测试样例"
+    }
+  ]
+}

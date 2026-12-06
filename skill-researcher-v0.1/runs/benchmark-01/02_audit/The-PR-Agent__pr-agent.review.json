@@ -1,0 +1,107 @@
+{
+  "repo": "The-PR-Agent/pr-agent",
+  "commit": "c5af43a14fc9830574e37edce3b7a85a31d68555",
+  "slug": "The-PR-Agent__pr-agent",
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "命令式架构：PRReviewer 等命令类 + git_providers 平台适配",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pr_agent/commands/pr_reviewer.py:338",
+        "pr_agent/commands/pr_description.py:199"
+      ]
+    },
+    {
+      "id": "C2",
+      "statement": "diff 进入模型前做 token 预算打包、压缩与多 patch 切分",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pr_agent/algo/pr_processing.py:223",
+        "pr_agent/algo/pr_processing.py:471",
+        "pr_agent/algo/pr_processing.py:790"
+      ]
+    },
+    {
+      "id": "C3",
+      "statement": "用 diff 指纹+head SHA+目标分支判定是否可跳过重复运行",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pr_agent/algo/unchanged_diff.py:120-156"
+      ]
+    },
+    {
+      "id": "C4",
+      "statement": "运行失败会发布可追踪的失败通知，并在下次运行时更新/移除",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pr_agent/commands/pr_reviewer.py:522-556"
+      ]
+    },
+    {
+      "id": "C5",
+      "statement": "支持 per-commit 增量评审",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pr_agent/commands/pr_reviewer.py:487-493"
+      ]
+    },
+    {
+      "id": "C6",
+      "statement": "评审结果通过 git_provider.publish_comment 发布到 PR",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pr_agent/commands/pr_reviewer.py:568-580"
+      ]
+    },
+    {
+      "id": "C7",
+      "statement": "输入是 PR diff，不含仓库级源码审查与提交历史综合",
+      "verdict": "Confirmed",
+      "evidence": [
+        "pr_agent/commands/pr_reviewer.py:487-520"
+      ]
+    },
+    {
+      "id": "C8",
+      "statement": "代码面大（831 文件），含 telemetry/servers 等多入口",
+      "verdict": "Partial",
+      "evidence": [
+        "facts.file_count=831"
+      ]
+    }
+  ],
+  "files_read": [
+    {
+      "path": "pr_agent/commands/pr_reviewer.py",
+      "what": "评审命令入口、跳过、失败通知"
+    },
+    {
+      "path": "pr_agent/algo/pr_processing.py",
+      "what": "diff 压缩、token 预算、多 patch"
+    },
+    {
+      "path": "pr_agent/algo/unchanged_diff.py",
+      "what": "diff 指纹幂等跳过"
+    }
+  ],
+  "unverified": [
+    "未执行任何评审命令（需 LLM key 与 Git 平台 token）",
+    "未验证 telemetry 是否默认开启及上报范围"
+  ],
+  "verification": [
+    {
+      "what": "静态审查：git rev-parse HEAD 核对固定 commit",
+      "command": "git -C clones/The-PR-Agent__pr-agent rev-parse HEAD",
+      "exit": 0,
+      "output": "c5af43a14fc9830574e37edce3b7a85a31d68555"
+    },
+    {
+      "what": "静态审查：audit_repo.py --local 生成 facts（不含目标项目执行）",
+      "command": "python skill-researcher/scripts/audit_repo.py --local ...",
+      "exit": 0,
+      "output": "facts.json generated"
+    }
+  ],
+  "review_mode": "A 静态审查（未执行目标项目；B/C 均未做）"
+}

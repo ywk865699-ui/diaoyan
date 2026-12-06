@@ -1,0 +1,207 @@
+{
+  "repo": "thinkwee/BibGuard",
+  "url": "https://github.com/thinkwee/BibGuard",
+  "slug": "thinkwee__BibGuard",
+  "acquired_at": "2026-12-06T18:28:23+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\sr_publish\\diaoyan\\skill-researcher-v0.1\\runs\\benchmark-03\\clones\\thinkwee__BibGuard",
+  "commit": "ea5bc25ea7784c3844122c42cebbe99772ed3d46",
+  "commit_date": "2026-05-06T11:37:36+01:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 65,
+    "dir_count": 13,
+    "total_kb": 2439.1,
+    "top_level": [
+      ".gitignore",
+      "README.md",
+      "app.py",
+      "app_helper.py",
+      "assets",
+      "bibguard.yaml",
+      "gradio.png",
+      "logo.png",
+      "main.py",
+      "requirements.txt",
+      "scripts",
+      "src",
+      "test"
+    ],
+    "loc_total": 14831,
+    "loc_by_ext": {
+      ".py": 11886,
+      ".json": 1919,
+      ".html": 458,
+      ".md": 276,
+      ".yaml": 230,
+      ".sh": 53,
+      ".txt": 9
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "main.py",
+      "kind": "cli"
+    },
+    {
+      "path": "app.py",
+      "kind": "cli"
+    },
+    {
+      "path": "app_helper.py",
+      "kind": "script"
+    },
+    {
+      "path": "scripts/install-hook.sh",
+      "kind": "script"
+    },
+    {
+      "path": "src/__init__.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "requirements.txt"
+    ],
+    "python": [
+      "PyYAML",
+      "Unidecode",
+      "beautifulsoup4",
+      "bibtexparser",
+      "gradio",
+      "lxml",
+      "requests",
+      "requests-cache",
+      "rich"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "test/report.html",
+      "test/report.json"
+    ],
+    "count": 2,
+    "ci": []
+  },
+  "license": {
+    "file": null,
+    "spdx_guess": "none",
+    "first_line": ""
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "src/analyzers/llm_evaluator.py",
+        "line": 248,
+        "snippet": "response = requests.post("
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "src/analyzers/llm_evaluator.py",
+        "line": 279,
+        "snippet": "response = requests.post("
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "src/analyzers/llm_evaluator.py",
+        "line": 306,
+        "snippet": "response = requests.post("
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "src/analyzers/llm_evaluator.py",
+        "line": 337,
+        "snippet": "response = requests.post("
+      }
+    ],
+    "scanned_files": 60,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-05-06|update readme"
+  ],
+  "key_files": [
+    "README.md",
+    "main.py",
+    "app.py",
+    "app_helper.py",
+    "scripts/install-hook.sh",
+    "src/__init__.py",
+    "requirements.txt",
+    "src/report/generator.py",
+    "src/report/html_report.py",
+    "src/analyzers/metadata_comparator.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "main.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "app.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "app_helper.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "scripts/install-hook.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "src/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "app.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/report/generator.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/report/html_report.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "requirements.txt",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "test/report.html",
+      "why": "测试样例"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+src/cli.ts:99999 => True errors: []
+no/such/dir/cli.ts:1 => True errors: []
+src/quick-check.ts:10-20 => True errors: []
+README.md:9999 => True errors: []

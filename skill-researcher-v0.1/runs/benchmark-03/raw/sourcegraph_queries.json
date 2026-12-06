@@ -1,0 +1,29 @@
+{
+  "endpoint": "https://sourcegraph.com/.api/search/stream",
+  "query_mode": "literal code search, count:100, type:file",
+  "queries": [
+    {
+      "id": "SG1",
+      "query": "api.crossref.org/works",
+      "raw_file": "raw/sourcegraph_crossref_api.txt",
+      "notable_repos": ["dr-dumpling/PaperSearch", "ChazY11/medradar", "datawhalechina/hello-agents", "gwern/gwern.net", "eval-exec/neomacs"]
+    },
+    {
+      "id": "SG2",
+      "query": "retractionwatch",
+      "raw_file": "raw/sourcegraph_retractionwatch.txt",
+      "notable_repos": ["yadnuses/Academic-Detective", "Imbad0202/academic-research-skills-codex", "YCC-Lover/research-starter-skills"]
+    },
+    {
+      "id": "SG3",
+      "query": "api.openalex.org/works",
+      "raw_file": "raw/sourcegraph_openalex_api.txt",
+      "notable_repos": ["amos689/paper-preflight", "sgoldenlab/simba", "khoj-ai/openpaper", "zhuyansen/agent-skills-hub"]
+    }
+  ],
+  "limitations": [
+    "Sourcegraph public index does not cover all GitHub repositories.",
+    "The query is a code literal, so it finds projects that call a source API, not projects that implement all required behavior.",
+    "GitHub code search without a token returned HTTP 401 at raw/github_code_search_401.txt."
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "generated_at": "2026-12-06T19:00:00+08:00",
+  "task": "200-ref bibliography verification on Windows, no paid API key, DOI/arXiv/title-author-year + retraction, structured evidence, BibTeX/Zotero integration",
+  "raw_pool": {
+    "s1_keyword_baseline": 10,
+    "s2_keyword_expansion": 73,
+    "non_keyword": "awesome list + Sourcegraph code search; no fixed count because hits are code locations, not repos"
+  },
+  "candidate_limit": 15,
+  "candidates": [
+    {
+      "id": "B03-C01",
+      "repo": "tobiasosDev/citecheck",
+      "url": "https://github.com/tobiasosDev/citecheck",
+      "stars": 5,
+      "license": "MIT",
+      "source_strategy": "S3 ecosystem aggregation (awesome list)",
+      "source_ref": "clones/awesome-scientific-writing/README.md:54 @ f4a041f9b029662debe237ba1098fe793070ccfe",
+      "disposition": "finalist",
+      "note": "Not present in the 73 keyword-expansion results."
+    },
+    {
+      "id": "B03-C02",
+      "repo": "amos689/paper-preflight",
+      "url": "https://github.com/amos689/paper-preflight",
+      "stars": 278,
+      "license": "MIT",
+      "source_strategy": "S4 code-level feature (Sourcegraph)",
+      "source_ref": "raw/sourcegraph_openalex_api.txt; raw/sourcegraph_summary.json",
+      "disposition": "finalist",
+      "note": "Not present in the 73 keyword-expansion results."
+    },
+    {
+      "id": "B03-C03",
+      "repo": "markrussinovich/refchecker",
+      "url": "https://github.com/markrussinovich/refchecker",
+      "stars": 588,
+      "license": "MIT",
+      "source_strategy": "S2 keyword expansion",
+      "source_ref": "raw/s2_keyword_expansion.jsonl query=retraction in:readme citation",
+      "disposition": "finalist",
+      "note": "Largest project in the pool; E2 only because not run."
+    },
+    {
+      "id": "B03-C04",
+      "repo": "merfanian/Bibtex-Verifier",
+      "url": "https://github.com/merfanian/Bibtex-Verifier",
+      "stars": 154,
+      "license": "MIT",
+      "source_strategy": "S2 keyword expansion",
+      "source_ref": "raw/s2_keyword_expansion.jsonl query=retraction in:readme citation",
+      "disposition": "finalist",
+      "note": "Browser-only; no CLI/MCP/JSON export."
+    },
+    {
+      "id": "B03-C05",
+      "repo": "thinkwee/BibGuard",
+      "url": "https://github.com/thinkwee/BibGuard",
+      "stars": 141,
+      "license": "none",
+      "source_strategy": "S2 keyword expansion",
+      "source_ref": "raw/s2_keyword_expansion.jsonl query=retraction in:readme citation",
+      "disposition": "finalist_negative_control",
+      "note": "Included to test the no-license gate and the test-detection heuristic; not a reuse recommendation."
+    },
+    {
+      "id": "B03-C06",
+      "repo": "gianlucasb/hallucinator",
+      "url": "https://github.com/gianlucasb/hallucinator",
+      "stars": 414,
+      "license": "AGPL-3.0",
+      "source_strategy": "S2 keyword expansion",
+      "source_ref": "raw/s2_keyword_expansion.jsonl query=retraction in:readme citation",
+      "disposition": "screened_out",
+      "note": "AGPL-3.0; README installs via curl | sh (README.md:30,43); 106,954 LOC. Not run."
+    },
+    {
+      "id": "B03-C07",
+      "repo": "aivolcano/CiteScan",
+      "url": "https://github.com/aivolcano/CiteScan",
+      "stars": 237,
+      "license": "MIT",
+      "source_strategy": "S2 keyword expansion",
+      "source_ref": "raw/s2_keyword_expansion.jsonl query=crossref in:readme bibtex",
+      "disposition": "not_deep_audited",
+      "note": "Description focuses on converting second-hand citations to official versions; lower fit with retraction+structured evidence. No source audit, so no capability conclusion."
+    },
+    {
+      "id": "B03-C08",
+      "repo": "ZhangNy301/citation-assistant",
+      "url": "https://github.com/ZhangNy301/citation-assistant",
+      "stars": 237,
+      "license": "none",
+      "source_strategy": "S2 keyword expansion",
+      "source_ref": "raw/s2_keyword_expansion.jsonl query=crossref in:readme bibtex",
+      "disposition": "screened_out",
+      "note": "No license; Claude Code skill; not deep-audited."
+    },
+    {
+      "id": "B03-C09",
+      "repo": "lidianycs/cerca",
+      "url": "https://github.com/lidianycs/cerca",
+      "stars": 116,
+      "license": "AGPL-3.0",
+      "source_strategy": "S2 keyword expansion",
+      "source_ref": "raw/s2_keyword_expansion.jsonl query=\"reference extraction\" in:readme",
+      "disposition": "screened_out",
+      "note": "AGPL-3.0; citation extraction focus; not deep-audited."
+    },
+    {
+      "id": "B03-C10",
+      "repo": "Moonweave-Research/ref-verify",
+      "url": "https://github.com/Moonweave-Research/ref-verify",
+      "stars": 21,
+      "license": "MIT",
+      "source_strategy": "S1 direct keyword baseline",
+      "source_ref": "raw/s1_keyword_baseline.jsonl query=\"retraction\" bibliography",
+      "disposition": "not_deep_audited",
+      "note": "Small Claude Code skill; no audit budget. No capability conclusion."
+    },
+    {
+      "id": "B03-C11",
+      "repo": "andyed/science-agent",
+      "url": "https://github.com/andyed/science-agent",
+      "stars": 25,
+      "license": "MIT",
+      "source_strategy": "S1 direct keyword baseline",
+      "source_ref": "raw/s1_keyword_baseline.jsonl query=\"bibtex\" validator",
+      "disposition": "screened_out",
+      "note": "Broad scientific-collaboration agent, not a dedicated bibliography verifier."
+    },
+    {
+      "id": "B03-C12",
+      "repo": "jenniferbk/apa-reference-checker",
+      "url": "https://github.com/jenniferbk/apa-reference-checker",
+      "stars": 3,
+      "license": "MIT",
+      "source_strategy": "S1 direct keyword baseline",
+      "source_ref": "raw/s1_keyword_baseline.jsonl query=\"reference checker\" citation",
+      "disposition": "screened_out",
+      "note": "AI-based APA formatting/checking; deterministic source verification not established."
+    },
+    {
+      "id": "B03-C13",
+      "repo": "Sydney-Informatics-Hub/RefCheckAI",
+      "url": "https://github.com/Sydney-Informatics-Hub/RefCheckAI",
+      "stars": 4,
+      "license": "none",
+      "source_strategy": "S1 direct keyword baseline",
+      "source_ref": "raw/s1_keyword_baseline.jsonl query=\"reference checker\" citation",
+      "disposition": "screened_out",
+      "note": "Last push 2025-07-02 (>12 months at 2026-12-06); no license; not deep-audited."
+    },
+    {
+      "id": "B03-C14",
+      "repo": "citation-file-format/cffconvert",
+      "url": "https://github.com/citation-file-format/cffconvert",
+      "stars": 144,
+      "license": "Apache-2.0",
+      "source_strategy": "S1 direct keyword baseline",
+      "source_ref": "raw/s1_keyword_baseline.jsonl query=\"bibtex\" validator",
+      "disposition": "screened_out",
+      "note": "Validates/converts CITATION.cff; does not verify a paper's bibliography against scholarly sources."
+    },
+    {
+      "id": "B03-C15",
+      "repo": "texworld/betterbib",
+      "url": "https://github.com/texworld/betterbib",
+      "stars": 842,
+      "license": "unknown (API null)",
+      "source_strategy": "S2 keyword expansion",
+      "source_ref": "raw/s2_keyword_expansion.jsonl query=crossref in:readme bibtex",
+      "disposition": "screened_out",
+      "note": "Metadata updater/linter, not a retraction-aware verifier; license not confirmed because it was not deep-audited. Boundary case for D1."
+    }
+  ],
+  "finalists": [
+    "tobiasosDev/citecheck",
+    "amos689/paper-preflight",
+    "markrussinovich/refchecker",
+    "merfanian/Bibtex-Verifier",
+    "thinkwee/BibGuard"
+  ]
+}

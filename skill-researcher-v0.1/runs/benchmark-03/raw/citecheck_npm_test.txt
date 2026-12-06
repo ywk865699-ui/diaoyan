@@ -1,0 +1,6 @@
+
+> citecheck@1.4.0 test
+> bun test
+
+'bun' is not recognized as an internal or external command,
+operable program or batch file.

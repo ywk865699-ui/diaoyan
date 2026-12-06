@@ -1,0 +1,292 @@
+{
+  "repo": "amos689/paper-preflight",
+  "url": "https://github.com/amos689/paper-preflight",
+  "slug": "amos689__paper-preflight",
+  "acquired_at": "2026-12-06T18:35:41+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\sr_publish\\diaoyan\\skill-researcher-v0.1\\runs\\benchmark-03\\clones\\amos689__paper-preflight",
+  "commit": "e3c490b97fa1088558b91cf414765c69fb34980a",
+  "commit_date": "2026-12-06T01:42:54+08:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 770,
+    "dir_count": 45,
+    "total_kb": 10739.8,
+    "top_level": [
+      ".claude-plugin",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".pre-commit-config.yaml",
+      ".pre-commit-hooks.yaml",
+      ".python-version",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "README.zh-CN.md",
+      "SECURITY.md",
+      "THIRD_PARTY_NOTICES.md",
+      "action.yml",
+      "docs",
+      "evals",
+      "examples",
+      "glama.json",
+      "plugins",
+      "pyproject.toml",
+      "scripts",
+      "server.json",
+      "space",
+      "src",
+      "tests",
+      "uv.lock"
+    ],
+    "loc_total": 87208,
+    "loc_by_ext": {
+      ".py": 32037,
+      ".toml": 26065,
+      ".json": 19161,
+      ".md": 9410,
+      ".yml": 496,
+      ".yaml": 37,
+      ".txt": 2
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "evals/docx_agreement.py",
+      "kind": "script"
+    },
+    {
+      "path": "evals/gptzero.py",
+      "kind": "script"
+    },
+    {
+      "path": "evals/live_smoke.py",
+      "kind": "script"
+    },
+    {
+      "path": "evals/museum.py",
+      "kind": "script"
+    },
+    {
+      "path": "evals/pdf_agreement.py",
+      "kind": "script"
+    },
+    {
+      "path": "evals/plaintext_badalova.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml",
+      "space/requirements.txt"
+    ],
+    "python": [
+      "bibtexparser",
+      "httpx",
+      "paper-preflight",
+      "platformdirs",
+      "pydantic",
+      "pylatexenc",
+      "pyyaml",
+      "rapidfuzz",
+      "rich",
+      "typer"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "tests/conftest.py",
+      "tests/fake_web.py",
+      "tests/test_api.py",
+      "tests/test_arxiv_source.py",
+      "tests/test_bbl.py",
+      "tests/test_bibtex.py",
+      "tests/test_bib_fetch.py",
+      "tests/test_bib_fix.py",
+      "tests/test_bib_ids.py",
+      "tests/test_bib_parse.py",
+      "tests/test_cache.py",
+      "tests/test_check_offline.py",
+      "tests/test_check_online.py",
+      "tests/test_chinese.py",
+      "tests/test_cli.py",
+      "tests/test_config.py",
+      "tests/test_docs_links.py",
+      "tests/test_documents.py",
+      "tests/test_docx.py",
+      "tests/test_evaluation.py",
+      "tests/test_formats.py",
+      "tests/test_identifier_lint.py",
+      "tests/test_json_schema.py",
+      "tests/test_match.py",
+      "tests/test_mcp_server.py"
+    ],
+    "count": 473,
+    "ci": [
+      ".github/workflows/action-selftest.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/live.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/space.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "evals/real_papers.py",
+        "line": 122,
+        "snippet": "HEADERS = {\"User-Agent\": \"paper-preflight-eval (https://github.com/amos689/paper-preflight)\"}"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "src/paper_preflight/support/verify.py",
+        "line": 70,
+        "snippet": ").eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "src/paper_preflight/support/verify.py",
+        "line": 97,
+        "snippet": ").eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "src/paper_preflight/support/verify.py",
+        "line": 128,
+        "snippet": "self.model.eval()  # type: ignore[no-untyped-call,unused-ignore]"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "src/paper_preflight/bib/docx.py",
+        "line": 197,
+        "snippet": "decoded = base64.b64decode(\"\".join(data.split()), validate=False)"
+      }
+    ],
+    "scanned_files": 735,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-12-06|Credit Fanglei Liu as the package author"
+  ],
+  "key_files": [
+    "README.md",
+    "evals/docx_agreement.py",
+    "evals/gptzero.py",
+    "evals/live_smoke.py",
+    "evals/museum.py",
+    "evals/pdf_agreement.py",
+    "evals/plaintext_badalova.py",
+    "pyproject.toml",
+    "space/requirements.txt",
+    "LICENSE",
+    "src/paper_preflight/match.py",
+    "tests/test_match.py"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "evals/docx_agreement.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "evals/gptzero.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "evals/live_smoke.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "evals/museum.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "evals/pdf_agreement.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "evals/plaintext_badalova.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "src/paper_preflight/match.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "tests/test_match.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/paper_preflight/verdict.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "space/requirements.txt",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "tests/conftest.py",
+      "why": "测试样例"
+    }
+  ]
+}

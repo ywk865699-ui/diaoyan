@@ -1,0 +1,69 @@
+{
+  "note": "Clones are local audit copies and are not committed. Reproduce with git clone + git checkout <commit>.",
+  "repos": [
+    {
+      "repo": "tobiasosDev/citecheck",
+      "url": "https://github.com/tobiasosDev/citecheck",
+      "commit": "ee45cc0b392c2eb0468ef3cd285adb9087320426",
+      "commit_date": "2026-07-30T08:59:25+02:00",
+      "license": "MIT",
+      "role": "finalist"
+    },
+    {
+      "repo": "amos689/paper-preflight",
+      "url": "https://github.com/amos689/paper-preflight",
+      "commit": "e3c490b97fa1088558b91cf414765c69fb34980a",
+      "commit_date": "2026-12-06T01:42:54+08:00",
+      "license": "MIT",
+      "role": "finalist"
+    },
+    {
+      "repo": "markrussinovich/refchecker",
+      "url": "https://github.com/markrussinovich/refchecker",
+      "commit": "684f9b3dfb0842f8b381e49fa5ee57b3e83c9e6a",
+      "commit_date": "2026-12-04T18:23:47Z",
+      "license": "MIT",
+      "role": "finalist"
+    },
+    {
+      "repo": "merfanian/Bibtex-Verifier",
+      "url": "https://github.com/merfanian/Bibtex-Verifier",
+      "commit": "7a2cee6c65ff65c974544ca0d4465db6e9ec3442",
+      "commit_date": "2026-11-16T12:09:19-06:00",
+      "license": "MIT",
+      "role": "finalist"
+    },
+    {
+      "repo": "thinkwee/BibGuard",
+      "url": "https://github.com/thinkwee/BibGuard",
+      "commit": "ea5bc25ea7784c3844122c42cebbe99772ed3d46",
+      "commit_date": "2026-05-06T11:37:36+01:00",
+      "license": "none",
+      "role": "finalist_negative_control"
+    },
+    {
+      "repo": "gianlucasb/hallucinator",
+      "url": "https://github.com/gianlucasb/hallucinator",
+      "commit": "bd077600717d7a88bbd27d2939e7f0cce33c5e13",
+      "commit_date": "2026-09-23T09:09:09-04:00",
+      "license": "AGPL-3.0",
+      "role": "screened_out"
+    },
+    {
+      "repo": "xihaian251/ml-research-audit",
+      "url": "https://github.com/xihaian251/ml-research-audit",
+      "commit": "aff49478fcb6da2247d85a0d7bc6bec37786f3ff",
+      "commit_date": "2026-10-07T22:39:20+08:00",
+      "license": "unknown",
+      "role": "historical_doctor_trace"
+    },
+    {
+      "repo": "writing-resources/awesome-scientific-writing",
+      "url": "https://github.com/writing-resources/awesome-scientific-writing",
+      "commit": "f4a041f9b029662debe237ba1098fe793070ccfe",
+      "commit_date": "2026-09-15T23:02:37+02:00",
+      "license": "unknown",
+      "role": "ecosystem_source"
+    }
+  ]
+}

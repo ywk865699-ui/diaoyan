@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-06T18:17:05+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "crossref in:readme bibtex stars:>=3 archived:false",
+      "at": "2026-12-06T18:17:05+08:00",
+      "status": 200,
+      "total_count": 864,
+      "returned": 20,
+      "taken": 20
+    },
+    {
+      "query": "retraction in:readme citation stars:>=3 archived:false",
+      "at": "2026-12-06T18:17:05+08:00",
+      "status": 200,
+      "total_count": 440,
+      "returned": 20,
+      "taken": 19
+    },
+    {
+      "query": "\"reference extraction\" in:readme stars:>=3 archived:false",
+      "at": "2026-12-06T18:17:05+08:00",
+      "status": 200,
+      "total_count": 270,
+      "returned": 20,
+      "taken": 19
+    },
+    {
+      "query": "doi in:readme bibliography stars:>=3 archived:false",
+      "at": "2026-12-06T18:17:05+08:00",
+      "status": 200,
+      "total_count": 3155,
+      "returned": 20,
+      "taken": 15
+    }
+  ],
+  "total_candidates": 73,
+  "added_this_run": 73
+}

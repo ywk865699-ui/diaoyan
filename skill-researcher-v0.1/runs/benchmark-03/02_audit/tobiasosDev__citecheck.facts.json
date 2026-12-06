@@ -1,0 +1,177 @@
+{
+  "repo": "tobiasosDev/citecheck",
+  "url": "https://github.com/tobiasosDev/citecheck",
+  "slug": "tobiasosDev__citecheck",
+  "acquired_at": "2026-12-06T18:27:27+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\sr_publish\\diaoyan\\skill-researcher-v0.1\\runs\\benchmark-03\\clones\\tobiasosDev__citecheck",
+  "commit": "ee45cc0b392c2eb0468ef3cd285adb9087320426",
+  "commit_date": "2026-07-30T08:59:25+02:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 61,
+    "dir_count": 12,
+    "total_kb": 362.6,
+    "top_level": [
+      ".claude-plugin",
+      ".github",
+      ".gitignore",
+      ".mcp.json",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "bench",
+      "bun.lock",
+      "examples",
+      "package-lock.json",
+      "package.json",
+      "skills",
+      "src",
+      "test",
+      "tsconfig.json"
+    ],
+    "loc_total": 8091,
+    "loc_by_ext": {
+      ".ts": 5599,
+      ".json": 1954,
+      ".md": 502,
+      ".yml": 36
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "package.json",
+      "kind": "manifest"
+    },
+    {
+      "path": "package.json",
+      "kind": "package_bin",
+      "detail": [
+        "citecheck",
+        "citecheck-mcp"
+      ]
+    },
+    {
+      "path": "package.json",
+      "kind": "npm_scripts",
+      "detail": [
+        "build",
+        "prepare",
+        "smoke",
+        "test"
+      ]
+    }
+  ],
+  "deps": {
+    "files": [
+      "package.json"
+    ],
+    "python": [],
+    "node": [
+      "@modelcontextprotocol/sdk",
+      "@retorquere/bibtex-parser",
+      "@types/node",
+      "mammoth",
+      "typescript",
+      "zod"
+    ],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "test/crossref.test.ts",
+      "test/document.test.ts",
+      "test/exports.test.ts",
+      "test/http-retry.test.ts",
+      "test/ingest.test.ts",
+      "test/locate-section.test.ts",
+      "test/match-network.test.ts",
+      "test/match-score.test.ts",
+      "test/match.test.ts",
+      "test/mcp-shape.test.ts",
+      "test/mcp-tools.test.ts",
+      "test/openalex.test.ts",
+      "test/parse-bibliography.test.ts",
+      "test/parsers.test.ts",
+      "test/quick-check.test.ts",
+      "test/salvage.test.ts",
+      "test/segment.test.ts"
+    ],
+    "count": 17,
+    "ci": [
+      ".github/workflows/ci.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [],
+    "scanned_files": 57,
+    "skipped_binary_or_large": 0
+  },
+  "recent_commits": [
+    "2026-07-30|fix: identify candidates on authors and year, not title alone (v1.4.0)"
+  ],
+  "key_files": [
+    "README.md",
+    "package.json",
+    "LICENSE",
+    "test/match.test.ts",
+    "test/match-score.test.ts",
+    "src/quick-check.ts",
+    "src/match-score.ts",
+    "src/references/match.ts"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "package.json",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "test/match.test.ts",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "test/match-score.test.ts",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/quick-check.ts",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "package.json",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "test/crossref.test.ts",
+      "why": "测试样例"
+    }
+  ]
+}

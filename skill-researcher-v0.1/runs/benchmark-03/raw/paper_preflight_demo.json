@@ -1,0 +1,618 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "paper-preflight",
+    "version": "1.0.0"
+  },
+  "run": {
+    "complete": true,
+    "started_at": "2026-12-06T10:39:07+00:00",
+    "finished_at": "2026-12-06T10:39:30+00:00",
+    "build_data": null,
+    "notes": []
+  },
+  "project": {
+    "root": "D:/Temp/sr_publish/diaoyan/skill-researcher-v0.1/runs/benchmark-03/clones/amos689__paper-preflight/examples/demo-paper",
+    "main": "main.tex",
+    "bib_files": [
+      "refs.bib"
+    ],
+    "entries": 12,
+    "cited_keys": 12
+  },
+  "summary": {
+    "errors": 5,
+    "warnings": 4,
+    "infos": 3,
+    "total_findings": 12
+  },
+  "verification": {
+    "mode": "online",
+    "verdicts": {
+      "verified": 7,
+      "metadata_mismatch": 1,
+      "identifier_conflict": 1,
+      "not_found": 1,
+      "cannot_determine": 1
+    },
+    "unverified_offline": 0,
+    "sources": {
+      "arxiv": {
+        "requests": 1,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      },
+      "cran": {
+        "requests": 0,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      },
+      "crossref": {
+        "requests": 5,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      },
+      "datacite": {
+        "requests": 0,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      },
+      "dblp": {
+        "requests": 5,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      },
+      "doiorg": {
+        "requests": 1,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      },
+      "github": {
+        "requests": 0,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      },
+      "huggingface": {
+        "requests": 0,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      },
+      "openalex": {
+        "requests": 1,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      },
+      "openlibrary": {
+        "requests": 2,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 1,
+        "unavailable": {}
+      },
+      "openml": {
+        "requests": 0,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      },
+      "pubmed": {
+        "requests": 0,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      },
+      "pypi": {
+        "requests": 0,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      },
+      "wayback": {
+        "requests": 0,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      },
+      "web": {
+        "requests": 0,
+        "cache_hits": 0,
+        "stale_hits": 0,
+        "negatives": 0,
+        "unavailable": {}
+      }
+    }
+  },
+  "references": [
+    {
+      "key": "vaswani2017attention",
+      "verdict": "verified",
+      "reasons": [],
+      "flags": [],
+      "matched": {
+        "source": "dblp",
+        "id": "conf/nips/VaswaniSPUJGKP17",
+        "title": "Attention is All you Need",
+        "year": 2017,
+        "venue": "NIPS",
+        "doi": null
+      },
+      "findings": []
+    },
+    {
+      "key": "he2016deep",
+      "verdict": "verified",
+      "reasons": [],
+      "flags": [],
+      "matched": {
+        "source": "crossref",
+        "id": "10.1109/cvpr.2016.90",
+        "title": "Deep Residual Learning for Image Recognition",
+        "year": 2016,
+        "venue": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+        "doi": "10.1109/cvpr.2016.90"
+      },
+      "findings": []
+    },
+    {
+      "key": "he2015residual",
+      "verdict": "verified",
+      "reasons": [],
+      "flags": [
+        "preprint_published"
+      ],
+      "matched": {
+        "source": "arxiv",
+        "id": "1512.03385",
+        "title": "Deep Residual Learning for Image Recognition",
+        "year": 2015,
+        "venue": "arXiv",
+        "doi": null
+      },
+      "findings": [
+        "f-8a87dc4042"
+      ]
+    },
+    {
+      "key": "devlin2019bert",
+      "verdict": "identifier_conflict",
+      "reasons": [],
+      "flags": [],
+      "matched": null,
+      "findings": [
+        "f-368e413e64"
+      ]
+    },
+    {
+      "key": "kingma2015adam",
+      "verdict": "metadata_mismatch",
+      "reasons": [],
+      "flags": [],
+      "matched": {
+        "source": "dblp",
+        "id": "journals/corr/KingmaB14",
+        "title": "Adam: A Method for Stochastic Optimization",
+        "year": 2015,
+        "venue": "ICLR (Poster)",
+        "doi": null
+      },
+      "findings": [
+        "f-20b05b481d"
+      ]
+    },
+    {
+      "key": "hendrycks2016gelu",
+      "verdict": "verified",
+      "reasons": [],
+      "flags": [],
+      "matched": {
+        "source": "arxiv",
+        "id": "1606.08415",
+        "title": "Gaussian Error Linear Units (GELUs)",
+        "year": 2016,
+        "venue": "arXiv",
+        "doi": null
+      },
+      "findings": []
+    },
+    {
+      "key": "lindqvist2024quantum",
+      "verdict": "not_found",
+      "reasons": [],
+      "flags": [],
+      "matched": null,
+      "findings": [
+        "f-fd7363068e"
+      ]
+    },
+    {
+      "key": "wakefield1998ileal",
+      "verdict": "verified",
+      "reasons": [],
+      "flags": [
+        "corrected",
+        "retracted"
+      ],
+      "matched": {
+        "source": "crossref",
+        "id": "10.1016/s0140-6736(97)11096-0",
+        "title": "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children",
+        "year": 1998,
+        "venue": "The Lancet",
+        "doi": "10.1016/s0140-6736(97)11096-0"
+      },
+      "findings": [
+        "f-17304ad209",
+        "f-1b056dc856"
+      ]
+    },
+    {
+      "key": "goodfellow2016deep",
+      "verdict": "verified",
+      "reasons": [],
+      "flags": [],
+      "matched": {
+        "source": "openlibrary",
+        "id": "/works/OL17801809W",
+        "title": "Deep Learning",
+        "year": 2016,
+        "venue": null,
+        "doi": null
+      },
+      "findings": []
+    },
+    {
+      "key": "zhou2016ml",
+      "verdict": "cannot_determine",
+      "reasons": [
+        "NON_LATIN_UNSUPPORTED",
+        "GREY_LITERATURE"
+      ],
+      "flags": [],
+      "matched": null,
+      "findings": [
+        "f-4e545080ca"
+      ]
+    },
+    {
+      "key": "tacl2019example",
+      "verdict": "verified",
+      "reasons": [],
+      "flags": [],
+      "matched": {
+        "source": "crossref",
+        "id": "10.1162/tacl_a_00276",
+        "title": "Natural Questions: A Benchmark for Question Answering Research",
+        "year": 2019,
+        "venue": "Transactions of the Association for Computational Linguistics",
+        "doi": "10.1162/tacl_a_00276"
+      },
+      "findings": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "f-b3d4f6b049",
+      "rule": "CIT001",
+      "severity": "error",
+      "key": "nonexistent2023",
+      "field": null,
+      "location": {
+        "file": "main.tex",
+        "line": 31,
+        "column": 81
+      },
+      "related": [],
+      "message": {
+        "en": "Citation key 'nonexistent2023' is not defined in any bibliography file (1 use(s)).",
+        "zh": "引用键 'nonexistent2023' 未在任何参考文献文件中定义（共被引用 1 次）。"
+      },
+      "data": {
+        "count": 1
+      }
+    },
+    {
+      "id": "f-368e413e64",
+      "rule": "REF001",
+      "severity": "error",
+      "key": "devlin2019bert",
+      "field": "doi",
+      "location": {
+        "file": "refs.bib",
+        "line": 43,
+        "column": 1
+      },
+      "related": [],
+      "message": {
+        "en": "The doi of 'devlin2019bert' (10.1109/cvpr.2016.90) resolves to a different work in Crossref: \"Deep Residual Learning for Image Recognition\" (He et al., 2016).",
+        "zh": "条目 'devlin2019bert' 的 doi（10.1109/cvpr.2016.90）在 Crossref 中指向另一篇作品：\"Deep Residual Learning for Image Recognition\"（He et al.，2016）。"
+      },
+      "data": {
+        "identifier": "10.1109/cvpr.2016.90",
+        "source": "Crossref",
+        "found_title": "Deep Residual Learning for Image Recognition",
+        "found_authors": "He et al.",
+        "found_year": 2016,
+        "remove": true
+      }
+    },
+    {
+      "id": "f-fd7363068e",
+      "rule": "REF003",
+      "severity": "error",
+      "key": "lindqvist2024quantum",
+      "field": null,
+      "location": {
+        "file": "refs.bib",
+        "line": 66,
+        "column": 1
+      },
+      "related": [],
+      "message": {
+        "en": "'lindqvist2024quantum' was not found in Crossref and dblp, and every source responded. Check that the work exists and that its title is correct.",
+        "zh": "在 Crossref 和 dblp 中均未找到 'lindqvist2024quantum'，且所有来源都已正常应答。请确认该作品确实存在、标题无误。"
+      },
+      "data": {
+        "sources": "Crossref and dblp",
+        "sources_zh": "Crossref 和 dblp",
+        "searched": [
+          "crossref",
+          "dblp"
+        ]
+      }
+    },
+    {
+      "id": "f-1b056dc856",
+      "rule": "REF004",
+      "severity": "error",
+      "key": "wakefield1998ileal",
+      "field": null,
+      "location": {
+        "file": "refs.bib",
+        "line": 73,
+        "column": 1
+      },
+      "related": [],
+      "message": {
+        "en": "'wakefield1998ileal' has been retracted (reported by Crossref, OpenAlex). Cite it only if the text discusses the retraction.",
+        "zh": "'wakefield1998ileal' 已撤稿（依据：Crossref、OpenAlex）。除非正文讨论的就是撤稿本身，否则不应引用。"
+      },
+      "data": {
+        "notice": "retracted",
+        "notice_zh": "撤稿",
+        "sources": "Crossref, OpenAlex",
+        "sources_zh": "Crossref、OpenAlex"
+      }
+    },
+    {
+      "id": "f-7456174aef",
+      "rule": "CIT002",
+      "severity": "error",
+      "key": "kingma2015adam",
+      "field": null,
+      "location": {
+        "file": "refs.bib",
+        "line": 128,
+        "column": 1
+      },
+      "related": [],
+      "message": {
+        "en": "Entry key 'kingma2015adam' is already defined at line 47; BibTeX ignores this one.",
+        "zh": "条目键 'kingma2015adam' 已在第 47 行定义；BibTeX 会忽略这一条。"
+      },
+      "data": {
+        "first_line": "47"
+      }
+    },
+    {
+      "id": "f-8a87dc4042",
+      "rule": "REF015",
+      "severity": "warning",
+      "key": "he2015residual",
+      "field": "eprint",
+      "location": {
+        "file": "refs.bib",
+        "line": 31,
+        "column": 1
+      },
+      "related": [],
+      "message": {
+        "en": "'he2015residual' cites a preprint that has been published in CVPR (2016), DOI 10.1109/cvpr.2016.90. Cite the published version and keep the eprint field.",
+        "zh": "'he2015residual' 引用的预印本已正式发表于 CVPR（2016），DOI 10.1109/cvpr.2016.90。建议改引正式版本，并保留 eprint 字段。"
+      },
+      "data": {
+        "found_venue": "CVPR",
+        "found_year": 2016,
+        "published_id": "conf/cvpr/HeZRS16",
+        "doi": "10.1109/cvpr.2016.90",
+        "doi_note": ", DOI 10.1109/cvpr.2016.90",
+        "doi_note_zh": "，DOI 10.1109/cvpr.2016.90",
+        "published_fields": [
+          [
+            "@type",
+            "inproceedings"
+          ],
+          [
+            "booktitle",
+            "CVPR"
+          ],
+          [
+            "year",
+            "2016"
+          ],
+          [
+            "doi",
+            "10.1109/cvpr.2016.90"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "f-e049c9673c",
+      "rule": "CIT004",
+      "severity": "warning",
+      "key": "devlin2019bert",
+      "field": null,
+      "location": {
+        "file": "refs.bib",
+        "line": 37,
+        "column": 1
+      },
+      "related": [
+        {
+          "file": "refs.bib",
+          "line": 17,
+          "column": 1
+        }
+      ],
+      "message": {
+        "en": "Entries 'devlin2019bert' and 'he2016deep' look like the same work (same DOI).",
+        "zh": "条目 'devlin2019bert' 与 'he2016deep' 疑似同一篇文献（DOI相同）。"
+      },
+      "data": {
+        "other": "he2016deep",
+        "reason": "DOI",
+        "reason_zh": "DOI"
+      }
+    },
+    {
+      "id": "f-20b05b481d",
+      "rule": "REF013",
+      "severity": "warning",
+      "key": "kingma2015adam",
+      "field": "year",
+      "location": {
+        "file": "refs.bib",
+        "line": 51,
+        "column": 1
+      },
+      "related": [],
+      "message": {
+        "en": "'kingma2015adam' gives the year 2016, but dblp records 2014, 2015.",
+        "zh": "条目 'kingma2015adam' 的年份是 2016，但 dblp 记录为 2014, 2015。"
+      },
+      "data": {
+        "source": "dblp",
+        "year": 2016,
+        "found_years": "2014, 2015",
+        "suggestion": "2015"
+      }
+    },
+    {
+      "id": "f-aa9a878e84",
+      "rule": "REF017",
+      "severity": "warning",
+      "key": "tacl2019example",
+      "field": "doi",
+      "location": {
+        "file": "refs.bib",
+        "line": 112,
+        "column": 1
+      },
+      "related": [],
+      "message": {
+        "en": "The doi of 'tacl2019example' contains LaTeX escapes: '10.1162/tacl\\_a\\_00276'. Write it as: 10.1162/tacl_a_00276",
+        "zh": "条目 'tacl2019example' 的 doi 包含 LaTeX 转义符：'10.1162/tacl\\_a\\_00276'。应写为：10.1162/tacl_a_00276"
+      },
+      "data": {
+        "problem": "contains LaTeX escapes",
+        "problem_zh": "包含 LaTeX 转义符",
+        "value": "10.1162/tacl\\_a\\_00276",
+        "suggestion": "10.1162/tacl_a_00276",
+        "detail": "escaped"
+      }
+    },
+    {
+      "id": "f-17304ad209",
+      "rule": "REF005",
+      "severity": "info",
+      "key": "wakefield1998ileal",
+      "field": null,
+      "location": {
+        "file": "refs.bib",
+        "line": 73,
+        "column": 1
+      },
+      "related": [],
+      "message": {
+        "en": "'wakefield1998ileal' has a published correction (reported by Crossref).",
+        "zh": "'wakefield1998ileal' 有已发布的更正（依据：Crossref）。"
+      },
+      "data": {
+        "notice": "a published correction",
+        "notice_zh": "已发布的更正",
+        "sources": "Crossref",
+        "sources_zh": "Crossref"
+      }
+    },
+    {
+      "id": "f-4e545080ca",
+      "rule": "REF090",
+      "severity": "info",
+      "key": "zhou2016ml",
+      "field": null,
+      "location": {
+        "file": "refs.bib",
+        "line": 95,
+        "column": 1
+      },
+      "related": [],
+      "message": {
+        "en": "'zhou2016ml' could not be verified: non-Latin titles are not supported yet; grey literature without an identifier (book, report, software, web page).",
+        "zh": "无法核实 'zhou2016ml'：暂不支持非拉丁文字的标题；没有标识符的灰色文献（图书、报告、软件、网页等）。"
+      },
+      "data": {
+        "reasons": [
+          "NON_LATIN_UNSUPPORTED",
+          "GREY_LITERATURE"
+        ],
+        "reasons_text": "non-Latin titles are not supported yet; grey literature without an identifier (book, report, software, web page)",
+        "reasons_text_zh": "暂不支持非拉丁文字的标题；没有标识符的灰色文献（图书、报告、软件、网页等）"
+      }
+    },
+    {
+      "id": "f-0edafa0d0c",
+      "rule": "CIT003",
+      "severity": "info",
+      "key": "lecun1998gradient",
+      "field": null,
+      "location": {
+        "file": "refs.bib",
+        "line": 116,
+        "column": 1
+      },
+      "related": [],
+      "message": {
+        "en": "Entry 'lecun1998gradient' is never cited.",
+        "zh": "条目 'lecun1998gradient' 从未被引用。"
+      },
+      "data": {}
+    }
+  ],
+  "pagination": {
+    "offset": 0,
+    "returned": 12,
+    "truncated": false
+  }
+}

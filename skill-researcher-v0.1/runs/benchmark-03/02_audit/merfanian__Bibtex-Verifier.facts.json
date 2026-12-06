@@ -1,0 +1,189 @@
+{
+  "repo": "merfanian/Bibtex-Verifier",
+  "url": "https://github.com/merfanian/Bibtex-Verifier",
+  "slug": "merfanian__Bibtex-Verifier",
+  "acquired_at": "2026-12-06T18:28:25+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\sr_publish\\diaoyan\\skill-researcher-v0.1\\runs\\benchmark-03\\clones\\merfanian__Bibtex-Verifier",
+  "commit": "7a2cee6c65ff65c974544ca0d4465db6e9ec3442",
+  "commit_date": "2026-11-16T12:09:19-06:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 68,
+    "dir_count": 10,
+    "total_kb": 9116.8,
+    "top_level": [
+      ".github",
+      ".gitignore",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "demo",
+      "package-lock.json",
+      "package.json",
+      "scripts",
+      "src",
+      "tests"
+    ],
+    "loc_total": 10709,
+    "loc_by_ext": {
+      ".js": 6673,
+      ".css": 2879,
+      ".html": 545,
+      ".md": 286,
+      ".mjs": 184,
+      ".json": 72,
+      ".yml": 70
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "package.json",
+      "kind": "manifest"
+    },
+    {
+      "path": "package.json",
+      "kind": "npm_scripts",
+      "detail": [
+        "start",
+        "test",
+        "check",
+        "build:venues"
+      ]
+    }
+  ],
+  "deps": {
+    "files": [
+      "package.json"
+    ],
+    "python": [],
+    "node": [
+      "fuzzball"
+    ],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "tests/api.test.js",
+      "tests/bibtex.test.js",
+      "tests/checks.test.js",
+      "tests/compare.test.js",
+      "tests/export.test.js",
+      "tests/markdown.test.js",
+      "tests/matching.test.js",
+      "tests/session.test.js",
+      "tests/severity.test.js",
+      "tests/similarity.test.js",
+      "tests/sources.test.js",
+      "tests/stars.test.js",
+      "tests/text-utils.test.js",
+      "tests/venues-index.test.js",
+      "tests/helpers/setup.js"
+    ],
+    "count": 15,
+    "ci": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/deploy.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "src/lib/bibtex.js",
+        "line": 91,
+        "snippet": "const m = /^(\\d+)/.exec(str.slice(start));"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "src/lib/bibtex.js",
+        "line": 103,
+        "snippet": "const m = /^[A-Za-z][\\w.:+-]*/.exec(str.slice(start));"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "src/lib/bibtex.js",
+        "line": 116,
+        "snippet": "const nameMatch = FIELD_START_RE.exec(body.slice(i));"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "src/lib/bibtex.js",
+        "line": 155,
+        "snippet": "while ((m = headerRe.exec(content)) !== null) {"
+      }
+    ],
+    "scanned_files": 60,
+    "skipped_binary_or_large": 1
+  },
+  "recent_commits": [
+    "2026-11-16|Merge pull request #23 from merfanian/fix/author-triage-and-max-authors"
+  ],
+  "key_files": [
+    "README.md",
+    "package.json",
+    "LICENSE",
+    "src/lib/severity.js",
+    "tests/severity.test.js",
+    "src/app/cards.js",
+    "tests/api.test.js",
+    "src/app/api.js"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "src/lib/severity.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "tests/severity.test.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "src/app/cards.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "package.json",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "tests/api.test.js",
+      "why": "测试样例"
+    }
+  ]
+}

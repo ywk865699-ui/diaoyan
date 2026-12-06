@@ -1,0 +1,308 @@
+{
+  "repo": "gianlucasb/hallucinator",
+  "url": "https://github.com/gianlucasb/hallucinator",
+  "slug": "gianlucasb__hallucinator",
+  "acquired_at": "2026-12-06T18:28:15+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\sr_publish\\diaoyan\\skill-researcher-v0.1\\runs\\benchmark-03\\clones\\gianlucasb__hallucinator",
+  "commit": "bd077600717d7a88bbd27d2939e7f0cce33c5e13",
+  "commit_date": "2026-09-23T09:09:09-04:00",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 303,
+    "dir_count": 70,
+    "total_kb": 7684.9,
+    "top_level": [
+      ".githooks",
+      ".github",
+      ".gitignore",
+      "CLAUDE.md",
+      "LICENSE",
+      "MANIFESTO.md",
+      "README.md",
+      "app-rs.py",
+      "docs",
+      "evaluate_parsing_rs.py",
+      "go.sh",
+      "hallucinator-rs",
+      "legacy",
+      "site",
+      "update.sh",
+      "uv.lock"
+    ],
+    "loc_total": 106954,
+    "loc_by_ext": {
+      ".rs": 78284,
+      ".py": 17521,
+      ".md": 5052,
+      ".html": 3984,
+      ".yml": 797,
+      ".toml": 727,
+      ".txt": 351,
+      ".sh": 238
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "app-rs.py",
+      "kind": "script"
+    },
+    {
+      "path": "evaluate_parsing_rs.py",
+      "kind": "script"
+    },
+    {
+      "path": "go.sh",
+      "kind": "script"
+    },
+    {
+      "path": "legacy/app.py",
+      "kind": "script"
+    },
+    {
+      "path": "legacy/check_hallucinated_references.py",
+      "kind": "script"
+    },
+    {
+      "path": "legacy/dblp_offline.py",
+      "kind": "script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "hallucinator-rs/Cargo.toml",
+      "hallucinator-rs/pyproject.toml",
+      "legacy/pyproject.toml",
+      "legacy/requirements-dev.txt",
+      "legacy/requirements.txt"
+    ],
+    "python": [
+      "PyMuPDF",
+      "beautifulsoup4",
+      "bibtexparser",
+      "feedparser",
+      "flask",
+      "rapidfuzz",
+      "requests"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "hallucinator-rs/crates/hallucinator-core/tests/inconclusive.rs",
+      "hallucinator-rs/crates/hallucinator-core/tests/pool_integration.rs",
+      "hallucinator-rs/crates/hallucinator-dblp/tests/problematic_papers.rs",
+      "hallucinator-rs/crates/hallucinator-parsing/tests/arxiv_ground_truth_dict.rs",
+      "hallucinator-rs/crates/hallucinator-parsing/tests/bbl_ground_truth.rs",
+      "hallucinator-rs/crates/hallucinator-parsing/tests/neurips_python_parity.rs",
+      "hallucinator-rs/crates/hallucinator-parsing/tests/usenix_dict_hyphen_check.rs",
+      "hallucinator-rs/tests/conftest.py",
+      "hallucinator-rs/tests/test_python_bindings.py",
+      "hallucinator-rs/tests/test_validation_bindings.py",
+      "legacy/tests/conftest.py",
+      "legacy/tests/__init__.py",
+      "legacy/tests/fixtures/mock_responses.py",
+      "legacy/tests/fixtures/reference_samples.py",
+      "legacy/tests/fixtures/__init__.py",
+      "legacy/tests/integration/test_database_queries.py",
+      "legacy/tests/integration/test_flask_app.py",
+      "legacy/tests/integration/test_pdf_extraction.py",
+      "legacy/tests/integration/__init__.py",
+      "legacy/tests/unit/test_author_extraction.py",
+      "legacy/tests/unit/test_author_validation.py",
+      "legacy/tests/unit/test_cancellation.py",
+      "legacy/tests/unit/test_dblp_offline.py",
+      "legacy/tests/unit/test_hyphenation.py",
+      "legacy/tests/unit/test_ligatures.py"
+    ],
+    "count": 32,
+    "ci": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/pages.yml",
+      ".github/workflows/python-wheels.yml",
+      ".github/workflows/release.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "AGPL",
+    "first_line": "Hallucinated Reference Detector"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": ".github/workflows/release.yml",
+        "line": 130,
+        "snippet": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "README.md",
+        "line": 30,
+        "snippet": "curl -sSf https://hallucinator.science/install.sh | sh"
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "README.md",
+        "line": 43,
+        "snippet": "curl -sSf https://hallucinator.science/install-cli.sh | sh"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "docs/user-guide/configuration.md",
+        "line": 24,
+        "snippet": "s2_api_key = \"your-semantic-scholar-key\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "hallucinator-rs/PYTHON_BINDINGS.md",
+        "line": 325,
+        "snippet": "config.s2_api_key = \"your-semantic-scholar-key\""
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "hallucinator-rs/python/examples/validate_references.py",
+        "line": 40,
+        "snippet": "# config.s2_api_key = \"your-semantic-scholar-key\""
+      },
+      {
+        "pattern": "curl_pipe",
+        "severity": "high",
+        "why": "远程脚本直接执行",
+        "file": "site/index.html",
+        "line": 348,
+        "snippet": "<span class=\"cmd\">curl -sSf https://hallucinator.science/install.sh | sh</span>"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/ci.yml",
+        "line": 27,
+        "snippet": "- run: sudo apt-get update && sudo apt-get -y install libfontconfig1-dev"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/ci.yml",
+        "line": 53,
+        "snippet": "- run: sudo apt-get update && sudo apt-get -y install libfontconfig1-dev"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "docs/user-guide/getting-started.md",
+        "line": 23,
+        "snippet": "sudo mv hallucinator-cli hallucinator-tui /usr/local/bin/"
+      }
+    ],
+    "scanned_files": 286,
+    "skipped_binary_or_large": 1
+  },
+  "recent_commits": [
+    "2026-09-23|Merge pull request #333 from gianlucasb/fix/doi-underscore-lost-as-space"
+  ],
+  "key_files": [
+    "README.md",
+    "app-rs.py",
+    "evaluate_parsing_rs.py",
+    "go.sh",
+    "legacy/app.py",
+    "legacy/check_hallucinated_references.py",
+    "legacy/dblp_offline.py",
+    "hallucinator-rs/Cargo.toml",
+    "hallucinator-rs/pyproject.toml",
+    "legacy/pyproject.toml",
+    "LICENSE",
+    "hallucinator-rs/crates/hallucinator-parsing/src/title.rs"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "app-rs.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "evaluate_parsing_rs.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "go.sh",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "legacy/app.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "legacy/check_hallucinated_references.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "legacy/dblp_offline.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "hallucinator-rs/crates/hallucinator-parsing/src/title.rs",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "legacy/check_hallucinated_references.py",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "hallucinator-rs/crates/hallucinator-cli/src/main.rs",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "hallucinator-rs/Cargo.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "hallucinator-rs/pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "hallucinator-rs/crates/hallucinator-core/tests/inconclusive.rs",
+      "why": "测试样例"
+    }
+  ]
+}

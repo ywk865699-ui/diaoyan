@@ -1,0 +1,80 @@
+Checking 4 references against Crossref, OpenAlex and DOAJ…
+{
+  "citations": [
+    {
+      "key": "watson1953",
+      "title": "Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid",
+      "status": "verified",
+      "crossrefMatch": {
+        "doi": "10.1038/171737a0",
+        "title": "Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid",
+        "titleSimilarity": 1,
+        "authorOverlap": 1,
+        "yearMatch": true
+      },
+      "openalexMatch": {
+        "citedByCount": 19161,
+        "isOa": false,
+        "journalName": "Nature"
+      },
+      "journalStatus": "not_listed",
+      "retracted": false,
+      "warnings": []
+    },
+    {
+      "key": "ioannidis2005",
+      "title": "Why Most Published Research Findings Are False",
+      "status": "verified",
+      "crossrefMatch": {
+        "doi": "10.1371/journal.pmed.0020124",
+        "title": "Why Most Published Research Findings Are False",
+        "titleSimilarity": 1,
+        "authorOverlap": 1,
+        "yearMatch": true
+      },
+      "openalexMatch": {
+        "citedByCount": 12938,
+        "isOa": true,
+        "journalName": "PLoS Medicine"
+      },
+      "journalStatus": "doaj_listed",
+      "retracted": false,
+      "warnings": []
+    },
+    {
+      "key": "wakefield1998",
+      "title": "Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children",
+      "status": "verified",
+      "crossrefMatch": {
+        "doi": "10.1016/s0140-6736(97)11096-0",
+        "title": "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children",
+        "titleSimilarity": 0.89,
+        "authorOverlap": 0.23,
+        "yearMatch": true
+      },
+      "openalexMatch": {
+        "citedByCount": 3558,
+        "isOa": false,
+        "journalName": "The Lancet"
+      },
+      "journalStatus": "not_listed",
+      "retracted": true,
+      "warnings": [
+        "This work has been retracted."
+      ]
+    },
+    {
+      "key": "fabricated2099",
+      "title": "Quantum Entanglement of Bibliographic Phantoms in Non-Existent Journals",
+      "status": "not_found",
+      "crossrefMatch": null,
+      "openalexMatch": null,
+      "journalStatus": "unknown",
+      "retracted": false,
+      "warnings": [
+        "No matching record in Crossref — this reference may be fabricated."
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-06T10:26:52.722Z"
+}

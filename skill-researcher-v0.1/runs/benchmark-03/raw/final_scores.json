@@ -1,0 +1,127 @@
+{
+  "rubric": "D1=15*weight/19; D2-D8 max 15/15/15/15/10/10/5; E2 cap 0.9; E3 cap 1.0",
+  "scores": [
+    {
+      "repo": "amos689/paper-preflight",
+      "level": "E3",
+      "D1": 15,
+      "D2": 14,
+      "D3": 15,
+      "D4": 15,
+      "D5": 15,
+      "D6": 10,
+      "D7": 10,
+      "D8": 4,
+      "raw": 98,
+      "capped": 98,
+      "verdict": "A",
+      "verdict_reason": "D1 15/15, D7 10/10, total 98; MIT; no blocking risk; CLI+MCP run on Windows and 1405 tests pass.",
+      "evidence": {
+        "D1": "README.md:33-36,121-130; verdict.py:850-857",
+        "D3": "verdict.py:1-12; mcp_server.py:118-132",
+        "D4": "verdict.py:1-12,850-857; raw/paper_preflight_demo.json",
+        "D5": "raw/paper_preflight_pytest.txt; raw/paper_preflight_demo_exit.txt",
+        "D7": "pyproject.toml:9-11,44-45; plugins/paper-preflight/skills/paper-preflight/SKILL.md:1-6"
+      }
+    },
+    {
+      "repo": "tobiasosDev/citecheck",
+      "level": "E3",
+      "D1": 14.21,
+      "D2": 12,
+      "D3": 13,
+      "D4": 12,
+      "D5": 13,
+      "D6": 8,
+      "D7": 9,
+      "D8": 5,
+      "raw": 86.21,
+      "capped": 86.21,
+      "verdict": "A",
+      "verdict_reason": "D1 18/19, D7 9/10, total 86.21; MIT; CLI and MCP run on Windows; unit tests not run because bun is absent.",
+      "evidence": {
+        "D1": "README.md:18-19,171; src/cli.ts:26-33",
+        "D3": "src/quick-check.ts:259-262; src/crossref.ts:97-107",
+        "D4": "raw/citecheck_sample.json; raw/citecheck_mcp_probe.txt",
+        "D5": "raw/citecheck_version.txt; raw/citecheck_sample_exit.txt; raw/citecheck_npm_test.txt",
+        "D7": "src/mcp.ts:31-79; skills/verify-sources/SKILL.md:21-26"
+      }
+    },
+    {
+      "repo": "markrussinovich/refchecker",
+      "level": "E2",
+      "D1": 15,
+      "D2": 14,
+      "D3": 14,
+      "D4": 13,
+      "D5": 11,
+      "D6": 10,
+      "D7": 7,
+      "D8": 2,
+      "raw": 86,
+      "capped": 77.4,
+      "verdict": "C",
+      "verdict_reason": "D1 19/19 but D7 7/10 and no local run; E2 caps total at 77.4. Heavy 3,684-file / 207k-LOC multi-stack.",
+      "evidence": {
+        "D1": "README.md:137,179,186; backend/cli.py:246,283,318",
+        "D3": "backend/retraction.py:1-11",
+        "D4": "backend/retraction.py:1-11; backend/cli.py:318",
+        "D5": "backend/cli.py:246,283,318; no run evidence",
+        "D7": "README.md:31-32; no SKILL.md/MCP"
+      }
+    },
+    {
+      "repo": "merfanian/Bibtex-Verifier",
+      "level": "E3",
+      "D1": 11.05,
+      "D2": 8,
+      "D3": 13,
+      "D4": 11,
+      "D5": 13,
+      "D6": 9,
+      "D7": 5,
+      "D8": 5,
+      "raw": 75.05,
+      "capped": 75.05,
+      "verdict": "C",
+      "verdict_reason": "D1 14/19 (no structured JSON export, no PDF, no CLI/MCP); tests pass but browser-only, D7 5/10.",
+      "evidence": {
+        "D1": "README.md:29,47-49,104-106",
+        "D3": "src/app/api.js:259-281; src/lib/checks.js:118-132",
+        "D4": "README.md:29,47-49; export is corrected .bib, not JSON",
+        "D5": "raw/bibtex_verifier_test.txt; raw/bibtex_verifier_test_exit.txt",
+        "D7": "README.md:29,104-106"
+      }
+    },
+    {
+      "repo": "thinkwee/BibGuard",
+      "level": "E2",
+      "D1": 14.21,
+      "D2": 12,
+      "D3": 12,
+      "D4": 10,
+      "D5": 7,
+      "D6": 7,
+      "D7": 3,
+      "D8": 4,
+      "raw": 69.21,
+      "capped": 62.29,
+      "verdict": "D",
+      "verdict_reason": "No license -> D gate; E2 cap; facts.tests.present=true is a false positive from test/report.* fixtures; not run.",
+      "evidence": {
+        "D1": "README.md:11-12,90,98",
+        "D3": "main.py:355-359; src/fetchers/retraction_fetcher.py:34-38,73-84",
+        "D4": "README.md:225-226; output is HTML/JSON report",
+        "D5": "02_audit/thinkwee__BibGuard.facts.json:95-100; test/ has only report.html/report.json; no run",
+        "D7": "02_audit/thinkwee__BibGuard.facts.json:14; no LICENSE file"
+      }
+    }
+  ],
+  "ranking": [
+    "amos689/paper-preflight",
+    "tobiasosDev/citecheck",
+    "markrussinovich/refchecker",
+    "merfanian/Bibtex-Verifier",
+    "thinkwee/BibGuard"
+  ]
+}

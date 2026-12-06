@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-06T18:16:18+08:00",
+  "has_token": false,
+  "queries": [
+    {
+      "query": "\"reference checker\" citation stars:>=3 archived:false",
+      "at": "2026-12-06T18:16:18+08:00",
+      "status": 200,
+      "total_count": 2,
+      "returned": 2,
+      "taken": 2
+    },
+    {
+      "query": "\"citation verification\" DOI stars:>=3 archived:false",
+      "at": "2026-12-06T18:16:18+08:00",
+      "status": 200,
+      "total_count": 0,
+      "returned": 0,
+      "taken": 0
+    },
+    {
+      "query": "\"retraction\" bibliography stars:>=3 archived:false",
+      "at": "2026-12-06T18:16:18+08:00",
+      "status": 200,
+      "total_count": 1,
+      "returned": 1,
+      "taken": 1
+    },
+    {
+      "query": "\"bibtex\" validator stars:>=3 archived:false",
+      "at": "2026-12-06T18:16:18+08:00",
+      "status": 200,
+      "total_count": 7,
+      "returned": 7,
+      "taken": 7
+    }
+  ],
+  "total_candidates": 10,
+  "added_this_run": 10
+}

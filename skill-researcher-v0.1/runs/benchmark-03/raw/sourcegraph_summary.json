@@ -1,0 +1,161 @@
+{
+  "crossref_api": {
+    "bytes": 26503,
+    "repos": {
+      "gwern/gwern.net": 2,
+      "dr-dumpling/PaperSearch": 8,
+      "ChazY11/medradar": 5,
+      "datawhalechina/hello-agents": 3,
+      "eval-exec/neomacs": 1
+    },
+    "top_paths": [
+      [
+        "build/crossref",
+        1
+      ],
+      [
+        "src/config/constants.ts",
+        1
+      ],
+      [
+        "research/LITERATURE.md",
+        1
+      ],
+      [
+        "src/config/apiKeyTest.ts",
+        1
+      ],
+      [
+        "src/platforms/ACMSearcher.ts",
+        1
+      ],
+      [
+        "src/platforms/CrossrefSearcher.ts",
+        1
+      ],
+      [
+        "school/paper_search_school/school_test.py",
+        1
+      ],
+      [
+        "build/Annotation/PDF.hs",
+        1
+      ],
+      [
+        "school/paper_search_school/entitlements.py",
+        1
+      ],
+      [
+        "config/radar/sources.json",
+        1
+      ]
+    ]
+  },
+  "retractionwatch": {
+    "bytes": 21605,
+    "repos": {
+      "Imbad0202/academic-research-skills-codex": 4,
+      "YCC-Lover/research-starter-skills": 2,
+      "asgard-ai-platform/skills": 1,
+      "yadnuses/Academic-Detective": 6,
+      "ruvnet/agentic-flow": 2
+    },
+    "top_paths": [
+      [
+        "skills/academic-research-suite/ars/academic-paper/agents/citation_compliance_agent.md",
+        1
+      ],
+      [
+        "skills/academic-research-suite/ars/deep-research/references/literature_monitoring_strategies.md",
+        1
+      ],
+      [
+        "plugins/ars-codex/skills/academic-research-suite/ars/academic-paper/agents/citation_compliance_agent.md",
+        1
+      ],
+      [
+        "plugins/ars-codex/skills/academic-research-suite/ars/deep-research/references/literature_monitoring_strategies.md",
+        1
+      ],
+      [
+        "skills/research-starter-paper/resources/research-engine/academic-paper/agents/citation_compliance_agent.md",
+        1
+      ],
+      [
+        "skills/research-starter-paper/resources/research-engine/deep-research/references/literature_monitoring_strategies.md",
+        1
+      ],
+      [
+        "hum-source-criticism/references/fact-check-tools.md",
+        1
+      ],
+      [
+        "scripts/tests/test_international/test_data_fetcher.py",
+        1
+      ],
+      [
+        "scripts/investigate.py",
+        1
+      ],
+      [
+        "scripts/international/data_fetcher.py",
+        1
+      ]
+    ]
+  },
+  "openalex_api": {
+    "bytes": 28837,
+    "repos": {
+      "sgoldenlab/simba": 4,
+      "zhuyansen/agent-skills-hub": 2,
+      "amos689/paper-preflight": 1,
+      "Imbad0202/academic-research-skills": 1,
+      "rlaope/oh-my-hermes": 1,
+      "yilewang/llm-for-zotero": 1,
+      "KnockOutEZ/wigolo": 1,
+      "khoj-ai/openpaper": 1
+    },
+    "top_paths": [
+      [
+        "docs/conf.py",
+        1
+      ],
+      [
+        "ops/geo/entity_audit.py",
+        1
+      ],
+      [
+        "docs/spikes/S3-openalex.md",
+        1
+      ],
+      [
+        "ops/geo/academic_index.py",
+        1
+      ],
+      [
+        "misc/related_tools_update.py",
+        1
+      ],
+      [
+        "scripts/claim_standing_discovery.py",
+        1
+      ],
+      [
+        "misc/related_software_activity.py",
+        1
+      ],
+      [
+        "src/skills/search_guidance.py",
+        1
+      ],
+      [
+        "misc/related_pose_citers_update.py",
+        1
+      ],
+      [
+        "src/modules/preferenceScript.ts",
+        1
+      ]
+    ]
+  }
+}

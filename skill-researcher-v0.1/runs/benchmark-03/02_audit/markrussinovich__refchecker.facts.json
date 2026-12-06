@@ -1,0 +1,473 @@
+{
+  "repo": "markrussinovich/refchecker",
+  "url": "https://github.com/markrussinovich/refchecker",
+  "slug": "markrussinovich__refchecker",
+  "acquired_at": "2026-12-06T18:27:29+08:00",
+  "method": "local path",
+  "local_path": "D:\\Temp\\sr_publish\\diaoyan\\skill-researcher-v0.1\\runs\\benchmark-03\\clones\\markrussinovich__refchecker",
+  "commit": "684f9b3dfb0842f8b381e49fa5ee57b3e83c9e6a",
+  "commit_date": "2026-12-04T18:23:47Z",
+  "branch": "main",
+  "repo_meta": {
+    "stars": null,
+    "forks": null,
+    "license": null,
+    "pushed_at": null,
+    "archived": null,
+    "desc": null,
+    "type_guess": null
+  },
+  "tree": {
+    "file_count": 3684,
+    "dir_count": 83,
+    "total_kb": 48985.3,
+    "top_level": [
+      ".dockerignore",
+      ".env.example",
+      ".github",
+      ".gitignore",
+      "AGENTS.md",
+      "Dockerfile",
+      "LICENSE",
+      "MANIFEST.in",
+      "Makefile",
+      "README.md",
+      "assets",
+      "backend",
+      "build.sh",
+      "build_package.py",
+      "docker-compose.yml",
+      "docs",
+      "paper",
+      "pyproject.toml",
+      "pytest.ini",
+      "render.yaml",
+      "requirements-dev.txt",
+      "requirements-docker.txt",
+      "requirements.txt",
+      "run_refchecker.py",
+      "run_webui.py",
+      "run_webui_check.py",
+      "scripts",
+      "src",
+      "start_webui.bat",
+      "tauri-app",
+      "test_all.bat",
+      "test_package_install.py",
+      "test_results_summary.txt",
+      "tests",
+      "web-ui"
+    ],
+    "loc_total": 207625,
+    "loc_by_ext": {
+      ".py": 126122,
+      ".jsx": 34591,
+      ".json": 20060,
+      ".js": 19862,
+      ".md": 3404,
+      ".txt": 1104,
+      ".yml": 818,
+      ".rs": 545,
+      ".css": 493,
+      ".sh": 204
+    }
+  },
+  "entry_points": [
+    {
+      "path": "README.md",
+      "kind": "readme"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "manifest"
+    },
+    {
+      "path": "Makefile",
+      "kind": "manifest"
+    },
+    {
+      "path": "Dockerfile",
+      "kind": "manifest"
+    },
+    {
+      "path": "backend/__init__.py",
+      "kind": "script"
+    },
+    {
+      "path": "backend/__main__.py",
+      "kind": "script"
+    },
+    {
+      "path": "backend/admin_insights.py",
+      "kind": "script"
+    },
+    {
+      "path": "backend/article_chat.py",
+      "kind": "script"
+    },
+    {
+      "path": "backend/auth.py",
+      "kind": "script"
+    },
+    {
+      "path": "backend/cites_refs.py",
+      "kind": "script"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "console_script"
+    }
+  ],
+  "deps": {
+    "files": [
+      "pyproject.toml",
+      "requirements-dev.txt",
+      "requirements.txt",
+      "tauri-app/package.json",
+      "web-ui/package.json"
+    ],
+    "python": [
+      "Pillow",
+      "aiosqlite",
+      "anthropic",
+      "arxiv",
+      "beautifulsoup4",
+      "colorama",
+      "cryptography",
+      "fastapi",
+      "fuzzywuzzy",
+      "google-genai",
+      "gxl-paperclip",
+      "httpx",
+      "huggingface_hub",
+      "joblib",
+      "lxml",
+      "nltk",
+      "numpy",
+      "openai",
+      "opentelemetry-api<1.46",
+      "pandas",
+      "pdfplumber",
+      "pikepdf",
+      "pybtex",
+      "pydantic",
+      "pymupdf",
+      "pypdf",
+      "pytest",
+      "pytest-cov",
+      "python-Levenshtein",
+      "python-dateutil",
+      "python-jose",
+      "python-multipart",
+      "reportlab",
+      "requests",
+      "scikit-learn",
+      "tqdm",
+      "uvicorn"
+    ],
+    "node": [],
+    "other": []
+  },
+  "tests": {
+    "present": true,
+    "files": [
+      "test_package_install.py",
+      "tests/conftest.py",
+      "tests/README.md",
+      "tests/test_bibliography_selection.py",
+      "tests/__init__.py",
+      "tests/e2e/__init__.py",
+      "tests/fixtures/hallucination_7ref_sample.bib",
+      "tests/fixtures/hallucination_mixed_sample.bib",
+      "tests/fixtures/hallucination_regression_refs.json",
+      "tests/fixtures/sample_data.py",
+      "tests/fixtures/__init__.py",
+      "tests/fixtures/hallucination_llm_benchmark/pre_extracted_bibliography.json",
+      "tests/fixtures/test_cache/test_papers.db",
+      "tests/fixtures/test_cache/api_cache/acl_anthology/001495b7884111f7db8ffff777702504f7fba86ded9bafbdead22ab9d1abffc8.json",
+      "tests/fixtures/test_cache/api_cache/acl_anthology/0089fc3f3469b10e67dc464c9107a6935cead5459c47af073818d85907dd77e2.json",
+      "tests/fixtures/test_cache/api_cache/acl_anthology/00963a0634133996a61a43e53a7a799f6321fa952357952f8b4a5f43ba9aa0d4.json",
+      "tests/fixtures/test_cache/api_cache/acl_anthology/020319fe7c4762b19326283ee327d9fb025ba323cac36bfc89dfc6459c74d2d9.json",
+      "tests/fixtures/test_cache/api_cache/acl_anthology/024e486e47cdec9486bbb446d9cbe581d9593d9deba2d4e8ca2bc732629c893f.json",
+      "tests/fixtures/test_cache/api_cache/acl_anthology/025a75c43428c0f34ca2be66a640f40967e5793589286f9880ff7b6a849a941c.json",
+      "tests/fixtures/test_cache/api_cache/acl_anthology/03a8d3f71f00aa092bc46c60a15a62e139842b0b7be749c527a6e8c89c9a5fbb.json",
+      "tests/fixtures/test_cache/api_cache/acl_anthology/04793188888f0b7ace49680ae496addac8bf46a58b1c1b36ed9ba71158c73056.json",
+      "tests/fixtures/test_cache/api_cache/acl_anthology/0675277248386ae082ffa029258600ea43e1f32ab05cd28828d9f65bf010e7ba.json",
+      "tests/fixtures/test_cache/api_cache/acl_anthology/082a931a1fb4b55b655581eb85720e48455e44733e002b0e993fe62af30501df.json",
+      "tests/fixtures/test_cache/api_cache/acl_anthology/092f0130e5579700ccab845336ee56a7e353eaaa9fe928fe0362591ff301c42b.json",
+      "tests/fixtures/test_cache/api_cache/acl_anthology/0d039569eff04963c51783835a9c09d00c5ed452912cde5e234784c841a26c0f.json"
+    ],
+    "count": 3299,
+    "ci": [
+      ".github/workflows/desktop-release.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/test.yml"
+    ]
+  },
+  "license": {
+    "file": "LICENSE",
+    "spdx_guess": "MIT",
+    "first_line": "MIT License"
+  },
+  "risk": {
+    "hits": [
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "backend/static/assets/react-force-graph-3d-nWlqqDiV.js",
+        "line": 653,
+        "snippet": "`)}_getShaderErrors(e,t,n){let r=e.getShaderParameter(t,e.COMPILE_STATUS),i=(e.getShaderInfoLog(t)||``).trim();if(r&&i===``)return``;let a=/ERROR: 0:(\\d+)/.exec"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "src/refchecker/ai_detection/local_backend.py",
+        "line": 559,
+        "snippet": "model.eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "src/refchecker/ai_detection/local_backend.py",
+        "line": 571,
+        "snippet": "self._std.eval()"
+      },
+      {
+        "pattern": "eval_exec",
+        "severity": "high",
+        "why": "动态执行字符串",
+        "file": "tauri-app/src-tauri/src/main.rs",
+        "line": 426,
+        "snippet": "let _ = eval_win.eval(format!("
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "tests/unit/test_api_authorization.py",
+        "line": 678,
+        "snippet": "api_key=\"sk-secret-key-12345\","
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "tests/unit/test_api_authorization.py",
+        "line": 706,
+        "snippet": "api_main.LLMConfigUpdate(name=\"OpenAI Updated\", api_key=\"sk-updated-secret\"),"
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "tests/unit/test_api_authorization.py",
+        "line": 754,
+        "snippet": "api_key=\"browser-override\","
+      },
+      {
+        "pattern": "hardcoded_secret",
+        "severity": "high",
+        "why": "疑似硬编码凭据",
+        "file": "tests/unit/test_secret_encryption.py",
+        "line": 34,
+        "snippet": "api_key=\"super-secret-key\","
+      },
+      {
+        "pattern": "node_exec",
+        "severity": "high",
+        "why": "Node 命令执行",
+        "file": "web-ui/start.js",
+        "line": 125,
+        "snippet": "execSync(`taskkill /F /T /PID ${pid}`, { stdio: 'ignore' });"
+      },
+      {
+        "pattern": "node_exec",
+        "severity": "high",
+        "why": "Node 命令执行",
+        "file": "web-ui/start.js",
+        "line": 131,
+        "snippet": "execSync(`powershell -Command \"Get-NetTCPConnection -LocalPort ${port} -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.Owning"
+      },
+      {
+        "pattern": "node_exec",
+        "severity": "high",
+        "why": "Node 命令执行",
+        "file": "web-ui/start.js",
+        "line": 136,
+        "snippet": "execSync(`powershell -Command \"Get-Process python -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -match 'uvicorn' } | Stop-Process -Force -ErrorA"
+      },
+      {
+        "pattern": "node_exec",
+        "severity": "high",
+        "why": "Node 命令执行",
+        "file": "web-ui/start.js",
+        "line": 257,
+        "snippet": "execSync(`taskkill /F /T /PID ${child.pid}`, { stdio: 'ignore' });"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "src/refchecker/ai_detection/api_backend.py",
+        "line": 125,
+        "snippet": "resp = requests.post("
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "src/refchecker/ai_detection/api_backend.py",
+        "line": 150,
+        "snippet": "resp = requests.post("
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "src/refchecker/ai_detection/api_backend.py",
+        "line": 182,
+        "snippet": "resp = requests.post("
+      },
+      {
+        "pattern": "torch_load",
+        "severity": "medium",
+        "why": "模型反序列化",
+        "file": "src/refchecker/ai_detection/local_backend.py",
+        "line": 455,
+        "snippet": "return torch.load(binp, map_location=\"cpu\")"
+      },
+      {
+        "pattern": "b64",
+        "severity": "medium",
+        "why": "base64 解码（可能混淆）",
+        "file": "src/refchecker/checkers/github_checker.py",
+        "line": 331,
+        "snippet": "content = base64.b64decode(payload['content']).decode('utf-8', errors='replace')"
+      },
+      {
+        "pattern": "net_post",
+        "severity": "medium",
+        "why": "数据外发",
+        "file": "src/refchecker/core/bulk_pipeline.py",
+        "line": 1197,
+        "snippet": "resp = _requests.post("
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/desktop-release.yml",
+        "line": 118,
+        "snippet": "sudo apt-get update"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": ".github/workflows/desktop-release.yml",
+        "line": 119,
+        "snippet": "sudo apt-get install -y \\"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "src/refchecker/utils/grobid.py",
+        "line": 53,
+        "snippet": "# Try to start via Docker — detect whether sudo is needed"
+      },
+      {
+        "pattern": "sudo",
+        "severity": "low",
+        "why": "提权命令",
+        "file": "src/refchecker/utils/grobid.py",
+        "line": 58,
+        "snippet": "# Try with sudo (non-interactive)"
+      }
+    ],
+    "scanned_files": 3590,
+    "skipped_binary_or_large": 5
+  },
+  "recent_commits": [
+    "2026-12-04|Bump version to 3.1.18"
+  ],
+  "key_files": [
+    "README.md",
+    "backend/__init__.py",
+    "backend/__main__.py",
+    "backend/admin_insights.py",
+    "backend/article_chat.py",
+    "backend/auth.py",
+    "backend/cites_refs.py",
+    "pyproject.toml",
+    "requirements-dev.txt",
+    "requirements.txt",
+    "LICENSE",
+    "backend/static/assets/index-DfX_hvt_.js"
+  ],
+  "read_priority": [
+    {
+      "path": "README.md",
+      "why": "入口与触发条件"
+    },
+    {
+      "path": "backend/__init__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "backend/__main__.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "backend/admin_insights.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "backend/article_chat.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "backend/auth.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "backend/cites_refs.py",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "可执行入口/核心脚本"
+    },
+    {
+      "path": "backend/static/assets/index-DfX_hvt_.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "backend/static/assets/index-CO33IrX7.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "backend/static/assets/react-force-graph-3d-CU47IggA.js",
+      "why": "核心实现候选（按体积排序，需人工确认）"
+    },
+    {
+      "path": "pyproject.toml",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "why": "依赖与运行环境"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证原文"
+    },
+    {
+      "path": "test_package_install.py",
+      "why": "测试样例"
+    }
+  ]
+}
